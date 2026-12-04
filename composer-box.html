@@ -86,6 +86,13 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .box-total-lbl{font-size:.8rem;color:var(--doux);}
 .box-total-amt{font-size:1.3rem;font-weight:700;color:var(--brun);}
 .box-note{margin-top:10px;font-size:.72rem;color:var(--doux);background:#fffbf0;border:1px solid #f0e0a0;border-radius:8px;padding:8px 10px;line-height:1.5;}
+/* ACCORDION DÉTAIL */
+.box-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:10px 0;border-top:1px dashed var(--bordure);margin-top:4px;user-select:none;-webkit-tap-highlight-color:transparent;}
+.box-toggle-lbl{font-size:.78rem;font-weight:700;color:var(--caramel);}
+.box-toggle-arr{font-size:.9rem;color:var(--caramel);transition:transform .28s;display:inline-block;line-height:1;}
+.box-toggle-arr.open{transform:rotate(180deg);}
+.box-detail{overflow:hidden;max-height:0;transition:max-height .38s ease;}
+.box-detail.open{max-height:1200px;}
 
 /* ERROR BOX */
 .box-err{background:#fff5f5;border:1.5px solid #fecdd3;border-radius:14px;padding:20px;text-align:center;}
@@ -429,30 +436,53 @@ function renderBox(box){
   var html="";
   if(box.predefined){
     var d=box.data;
-    var pcs=d.pieces?" — "+d.pieces:"";
+    var totalPcs=d.items.reduce(function(s,i){return s+i.qty;},0);
     html+='<span class="box-badge">✨ Box recommandée</span>';
     html+='<div class="box-name">'+d.name+'</div>';
     if(d.pieces)html+='<div class="box-pieces">'+d.pieces+'</div>';
-    html+='<ul class="box-items">';
+    /* Accordéon */
+    html+='<div class="box-toggle" onclick="toggleDetail(this)">';
+    html+='<span class="box-toggle-lbl">📋 '+totalPcs+' produits — voir le contenu</span>';
+    html+='<span class="box-toggle-arr">▾</span></div>';
+    html+='<div class="box-detail"><ul class="box-items">';
     d.items.forEach(function(it){
       var priceStr=it.u?'<span class="bi-price">'+euro(it.u)+' / pièce</span>':'';
       html+='<li><span class="bi-qty">×'+it.qty+'</span><span class="bi-name">'+it.name+'</span>'+priceStr+'</li>';
     });
-    html+='</ul>';
+    html+='</ul></div>';
     html+='<div class="box-total-row"><span class="box-total-lbl">Total estimé</span><span class="box-total-amt">'+euro(d.price)+'</span></div>';
     if(d.note)html+='<div class="box-note">ℹ️ '+d.note+'</div>';
   } else {
     html+='<span class="box-badge">🎁 Composition personnalisée</span>';
     html+='<div class="box-name">Ma box sur mesure</div>';
     html+='<div class="box-pieces">'+box.totalPcs+' pièces composées pour vous 🩷</div>';
-    html+='<ul class="box-items">';
+    /* Accordéon */
+    html+='<div class="box-toggle" onclick="toggleDetail(this)">';
+    html+='<span class="box-toggle-lbl">📋 '+box.items.length+' articles — voir le contenu</span>';
+    html+='<span class="box-toggle-arr">▾</span></div>';
+    html+='<div class="box-detail"><ul class="box-items">';
     box.items.forEach(function(it){
       html+='<li><span class="bi-qty">×'+it.qty+'</span><span class="bi-name">'+it.name+'</span><span class="bi-price">'+euro(it.u)+' / pièce</span></li>';
     });
-    html+='</ul>';
+    html+='</ul></div>';
     html+='<div class="box-total-row"><span class="box-total-lbl">Total estimé</span><span class="box-total-amt">'+euro(box.total)+'</span></div>';
   }
   el.innerHTML='<div class="box-result">'+html+'</div>';
+}
+
+/* ---- ACCORDÉON ---- */
+function toggleDetail(btn){
+  var detail=btn.nextElementSibling;
+  var arr=btn.querySelector(".box-toggle-arr");
+  var lbl=btn.querySelector(".box-toggle-lbl");
+  var isOpen=detail.classList.toggle("open");
+  arr.classList.toggle("open",isOpen);
+  if(isOpen){
+    lbl.dataset.orig=lbl.textContent;
+    lbl.textContent="📋 Masquer le contenu";
+  } else {
+    lbl.textContent=lbl.dataset.orig||lbl.textContent;
+  }
 }
 
 /* ---- WHATSAPP ---- */
