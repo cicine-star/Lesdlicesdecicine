@@ -547,6 +547,7 @@ body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);fon
         <button class="sidebar-item" id="si-avis" onclick="setMainTab('avis');closeSidebar()"><span class="si-emoji">💬</span>Avis</button>
         <button class="sidebar-item" id="si-promos" onclick="setMainTab('promos');closeSidebar()"><span class="si-emoji">🏷️</span>Codes promo</button>
         <button class="sidebar-item" id="si-cat-photos" onclick="openCatCardsSheet();closeSidebar()"><span class="si-emoji">📂</span>Photos réalisations</button>
+        <button class="sidebar-item" id="si-box-photos" onclick="openBoxPhotosSheet();closeSidebar()"><span class="si-emoji">📦</span>Photos des Box</button>
       </div>
       <div class="sidebar-sep"></div>
 
@@ -3846,6 +3847,34 @@ function renderSecPanel(cfg){
 
 function openCatCardsSheet(){
   openModal('<div class="bs-title">📂 Photos réalisations</div>'+renderCatCardsPanel()+'<button class="bs-btn-secondary" onclick="closeModal()">Fermer</button>');
+}
+
+function boxPhotoRow(label,key){
+  var val=shopSettings[key]||'';
+  var thumb=val?('<img id="prev-'+key+'" src="'+val+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px;border:2px solid var(--caramel);flex-shrink:0;">'):('<div id="prev-'+key+'" style="width:60px;height:60px;background:var(--fond2);border:2px dashed var(--caramel);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">📷</div>');
+  return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bordure);">'+thumb+'<div style="flex:1;"><div style="font-size:.82rem;font-weight:700;color:var(--brun);margin-bottom:5px;">'+label+'</div><label style="cursor:pointer;background:var(--caramel);color:#fff;padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:700;display:inline-block;">📱 Choisir<input type="file" accept="image/*" style="display:none" onchange="uploadSettingPhoto(\''+key+'\',this,\'prev-'+key+'\',false)"/></label>'+(val?'<button onclick="clearBoxPhoto(\''+key+'\')" style="margin-left:6px;background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5;border-radius:8px;padding:6px 10px;font-size:.75rem;font-weight:700;cursor:pointer;">✕ Suppr.</button>':'')+'</div></div>';
+}
+
+function clearBoxPhoto(key){
+  if(!confirm('Supprimer la photo ?'))return;
+  sb.from('settings').upsert([{key:key,value:''}],{onConflict:'key'}).then(function(r){
+    if(r.error){showNotif('Erreur : '+r.error.message);}
+    else{shopSettings[key]='';openBoxPhotosSheet();showNotif('Photo supprimée');}
+  });
+}
+
+function openBoxPhotosSheet(){
+  var html='<div class="bs-title">📦 Photos des Box</div>'+
+    '<div style="font-size:.75rem;color:var(--doux);margin-bottom:12px;line-height:1.5;">Ces photos apparaissent en haut de chaque catégorie sur la page <strong>Nos Box</strong>. Formats recommandés : JPG/PNG, paysage ou carré.</div>'+
+    '<div class="ed-card">'+
+    boxPhotoRow('🍰 Délibox Sucrée','box_sucree_photo')+
+    boxPhotoRow('🍔 Délibox Salée','box_salee_photo')+
+    boxPhotoRow('🎉 Délibox Mixte','box_mixte_photo')+
+    boxPhotoRow('🎂 Box Anniversaire','box_anniversaire_photo')+
+    boxPhotoRow('🎄 Délices de Noël','box_noel_photo')+
+    '</div>'+
+    '<button class="bs-btn-secondary" onclick="closeModal()" style="margin-top:4px;">Fermer</button>';
+  openModal(html);
 }
 function renderCatCardsPanel(){
   var html='<div style="display:flex;flex-direction:column;gap:10px;" id="catCardsEditor">';

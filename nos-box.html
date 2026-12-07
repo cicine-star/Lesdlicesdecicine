@@ -114,6 +114,10 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 /* STICKY */
 .sticky-order{position:fixed;bottom:0;left:0;right:0;z-index:97;background:#fff;border-top:1.5px solid var(--bordure);padding:10px 14px;box-shadow:0 -4px 18px rgba(92,46,14,.13);}
 .sticky-order a{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:.85rem;padding:13px;border-radius:40px;text-decoration:none;}
+
+/* BOX PHOTO */
+.cat-photo{width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin-bottom:14px;display:block;box-shadow:0 4px 14px rgba(92,46,14,.14);}
+.cat-photo-wrap{display:none;}
 </style>
 </head>
 <body>
@@ -180,6 +184,9 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- ===== DÉLIBOX SUCRÉE ===== -->
 <div class="box-section active" id="tab-sucree">
+  <div class="cat-photo-wrap" id="photo-wrap-sucree">
+    <img class="cat-photo" id="photo-sucree" src="" alt="Délibox Sucrée"/>
+  </div>
   <div class="cat-header">
     <div class="cat-emoji">🍰</div>
     <div class="cat-title">Délibox Sucrée</div>
@@ -260,6 +267,9 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- ===== DÉLIBOX SALÉE ===== -->
 <div class="box-section" id="tab-salee">
+  <div class="cat-photo-wrap" id="photo-wrap-salee">
+    <img class="cat-photo" id="photo-salee" src="" alt="Délibox Salée"/>
+  </div>
   <div class="cat-header">
     <div class="cat-emoji">🍔</div>
     <div class="cat-title">Délibox Salée</div>
@@ -339,6 +349,9 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- ===== DÉLIBOX MIXTE ===== -->
 <div class="box-section" id="tab-mixte">
+  <div class="cat-photo-wrap" id="photo-wrap-mixte">
+    <img class="cat-photo" id="photo-mixte" src="" alt="Délibox Mixte"/>
+  </div>
   <div class="cat-header">
     <div class="cat-emoji">🎉</div>
     <div class="cat-title">Délibox Mixte</div>
@@ -461,6 +474,9 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- ===== BOX ANNIVERSAIRE ===== -->
 <div class="box-section" id="tab-anniversaire">
+  <div class="cat-photo-wrap" id="photo-wrap-anniversaire">
+    <img class="cat-photo" id="photo-anniversaire" src="" alt="Box Anniversaire"/>
+  </div>
   <div class="cat-header">
     <div class="cat-emoji">🎂</div>
     <div class="cat-title">Box Anniversaire</div>
@@ -496,6 +512,9 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- ===== DÉLICES DE NOËL ===== -->
 <div class="box-section" id="tab-noel">
+  <div class="cat-photo-wrap" id="photo-wrap-noel">
+    <img class="cat-photo" id="photo-noel" src="" alt="Délices de Noël"/>
+  </div>
   <div class="cat-header">
     <div class="cat-emoji">🎄</div>
     <div class="cat-title">Délices de Noël</div>
@@ -600,7 +619,36 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   <p style="font-size:.62rem;color:#8a6a60;margin-top:8px;">Photos non contractuelles</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
+var SB_URL="https://uousxxvrgcyvyaahdtda.supabase.co";
+var SB_KEY="sb_publishable_MhxgfdKYdDI6NHLszuXl5A_3B4sOplm";
+var sb=supabase.createClient(SB_URL,SB_KEY);
+
+var BOX_PHOTO_KEYS=[
+  {key:"box_sucree_photo",id:"sucree"},
+  {key:"box_salee_photo",id:"salee"},
+  {key:"box_mixte_photo",id:"mixte"},
+  {key:"box_anniversaire_photo",id:"anniversaire"},
+  {key:"box_noel_photo",id:"noel"}
+];
+
+async function loadBoxPhotos(){
+  try{
+    var keys=BOX_PHOTO_KEYS.map(function(b){return b.key;});
+    var {data}=await sb.from("settings").select("key,value").in("key",keys);
+    if(!data)return;
+    data.forEach(function(row){
+      if(!row.value)return;
+      var match=BOX_PHOTO_KEYS.find(function(b){return b.key===row.key;});
+      if(!match)return;
+      var img=document.getElementById("photo-"+match.id);
+      var wrap=document.getElementById("photo-wrap-"+match.id);
+      if(img&&wrap){img.src=row.value;wrap.style.display="block";}
+    });
+  }catch(e){}
+}
+
 function openSidebar(){document.getElementById("sbPanel").classList.add("open");document.getElementById("sbOverlay").classList.add("open");}
 function closeSidebar(){document.getElementById("sbPanel").classList.remove("open");document.getElementById("sbOverlay").classList.remove("open");}
 
@@ -622,6 +670,8 @@ function toggleDetail(head){
   btn.classList.toggle("open");
   btn.textContent=isOpen?"Voir ▾":"Masquer ▴";
 }
+
+loadBoxPhotos();
 </script>
 </body>
 </html>
