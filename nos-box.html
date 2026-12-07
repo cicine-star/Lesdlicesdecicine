@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Découvrez nos box gourmandes : Délibox Sucrée, Salée, Mixte, Box Anniversaire et Délices de Noël. Commandez sur WhatsApp au 0696 11 14 40."/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<title>Nos Box — Les Délices de Cicine</title>
+<style>
+:root{--fond:#FBE9E7;--fond2:#F5DCDA;--blanc:#FFFFFF;--bordure:#EDD5D2;--brun:#5C2E0E;--caramel:#A0522D;--texte:#2A1A14;--doux:#6B4C42;--rose:#F7C5C0;--fuchsia:#E8407A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);font-size:16px;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid var(--bordure);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 2px 8px rgba(92,46,14,.07);}
+.nav-left{display:flex;align-items:center;gap:10px;}
+.nav-cake{background:none;border:none;font-size:1.5rem;cursor:pointer;padding:2px;line-height:1;display:flex;align-items:center;}
+.nav-logo{font-family:"Dancing Script",cursive;font-size:1.35rem;color:var(--brun);text-decoration:none;}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.nav-back{color:var(--doux);font-size:.78rem;font-weight:700;text-decoration:none;padding:7px 11px;border:1.5px solid var(--bordure);border-radius:20px;}
+
+/* SIDEBAR */
+.sb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;}
+.sb-overlay.open{opacity:1;pointer-events:all;}
+.sb-panel{position:fixed;top:0;left:0;height:100%;width:260px;max-width:80vw;background:#fff;z-index:201;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(92,46,14,.18);}
+.sb-panel.open{transform:translateX(0);}
+.sb-head{background:var(--brun);padding:20px 18px 16px;display:flex;align-items:center;justify-content:space-between;}
+.sb-brand{font-family:"Dancing Script",cursive;font-size:1.25rem;color:#f0e0d6;}
+.sb-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.4rem;cursor:pointer;line-height:1;padding:2px;}
+.sb-body{flex:1;overflow-y:auto;padding:10px 0;}
+.sb-link{display:flex;align-items:center;gap:12px;padding:13px 20px;color:var(--texte);text-decoration:none;font-size:.9rem;font-weight:600;border-bottom:1px solid var(--bordure);transition:background .15s;}
+.sb-link:hover,.sb-link.active{background:var(--fond2);color:var(--brun);}
+.sb-link-icon{font-size:1.2rem;width:24px;text-align:center;}
+.sb-foot{padding:16px 20px;border-top:1.5px solid var(--bordure);}
+.sb-social{display:flex;gap:8px;justify-content:center;}
+.sb-soc{font-size:1.3rem;text-decoration:none;opacity:.75;}
+
+/* HERO */
+.page-hero{background:linear-gradient(135deg,var(--brun) 0%,var(--caramel) 60%,#d4845a 100%);padding:28px 16px 20px;text-align:center;position:relative;overflow:hidden;}
+.page-hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:28px;background:var(--fond);clip-path:ellipse(55% 100% at 50% 100%);}
+.page-hero-emoji{font-size:2.6rem;margin-bottom:8px;line-height:1;}
+.page-hero-title{font-family:"Dancing Script",cursive;font-size:2.1rem;color:#fff;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.2);}
+.page-hero-sub{font-size:.74rem;color:rgba(255,255,255,.8);line-height:1.5;}
+
+/* TABS */
+.tabs-wrap{background:#fff;border-bottom:2px solid var(--bordure);position:sticky;top:57px;z-index:98;overflow-x:auto;scrollbar-width:none;}
+.tabs-wrap::-webkit-scrollbar{display:none;}
+.tabs-row{display:flex;min-width:max-content;padding:0 8px;}
+.tab-btn{flex-shrink:0;background:none;border:none;padding:12px 14px;font-family:"Lato",sans-serif;font-size:.75rem;font-weight:700;color:var(--doux);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .2s;white-space:nowrap;}
+.tab-btn.active{color:var(--fuchsia);border-bottom-color:var(--fuchsia);}
+
+/* SECTIONS */
+.box-section{display:none;padding:16px 14px 24px;}
+.box-section.active{display:block;}
+
+/* BOX CATEGORY HEADER */
+.cat-header{text-align:center;margin-bottom:16px;}
+.cat-emoji{font-size:2.2rem;line-height:1;margin-bottom:6px;}
+.cat-title{font-family:"Dancing Script",cursive;font-size:1.6rem;color:var(--brun);margin-bottom:4px;}
+.cat-sub{font-size:.73rem;color:var(--doux);line-height:1.5;}
+
+/* BOX CARDS */
+.box-cards{display:flex;flex-direction:column;gap:14px;}
+.box-card{background:#fff;border-radius:18px;border:2px solid var(--bordure);overflow:hidden;box-shadow:0 3px 12px rgba(92,46,14,.09);}
+.box-card-head{padding:14px 16px 12px;cursor:pointer;display:flex;align-items:center;gap:12px;}
+.box-card-head:active{background:var(--fond);}
+.box-size-badge{background:linear-gradient(135deg,var(--fuchsia),#c0306a);color:#fff;border-radius:30px;padding:5px 12px;font-size:.72rem;font-weight:700;white-space:nowrap;flex-shrink:0;}
+.box-price-big{font-family:"Dancing Script",cursive;font-size:1.6rem;color:var(--brun);flex:1;text-align:right;}
+.box-toggle-btn{background:none;border:none;color:var(--caramel);font-size:.75rem;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:20px;border:1.5px solid var(--bordure);display:flex;align-items:center;gap:4px;white-space:nowrap;transition:all .2s;}
+.box-toggle-btn.open{background:var(--fond2);color:var(--brun);}
+
+.box-detail{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.box-detail.open{max-height:600px;}
+.box-detail-inner{padding:0 16px 16px;}
+.box-detail-sep{height:1.5px;background:var(--bordure);margin-bottom:14px;}
+
+/* COMPOSITION */
+.comp-title{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--caramel);margin-bottom:8px;}
+.comp-cols{display:flex;gap:12px;}
+.comp-col{flex:1;background:var(--fond);border-radius:12px;padding:10px 12px;}
+.comp-col-title{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.comp-items{display:flex;flex-direction:column;gap:4px;}
+.comp-item{font-size:.74rem;color:var(--texte);display:flex;align-items:center;gap:6px;line-height:1.3;}
+.comp-item::before{content:"♥";color:var(--fuchsia);font-size:.6rem;flex-shrink:0;}
+
+/* NOTE */
+.box-note{background:#fff8f0;border:1.5px solid #f5d8c0;border-radius:10px;padding:9px 12px;margin-top:12px;font-size:.72rem;color:var(--doux);line-height:1.5;}
+.box-note strong{color:var(--brun);}
+
+/* ORDER BUTTON */
+.order-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:.82rem;padding:12px 16px;border-radius:40px;text-decoration:none;margin-top:12px;box-shadow:0 3px 10px rgba(37,211,102,.3);}
+.order-btn:active{opacity:.9;}
+
+/* SPECIAL: NOEL CARD */
+.noel-banner{background:linear-gradient(135deg,#8B0000,#C41E3A);border-radius:16px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.noel-banner-text{flex:1;}
+.noel-banner-title{font-family:"Dancing Script",cursive;font-size:1.1rem;color:#fff;margin-bottom:2px;}
+.noel-banner-sub{font-size:.65rem;color:rgba(255,255,255,.8);line-height:1.4;}
+.noel-limited{background:#FFD700;color:#8B0000;font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:4px;display:inline-block;letter-spacing:.06em;}
+
+/* ANNIV SPECIAL */
+.anniv-card{background:linear-gradient(135deg,#fff5f8,#fce4f0);border:2px solid var(--fuchsia);border-radius:18px;padding:16px;text-align:center;}
+.anniv-price{font-family:"Dancing Script",cursive;font-size:2.4rem;color:var(--brun);line-height:1;}
+.anniv-info{font-size:.7rem;color:var(--doux);line-height:1.5;margin-top:6px;}
+.anniv-items{background:#fff;border-radius:12px;padding:10px 14px;margin:12px 0;text-align:left;}
+
+/* FOOTER */
+footer{background:var(--brun);color:#e8d5c8;padding:24px 14px 90px;text-align:center;}
+.flogo{font-family:"Dancing Script",cursive;font-size:1.4rem;color:#f0e0d6;margin-bottom:7px;}
+footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
+.flinks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
+.flink{color:#e8d5c8;font-size:.68rem;text-decoration:none;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;}
+
+/* STICKY */
+.sticky-order{position:fixed;bottom:0;left:0;right:0;z-index:97;background:#fff;border-top:1.5px solid var(--bordure);padding:10px 14px;box-shadow:0 -4px 18px rgba(92,46,14,.13);}
+.sticky-order a{display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:.85rem;padding:13px;border-radius:40px;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sb-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+<div class="sb-panel" id="sbPanel">
+  <div class="sb-head">
+    <span class="sb-brand">Les Délices de Cicine</span>
+    <button class="sb-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sb-body">
+    <a href="index.html" class="sb-link"><span class="sb-link-icon">🏠</span>Accueil</a>
+    <a href="commander.html" class="sb-link"><span class="sb-link-icon">🧁</span>Commander</a>
+    <a href="produits.html" class="sb-link"><span class="sb-link-icon">🛍️</span>Nos produits</a>
+    <a href="nos-box.html" class="sb-link active"><span class="sb-link-icon">📦</span>Nos Box</a>
+    <a href="devis.html" class="sb-link"><span class="sb-link-icon">✨</span>Devis personnalisé</a>
+    <a href="composer-box.html" class="sb-link" style="background:linear-gradient(90deg,#fff5f8,#fff);border-left:3px solid var(--fuchsia);"><span class="sb-link-icon">🎁</span>Composer ma box</a>
+    <a href="realisations.html" class="sb-link"><span class="sb-link-icon">📸</span>Réalisations</a>
+    <a href="avis.html" class="sb-link"><span class="sb-link-icon">💬</span>Avis clients</a>
+    <a href="blog.html" class="sb-link"><span class="sb-link-icon">📝</span>Blog</a>
+    <a href="apropos.html" class="sb-link"><span class="sb-link-icon">💕</span>À propos</a>
+    <a href="panier.html" class="sb-link"><span class="sb-link-icon">🛒</span>Mon panier</a>
+    <a href="cgv.html" class="sb-link"><span class="sb-link-icon">📄</span>CGV</a>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-social">
+      <a href="https://www.instagram.com/lesdelices_de_cicine?igsh=MXEzYXJjYmozcjhsbQ%3D%3D&utm_source=qr" class="sb-soc" target="_blank" rel="noopener">📸</a>
+      <a href="https://www.facebook.com/profile.php?id=61586132193455" class="sb-soc" target="_blank" rel="noopener">👍</a>
+      <a href="https://wa.me/596696111440" class="sb-soc" target="_blank">💬</a>
+    </div>
+    <p style="text-align:center;font-size:.65rem;color:var(--doux);margin-top:8px;">📍 Le Vauclin · 0696 11 14 40</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <button class="nav-cake" onclick="openSidebar()" title="Menu">🎂</button>
+    <a class="nav-logo" href="index.html">Les Délices de Cicine</a>
+  </div>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Accueil</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-emoji">📦</div>
+  <div class="page-hero-title">Nos Box</div>
+  <div class="page-hero-sub">Des assortiments gourmands tout préparés<br/>prêts à régaler vos proches 🩷</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-row">
+    <button class="tab-btn active" onclick="showTab('sucree')">🍰 Sucrée</button>
+    <button class="tab-btn" onclick="showTab('salee')">🍔 Salée</button>
+    <button class="tab-btn" onclick="showTab('mixte')">🎉 Mixte</button>
+    <button class="tab-btn" onclick="showTab('anniversaire')">🎂 Anniversaire</button>
+    <button class="tab-btn" onclick="showTab('noel')">🎄 Noël</button>
+  </div>
+</div>
+
+<!-- ===== DÉLIBOX SUCRÉE ===== -->
+<div class="box-section active" id="tab-sucree">
+  <div class="cat-header">
+    <div class="cat-emoji">🍰</div>
+    <div class="cat-title">Délibox Sucrée</div>
+    <div class="cat-sub">Un assortiment gourmand et raffiné<br/>Choux · Éclairs · Tartelettes · Fondants</div>
+  </div>
+
+  <div class="box-cards">
+
+    <!-- 20 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">20 pièces</span>
+        <span class="box-price-big">26,00€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition</div>
+          <div class="comp-items">
+            <div class="comp-item">5 Choux</div>
+            <div class="comp-item">5 Éclairs</div>
+            <div class="comp-item">5 Tartelettes</div>
+            <div class="comp-item">5 Fondants</div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Sucr%C3%A9e%2020%20pi%C3%A8ces%20(26%2C00%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 60 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">60 pièces</span>
+        <span class="box-price-big">78,00€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition</div>
+          <div class="comp-items">
+            <div class="comp-item">15 Choux</div>
+            <div class="comp-item">15 Éclairs</div>
+            <div class="comp-item">15 Tartelettes</div>
+            <div class="comp-item">15 Fondants</div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Sucr%C3%A9e%2060%20pi%C3%A8ces%20(78%2C00%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 100 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">100 pièces</span>
+        <span class="box-price-big">130,00€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition</div>
+          <div class="comp-items">
+            <div class="comp-item">25 Choux</div>
+            <div class="comp-item">25 Éclairs</div>
+            <div class="comp-item">25 Tartelettes</div>
+            <div class="comp-item">25 Fondants</div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Sucr%C3%A9e%20100%20pi%C3%A8ces%20(130%2C00%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="box-note" style="margin-top:16px;">📍 Sur commande · <strong>Le Vauclin, Martinique</strong> · 0696 11 14 40</div>
+</div>
+
+<!-- ===== DÉLIBOX SALÉE ===== -->
+<div class="box-section" id="tab-salee">
+  <div class="cat-header">
+    <div class="cat-emoji">🍔</div>
+    <div class="cat-title">Délibox Salée</div>
+    <div class="cat-sub">Le plaisir du salé en toute gourmandise<br/>Hot-dogs · Burgers · Wraps · Pizzas</div>
+  </div>
+
+  <div class="box-cards">
+
+    <!-- 20 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">20 pièces</span>
+        <span class="box-price-big">29,50€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition</div>
+          <div class="comp-items">
+            <div class="comp-item">5 Hot-dogs</div>
+            <div class="comp-item">5 Burgers</div>
+            <div class="comp-item">5 Wraps</div>
+            <div class="comp-item">5 Pizzas</div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Sal%C3%A9e%2020%20pi%C3%A8ces%20(29%2C50%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 60 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">60 pièces</span>
+        <span class="box-price-big">88,50€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition</div>
+          <div class="comp-items">
+            <div class="comp-item">15 Hot-dogs</div>
+            <div class="comp-item">15 Burgers</div>
+            <div class="comp-item">15 Wraps</div>
+            <div class="comp-item">15 Pizzas</div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Sal%C3%A9e%2060%20pi%C3%A8ces%20(88%2C50%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 75 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">75 pièces</span>
+        <span class="box-price-big">107,50€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition</div>
+          <div class="comp-items">
+            <div class="comp-item">25 Pizzas</div>
+            <div class="comp-item">25 Burgers</div>
+            <div class="comp-item">25 Hot-dogs</div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Sal%C3%A9e%2075%20pi%C3%A8ces%20(107%2C50%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="box-note" style="margin-top:16px;">📍 Sur commande · <strong>Le Vauclin, Martinique</strong> · 0696 11 14 40</div>
+</div>
+
+<!-- ===== DÉLIBOX MIXTE ===== -->
+<div class="box-section" id="tab-mixte">
+  <div class="cat-header">
+    <div class="cat-emoji">🎉</div>
+    <div class="cat-title">Délibox Mixte</div>
+    <div class="cat-sub">Un assortiment salé et sucré, pour toutes vos occasions !</div>
+  </div>
+
+  <div class="box-cards">
+
+    <!-- 20 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">20 pièces</span>
+        <span class="box-price-big">28,70€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition · 10 salées + 10 sucrées</div>
+          <div class="comp-cols">
+            <div class="comp-col">
+              <div class="comp-col-title">🍔 Salées</div>
+              <div class="comp-items">
+                <div class="comp-item">3 Burgers</div>
+                <div class="comp-item">3 Hot-dogs</div>
+                <div class="comp-item">2 Pizzas</div>
+                <div class="comp-item">2 Wraps</div>
+              </div>
+            </div>
+            <div class="comp-col">
+              <div class="comp-col-title">🍰 Sucrées</div>
+              <div class="comp-items">
+                <div class="comp-item">3 Choux</div>
+                <div class="comp-item">3 Éclairs</div>
+                <div class="comp-item">2 Tartelettes</div>
+                <div class="comp-item">2 Fondants</div>
+              </div>
+            </div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Mixte%2020%20pi%C3%A8ces%20(28%2C70%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 60 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">60 pièces</span>
+        <span class="box-price-big">86,80€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition · 30 salées + 30 sucrées</div>
+          <div class="comp-cols">
+            <div class="comp-col">
+              <div class="comp-col-title">🍔 Salées</div>
+              <div class="comp-items">
+                <div class="comp-item">8 Burgers</div>
+                <div class="comp-item">8 Hot-dogs</div>
+                <div class="comp-item">7 Pizzas</div>
+                <div class="comp-item">7 Wraps</div>
+              </div>
+            </div>
+            <div class="comp-col">
+              <div class="comp-col-title">🍰 Sucrées</div>
+              <div class="comp-items">
+                <div class="comp-item">8 Choux</div>
+                <div class="comp-item">8 Éclairs</div>
+                <div class="comp-item">7 Tartelettes</div>
+                <div class="comp-item">7 Fondants</div>
+              </div>
+            </div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Mixte%2060%20pi%C3%A8ces%20(86%2C80%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 100 pièces -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">100 pièces</span>
+        <span class="box-price-big">144,90€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Composition · 50 salées + 50 sucrées</div>
+          <div class="comp-cols">
+            <div class="comp-col">
+              <div class="comp-col-title">🍔 Salées</div>
+              <div class="comp-items">
+                <div class="comp-item">13 Burgers</div>
+                <div class="comp-item">13 Hot-dogs</div>
+                <div class="comp-item">12 Pizzas</div>
+                <div class="comp-item">12 Wraps</div>
+              </div>
+            </div>
+            <div class="comp-col">
+              <div class="comp-col-title">🍰 Sucrées</div>
+              <div class="comp-items">
+                <div class="comp-item">13 Choux</div>
+                <div class="comp-item">13 Éclairs</div>
+                <div class="comp-item">12 Tartelettes</div>
+                <div class="comp-item">12 Fondants</div>
+              </div>
+            </div>
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20D%C3%A9libox%20Mixte%20100%20pi%C3%A8ces%20(144%2C90%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="box-note" style="margin-top:16px;">📍 Sur commande · <strong>Le Vauclin, Martinique</strong> · 0696 11 14 40</div>
+</div>
+
+<!-- ===== BOX ANNIVERSAIRE ===== -->
+<div class="box-section" id="tab-anniversaire">
+  <div class="cat-header">
+    <div class="cat-emoji">🎂</div>
+    <div class="cat-title">Box Anniversaire</div>
+    <div class="cat-sub">Une box gourmande pour célébrer vos plus beaux moments !</div>
+  </div>
+
+  <div class="anniv-card">
+    <div class="anniv-price">70 €</div>
+    <div class="anniv-items">
+      <div class="comp-title" style="margin-bottom:8px;">La box comprend</div>
+      <div class="comp-items">
+        <div class="comp-item">1 Bento (confiture / mont-blanc / forêt-noire / chocolat / vanille)</div>
+        <div class="comp-item">1 Mignonnette Hennessy</div>
+        <div class="comp-item">6 Hot-dogs mignardises</div>
+        <div class="comp-item">6 Burgers</div>
+        <div class="comp-item">6 Wraps</div>
+        <div class="comp-item">6 Pizzas mignardises</div>
+      </div>
+    </div>
+    <div class="box-note">
+      <strong>⚠️ Informations importantes</strong><br/>
+      • Réservation minimum 3 jours à l'avance<br/>
+      • Un acompte est nécessaire pour valider la commande
+    </div>
+    <a class="order-btn" style="margin-top:14px;" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Box%20Anniversaire%20(70%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20et%20les%20modalit%C3%A9s%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+  </div>
+
+  <div class="box-note" style="margin-top:14px;">
+    💡 Vous souhaitez personnaliser votre box anniversaire ?
+    <a href="devis.html" style="color:var(--fuchsia);font-weight:700;text-decoration:none;"> Faites une demande de devis ›</a>
+  </div>
+</div>
+
+<!-- ===== DÉLICES DE NOËL ===== -->
+<div class="box-section" id="tab-noel">
+  <div class="cat-header">
+    <div class="cat-emoji">🎄</div>
+    <div class="cat-title">Délices de Noël</div>
+    <div class="cat-sub">Pour un Noël gourmand et plein de délices 🩷</div>
+  </div>
+
+  <div class="noel-banner">
+    <span style="font-size:1.8rem;line-height:1;">🎁</span>
+    <div class="noel-banner-text">
+      <div class="noel-banner-title">Édition limitée</div>
+      <div class="noel-banner-sub">Plus de commandes après le 21 décembre.<br/>Réservez dès maintenant !</div>
+      <span class="noel-limited">⏰ Disponible jusqu'au 21 déc.</span>
+    </div>
+  </div>
+
+  <div class="box-cards">
+
+    <!-- Box Duo -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">Box Duo</span>
+        <span class="box-price-big">50,00€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Un assortiment salé &amp; sucré à partager à deux</div>
+          <div class="comp-items">
+            <div class="comp-item">1 Bento pour 2</div>
+            <div class="comp-item">1 Natte</div>
+            <div class="comp-item">Mini-burgers</div>
+            <div class="comp-item">Mini hot-dogs</div>
+            <div class="comp-item">Mini-pizzas</div>
+            <div class="comp-item">6 Pâtés salés</div>
+          </div>
+          <div class="box-note" style="margin-top:10px;">
+            <strong>🍰 Saveurs de bento au choix</strong><br/>
+            • Chocolat blanc &amp; fruits rouges<br/>
+            • Chocolat noir &amp; croustillant praliné
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%20Duo%20D%C3%A9lices%20de%20No%C3%ABl%20(50%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box Festive -->
+    <div class="box-card">
+      <div class="box-card-head" onclick="toggleDetail(this)">
+        <span class="box-size-badge">Box Festive</span>
+        <span class="box-price-big">140,00€</span>
+        <button class="box-toggle-btn">Voir ▾</button>
+      </div>
+      <div class="box-detail">
+        <div class="box-detail-inner">
+          <div class="box-detail-sep"></div>
+          <div class="comp-title">Toute notre gamme de bouchées salées et sucrées</div>
+          <div class="comp-items">
+            <div class="comp-item">1 Bento</div>
+            <div class="comp-item">6 Choux</div>
+            <div class="comp-item">6 Éclairs ou Tartelettes</div>
+            <div class="comp-item">1 Pain au beurre (1 kg)</div>
+            <div class="comp-item">18 Pâtés salés</div>
+            <div class="comp-item">12 Burgers</div>
+            <div class="comp-item">12 Hot-dogs</div>
+            <div class="comp-item">12 Pizzas</div>
+          </div>
+          <div class="box-note" style="margin-top:10px;">
+            <strong>🍰 Saveurs de bento au choix</strong><br/>
+            • Chocolat blanc &amp; fruits rouges<br/>
+            • Chocolat noir &amp; croustillant praliné
+          </div>
+          <a class="order-btn" href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20la%20Box%20Festive%20D%C3%A9lices%20de%20No%C3%ABl%20(140%E2%82%AC).%20Pouvez-vous%20me%20confirmer%20la%20disponibilit%C3%A9%20%3F%20Merci%20%F0%9F%A9%B7" target="_blank">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="box-note" style="margin-top:14px;border-color:#C41E3A;background:#fff5f5;">
+    📍 Réservez vite — dernières commandes acceptées avant le 21 décembre !<br/>
+    <strong>Le Vauclin, Martinique · 0696 11 14 40</strong>
+  </div>
+</div>
+
+<!-- STICKY ORDER -->
+<div class="sticky-order">
+  <a href="https://wa.me/596696111440?text=Bonjour%2C%20je%20souhaite%20commander%20une%20box%20%F0%9F%A9%B7" target="_blank">💬 Commander une box sur WhatsApp</a>
+</div>
+
+<footer>
+  <div class="flogo">Les Délices de Cicine</div>
+  <p>Pâtisserie artisanale · Le Vauclin, Martinique</p>
+  <p style="margin:4px 0 10px;">📞 0696 11 14 40</p>
+  <div class="flinks">
+    <a href="index.html" class="flink">Accueil</a>
+    <a href="commander.html" class="flink">Commander</a>
+    <a href="nos-box.html" class="flink">Nos Box</a>
+    <a href="composer-box.html" class="flink">Composer ma box</a>
+    <a href="cgv.html" class="flink">CGV</a>
+  </div>
+  <p style="font-size:.62rem;color:#8a6a60;margin-top:8px;">Photos non contractuelles</p>
+</footer>
+
+<script>
+function openSidebar(){document.getElementById("sbPanel").classList.add("open");document.getElementById("sbOverlay").classList.add("open");}
+function closeSidebar(){document.getElementById("sbPanel").classList.remove("open");document.getElementById("sbOverlay").classList.remove("open");}
+
+function showTab(id){
+  document.querySelectorAll(".box-section").forEach(function(el){el.classList.remove("active");});
+  document.querySelectorAll(".tab-btn").forEach(function(btn){btn.classList.remove("active");});
+  var section=document.getElementById("tab-"+id);
+  if(section)section.classList.add("active");
+  event.currentTarget.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleDetail(head){
+  var card=head.parentElement;
+  var detail=card.querySelector(".box-detail");
+  var btn=head.querySelector(".box-toggle-btn");
+  var isOpen=detail.classList.contains("open");
+  detail.classList.toggle("open");
+  btn.classList.toggle("open");
+  btn.textContent=isOpen?"Voir ▾":"Masquer ▴";
+}
+</script>
+</body>
+</html>
