@@ -654,6 +654,28 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
         if(lbl&&item.label)lbl.textContent=item.label;
       });
     }catch(e){}}
+    // Offres saisonnières
+    if(s.seasonal_offers){try{
+      var offs=JSON.parse(s.seasonal_offers);
+      var activeOff=offs.filter(function(o){return o.active;});
+      if(activeOff.length>0){
+        var o=activeOff[0];
+        var from=o.color_from||"#E8407A";
+        var card=document.createElement("a");
+        card.href="nos-box.html";
+        card.id="seasonal-banner";
+        card.style.cssText="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,"+from+","+from+"cc);border-radius:16px;padding:14px 16px;text-decoration:none;margin:12px 14px 0;";
+        card.innerHTML='<span style="font-size:2rem;line-height:1;">'+o.emoji+'</span>'+
+          '<div style="flex:1;">'+
+          '<div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.8);margin-bottom:2px;">✨ Offre du moment</div>'+
+          '<div style="font-family:\'Dancing Script\',cursive;font-size:1.2rem;color:#fff;margin-bottom:2px;">'+o.name+'</div>'+
+          '<div style="font-size:.68rem;color:rgba(255,255,255,.85);line-height:1.4;">'+o.tagline+'</div>'+
+          '</div>'+
+          '<span style="color:rgba(255,255,255,.6);font-size:1.3rem;font-weight:700;">›</span>';
+        var quickSec=document.getElementById("section-quick");
+        if(quickSec)quickSec.insertAdjacentElement("beforebegin",card);
+      }
+    }catch(e){}}
     // CTA
     setText("site-cta-title",s.cta_title);setText("site-cta-sub",s.cta_sub);
     setFz("site-cta-title","cta_title_size","1.6rem");setFz("site-cta-sub","cta_sub_size","0.73rem");
