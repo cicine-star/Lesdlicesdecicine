@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
 <title>Composer ma box — Les Délices de Cicine</title>
 <style>
-:root{--fond:#FBE9E7;--fond2:#F5DCDA;--carte:#FEF1EF;--blanc:#FFFFFF;--bordure:#EDD5D2;--brun:#5C2E0E;--caramel:#A0522D;--rose:#E8407A;--texte:#2A1A14;--doux:#6B4C42;}
+:root{--fond:#FBE9E7;--fond2:#F5DCDA;--blanc:#FFFFFF;--bordure:#EDD5D2;--brun:#5C2E0E;--caramel:#A0522D;--rose:#E8407A;--texte:#2A1A14;--doux:#6B4C42;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);min-height:100vh;}
 
@@ -41,7 +41,7 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .field input:focus,.field select:focus{border-color:var(--caramel);}
 .field-err{font-size:.72rem;color:#dc2626;margin-top:4px;display:none;}
 
-/* RADIO TYPE GRID */
+/* RADIO TYPE */
 .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .type-opt{position:relative;}
 .type-opt input{position:absolute;opacity:0;width:0;height:0;}
@@ -70,13 +70,42 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .budget-pill span{font-size:1.3rem;font-weight:700;}
 .budget-pill small{font-size:.7rem;opacity:.8;display:block;}
 
+/* ITEMS PANEL */
+.items-panel{display:none;margin-top:4px;animation:slideDown .28s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.items-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.items-panel-label{font-size:.72rem;font-weight:700;color:var(--texte);}
+.items-sel-all{font-size:.68rem;color:var(--caramel);font-weight:700;cursor:pointer;background:none;border:none;font-family:"Lato",sans-serif;padding:0;}
+.item-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.item-check{position:relative;border:1.5px solid var(--bordure);border-radius:12px;padding:11px 8px 8px;cursor:pointer;background:#fff;transition:.15s;text-align:center;user-select:none;-webkit-tap-highlight-color:transparent;}
+.item-check.selected{border-color:var(--rose);background:#fff5f8;}
+.item-check-tick{position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--bordure);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.55rem;color:transparent;transition:.15s;}
+.item-check.selected .item-check-tick{background:var(--rose);border-color:var(--rose);color:#fff;}
+.item-check-ico{font-size:1.4rem;line-height:1;margin-bottom:4px;}
+.item-check-name{font-size:.67rem;font-weight:700;color:var(--texte);line-height:1.25;margin-bottom:3px;}
+.item-check-price{font-size:.62rem;color:var(--doux);}
+/* Anniversaire info */
+.anniv-card{display:none;background:#fffbf0;border:1.5px solid #f0e0a0;border-radius:14px;padding:14px;margin-top:4px;}
+.anniv-card-title{font-family:"Dancing Script",cursive;font-size:1.1rem;color:var(--brun);margin-bottom:8px;}
+.anniv-card ul{list-style:none;padding:0;}
+.anniv-card li{font-size:.75rem;color:var(--doux);padding:4px 0;border-bottom:1px dashed var(--bordure);display:flex;gap:7px;}
+.anniv-card li:last-child{border-bottom:none;}
+.anniv-card .anniv-note{font-size:.68rem;color:#9f6a00;margin-top:8px;line-height:1.5;}
+.anniv-price{font-size:1.1rem;font-weight:700;color:var(--brun);margin-top:8px;}
+
 /* BOX RESULT */
 .box-result{background:linear-gradient(135deg,#fff8fa,#fff);border:2px solid var(--rose);border-radius:18px;padding:20px 18px;margin-bottom:16px;position:relative;overflow:hidden;}
 .box-result::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--rose),var(--caramel));}
 .box-badge{display:inline-flex;align-items:center;gap:5px;background:var(--rose);color:#fff;border-radius:20px;padding:4px 12px;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px;}
 .box-name{font-family:"Dancing Script",cursive;font-size:1.6rem;color:var(--brun);margin-bottom:2px;line-height:1.2;}
-.box-pieces{font-size:.75rem;color:var(--doux);margin-bottom:12px;}
-.box-items{list-style:none;padding:0;border-top:1px dashed var(--bordure);padding-top:12px;margin-bottom:14px;}
+.box-pieces{font-size:.75rem;color:var(--doux);margin-bottom:4px;}
+.box-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:10px 0;border-top:1px dashed var(--bordure);margin-top:4px;user-select:none;-webkit-tap-highlight-color:transparent;}
+.box-toggle-lbl{font-size:.78rem;font-weight:700;color:var(--caramel);}
+.box-toggle-arr{font-size:.9rem;color:var(--caramel);transition:transform .28s;display:inline-block;line-height:1;}
+.box-toggle-arr.open{transform:rotate(180deg);}
+.box-detail{overflow:hidden;max-height:0;transition:max-height .38s ease;}
+.box-detail.open{max-height:1200px;}
+.box-items{list-style:none;padding:0;padding-top:8px;margin-bottom:14px;}
 .box-items li{display:flex;align-items:center;gap:10px;font-size:.82rem;padding:6px 0;border-bottom:1px dashed var(--bordure);}
 .box-items li:last-child{border-bottom:none;}
 .bi-qty{font-weight:700;color:var(--rose);min-width:32px;font-size:.88rem;}
@@ -86,15 +115,8 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .box-total-lbl{font-size:.8rem;color:var(--doux);}
 .box-total-amt{font-size:1.3rem;font-weight:700;color:var(--brun);}
 .box-note{margin-top:10px;font-size:.72rem;color:var(--doux);background:#fffbf0;border:1px solid #f0e0a0;border-radius:8px;padding:8px 10px;line-height:1.5;}
-/* ACCORDION DÉTAIL */
-.box-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:10px 0;border-top:1px dashed var(--bordure);margin-top:4px;user-select:none;-webkit-tap-highlight-color:transparent;}
-.box-toggle-lbl{font-size:.78rem;font-weight:700;color:var(--caramel);}
-.box-toggle-arr{font-size:.9rem;color:var(--caramel);transition:transform .28s;display:inline-block;line-height:1;}
-.box-toggle-arr.open{transform:rotate(180deg);}
-.box-detail{overflow:hidden;max-height:0;transition:max-height .38s ease;}
-.box-detail.open{max-height:1200px;}
 
-/* ERROR BOX */
+/* ERROR */
 .box-err{background:#fff5f5;border:1.5px solid #fecdd3;border-radius:14px;padding:20px;text-align:center;}
 .box-err-ico{font-size:2rem;margin-bottom:8px;}
 .box-err-msg{font-size:.82rem;color:#9f1239;line-height:1.6;}
@@ -102,11 +124,8 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 /* BUTTONS */
 .btn{display:block;width:100%;padding:14px;border-radius:40px;font-size:.92rem;font-weight:700;cursor:pointer;border:none;text-align:center;text-decoration:none;font-family:"Lato",sans-serif;margin-bottom:10px;transition:.15s;}
 .btn-primary{background:var(--brun);color:#fff;}
-.btn-primary:hover{background:#7A3B1E;}
 .btn-rose{background:var(--rose);color:#fff;}
-.btn-rose:hover{background:#c0306a;}
 .btn-wa{background:#25D366;color:#fff;}
-.btn-wa:hover{background:#1daa55;}
 .btn-secondary{background:#fff;color:var(--brun);border:2px solid var(--bordure);}
 .btn-secondary:hover{background:var(--fond2);}
 
@@ -114,7 +133,6 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .step{display:none;}
 .step.active{display:block;}
 
-/* FOOTER */
 footer{background:var(--brun);color:#e8d5c8;padding:20px 16px;text-align:center;margin-top:20px;}
 .flogo{font-family:"Dancing Script",cursive;font-size:1.2rem;color:#f0e0d6;margin-bottom:6px;}
 footer p{font-size:.72rem;color:#c4a898;}
@@ -131,7 +149,6 @@ footer p{font-size:.72rem;color:#c4a898;}
   <div class="page-title">Composer ma box 🎁</div>
   <p class="page-sub">Je vous prépare une box sur mesure selon votre budget 🩷</p>
 
-  <!-- PROGRESS -->
   <div class="progress-bar">
     <div class="prog-step active" id="progStep1"><div class="prog-dot">1</div><div>Vos infos</div></div>
     <div class="prog-line" id="progLine1"></div>
@@ -140,7 +157,7 @@ footer p{font-size:.72rem;color:#c4a898;}
     <div class="prog-step" id="progStep3"><div class="prog-dot">3</div><div>Résultat</div></div>
   </div>
 
-  <!-- STEP 1 : Infos personnelles -->
+  <!-- STEP 1 -->
   <div class="step active" id="step1">
     <div class="card">
       <div class="card-title">👤 Vos informations</div>
@@ -183,7 +200,7 @@ footer p{font-size:.72rem;color:#c4a898;}
     <button class="btn btn-primary" onclick="goStep2()">Suivant →</button>
   </div>
 
-  <!-- STEP 2 : Composer la box -->
+  <!-- STEP 2 -->
   <div class="step" id="step2">
     <div class="card">
       <div class="card-title">🎁 Composez votre box</div>
@@ -208,42 +225,68 @@ footer p{font-size:.72rem;color:#c4a898;}
         <label>Type de gourmandises *</label>
         <div class="type-grid">
           <div class="type-opt">
-            <input type="radio" name="type" id="t-sucre" value="sucre"/>
+            <input type="radio" name="type" id="t-sucre" value="sucre" onchange="showItemsPanel('sucre')"/>
             <label class="type-label" for="t-sucre"><span class="type-ico">🍬</span><span class="type-txt">Mignardises sucrées</span></label>
           </div>
           <div class="type-opt">
-            <input type="radio" name="type" id="t-sale" value="sale"/>
+            <input type="radio" name="type" id="t-sale" value="sale" onchange="showItemsPanel('sale')"/>
             <label class="type-label" for="t-sale"><span class="type-ico">🧂</span><span class="type-txt">Mignardises salées</span></label>
           </div>
           <div class="type-opt">
-            <input type="radio" name="type" id="t-mixte" value="mixte"/>
+            <input type="radio" name="type" id="t-mixte" value="mixte" onchange="showItemsPanel('mixte')"/>
             <label class="type-label" for="t-mixte"><span class="type-ico">🎉</span><span class="type-txt">Mixte<br/>salé + sucré</span></label>
           </div>
           <div class="type-opt">
-            <input type="radio" name="type" id="t-viennoiseries" value="viennoiseries"/>
+            <input type="radio" name="type" id="t-viennoiseries" value="viennoiseries" onchange="showItemsPanel('viennoiseries')"/>
             <label class="type-label" for="t-viennoiseries"><span class="type-ico">🥐</span><span class="type-txt">Viennoiseries</span></label>
           </div>
           <div class="type-opt">
-            <input type="radio" name="type" id="t-anniv" value="anniversaire"/>
+            <input type="radio" name="type" id="t-anniv" value="anniversaire" onchange="showItemsPanel('anniversaire')"/>
             <label class="type-label" for="t-anniv"><span class="type-ico">🎂</span><span class="type-txt">Box Anniversaire</span></label>
           </div>
           <div class="type-opt">
-            <input type="radio" name="type" id="t-autres" value="autres"/>
+            <input type="radio" name="type" id="t-autres" value="autres" onchange="showItemsPanel('autres')"/>
             <label class="type-label" for="t-autres"><span class="type-ico">✨</span><span class="type-txt">Autres délices</span></label>
           </div>
         </div>
         <div class="field-err" id="err-type">Veuillez choisir un type</div>
+
+        <!-- PRODUITS À COCHER -->
+        <div class="items-panel" id="itemsPanel">
+          <div style="height:10px;"></div>
+          <div class="items-panel-head">
+            <span class="items-panel-label">Choisissez vos produits :</span>
+            <button class="items-sel-all" onclick="selectAllItems()">Tout cocher</button>
+          </div>
+          <div class="item-check-grid" id="itemCheckGrid"></div>
+          <div class="field-err" id="err-items" style="margin-top:6px;">Sélectionnez au moins un produit</div>
+        </div>
+
+        <!-- ANNIVERSAIRE INFO -->
+        <div class="anniv-card" id="annivCard">
+          <div class="anniv-card-title">🎂 Box Anniversaire — composition fixe</div>
+          <ul>
+            <li>🎂 <span>1 Bento (confiture / mont-blanc / forêt-noire / chocolat / vanille)</span></li>
+            <li>🥃 <span>1 Mignonnette Hennessy</span></li>
+            <li>🌭 <span>6 Hot-dogs mignardises</span></li>
+            <li>🍔 <span>6 Burgers bœuf</span></li>
+            <li>🌯 <span>6 Wraps bœuf</span></li>
+            <li>🍕 <span>6 Pizzas mignardises</span></li>
+          </ul>
+          <div class="anniv-price">Total : 70,00€</div>
+          <div class="anniv-note">ℹ️ Réservation minimum 3 jours à l'avance. Un acompte est nécessaire pour valider la commande.</div>
+        </div>
       </div>
     </div>
     <button class="btn btn-rose" onclick="composeBox()">🎁 Composer ma box</button>
     <button class="btn btn-secondary" onclick="goStep1()">← Retour</button>
   </div>
 
-  <!-- STEP 3 : Résultat -->
+  <!-- STEP 3 -->
   <div class="step" id="step3">
     <div id="boxResult"></div>
     <button class="btn btn-wa" onclick="sendWhatsApp()">💬 Envoyer ma box sur WhatsApp</button>
-    <button class="btn btn-secondary" onclick="composeAnother()">🔄 Composer une autre box</button>
+    <button class="btn btn-secondary" id="btnAutre" onclick="composeAnother()">🔄 Composer une autre box</button>
     <button class="btn btn-secondary" onclick="modifierSelection()">✏️ Modifier ma sélection</button>
   </div>
 </div>
@@ -251,87 +294,125 @@ footer p{font-size:.72rem;color:#c4a898;}
 <footer>
   <div class="flogo">Les Délices de Cicine</div>
   <p>📍 Le Vauclin, Martinique · 0696 11 14 40</p>
-  <p style="margin-top:4px;">© 2026 Les Délices de Cicine — Fait avec ❤️</p>
 </footer>
 
 <a href="https://wa.me/596696111440" target="_blank" rel="noopener" title="WhatsApp" style="position:fixed;bottom:22px;right:18px;z-index:9999;background:#25D366;color:#fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 18px rgba(37,211,102,.55);text-decoration:none;animation:wap 2s ease-in-out infinite;">💬</a>
 <style>@keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.55)}50%{box-shadow:0 4px 28px rgba(37,211,102,.85)}}</style>
 
 <script>
-var nbPersonnes = 5;
-var currentBox = null;
-var attemptCount = 0;
+var nbPersonnes=5;
+var currentBox=null;
+var attemptCount=0;
 
-/* ---- CATALOGUE BOX PRÉDÉFINIES ---- */
-var BOXES = [
-  /* Délibox Sucrée */
-  {id:"suc-20",name:"Délibox Sucrée",pieces:"20 pièces",type:"sucre",price:26,
-   items:[{qty:5,name:"Choux",u:1.0},{qty:5,name:"Éclairs",u:1.1},{qty:5,name:"Tartelettes",u:1.1},{qty:5,name:"Fondants",u:2.0}]},
-  {id:"suc-60",name:"Délibox Sucrée",pieces:"60 pièces",type:"sucre",price:78,
-   items:[{qty:15,name:"Choux",u:1.0},{qty:15,name:"Éclairs",u:1.1},{qty:15,name:"Tartelettes",u:1.1},{qty:15,name:"Fondants",u:2.0}]},
-  {id:"suc-100",name:"Délibox Sucrée",pieces:"100 pièces",type:"sucre",price:130,
-   items:[{qty:25,name:"Choux",u:1.0},{qty:25,name:"Éclairs",u:1.1},{qty:25,name:"Tartelettes",u:1.1},{qty:25,name:"Fondants",u:2.0}]},
-  /* Délibox Salée */
-  {id:"sal-20",name:"Délibox Salée",pieces:"20 pièces",type:"sale",price:29.5,
-   items:[{qty:5,name:"Hot-dogs",u:1.6},{qty:5,name:"Burgers bœuf",u:1.6},{qty:5,name:"Wraps bœuf",u:1.6},{qty:5,name:"Pizzas mignardises",u:1.1}]},
-  {id:"sal-60",name:"Délibox Salée",pieces:"60 pièces",type:"sale",price:88.5,
-   items:[{qty:15,name:"Hot-dogs",u:1.6},{qty:15,name:"Burgers bœuf",u:1.6},{qty:15,name:"Wraps bœuf",u:1.6},{qty:15,name:"Pizzas mignardises",u:1.1}]},
-  {id:"sal-75",name:"Délibox Salée",pieces:"75 pièces",type:"sale",price:107.5,
-   items:[{qty:25,name:"Pizzas mignardises",u:1.1},{qty:25,name:"Burgers bœuf",u:1.6},{qty:25,name:"Hot-dogs",u:1.6}]},
-  /* Délibox Mixte */
-  {id:"mix-20",name:"Délibox Mixte",pieces:"20 pièces",type:"mixte",price:28.7,
-   items:[{qty:3,name:"Burgers bœuf",u:1.6},{qty:3,name:"Hot-dogs",u:1.6},{qty:2,name:"Pizzas mignardises",u:1.1},{qty:2,name:"Wraps bœuf",u:1.6},{qty:3,name:"Choux",u:1.0},{qty:3,name:"Éclairs",u:1.1},{qty:2,name:"Tartelettes",u:1.1},{qty:2,name:"Fondants",u:2.0}]},
-  {id:"mix-60",name:"Délibox Mixte",pieces:"60 pièces",type:"mixte",price:86.8,
-   items:[{qty:8,name:"Burgers bœuf",u:1.6},{qty:8,name:"Hot-dogs",u:1.6},{qty:7,name:"Pizzas mignardises",u:1.1},{qty:7,name:"Wraps bœuf",u:1.6},{qty:8,name:"Choux",u:1.0},{qty:8,name:"Éclairs",u:1.1},{qty:7,name:"Tartelettes",u:1.1},{qty:7,name:"Fondants",u:2.0}]},
-  {id:"mix-100",name:"Délibox Mixte",pieces:"100 pièces",type:"mixte",price:144.9,
-   items:[{qty:13,name:"Burgers bœuf",u:1.6},{qty:13,name:"Hot-dogs",u:1.6},{qty:12,name:"Pizzas mignardises",u:1.1},{qty:12,name:"Wraps bœuf",u:1.6},{qty:13,name:"Choux",u:1.0},{qty:13,name:"Éclairs",u:1.1},{qty:12,name:"Tartelettes",u:1.1},{qty:12,name:"Fondants",u:2.0}]},
-  /* Box Anniversaire */
-  {id:"anniv",name:"Box Anniversaire",pieces:"",type:"anniversaire",price:70,note:"Réservation minimum 3 jours à l'avance. Un acompte est nécessaire pour valider la commande.",
-   items:[{qty:1,name:"Bento (confiture / mont-blanc / forêt-noire / chocolat / vanille)",u:null},{qty:1,name:"Mignonnette Hennessy",u:null},{qty:6,name:"Hot-dogs",u:1.6},{qty:6,name:"Burgers bœuf",u:1.6},{qty:6,name:"Wraps bœuf",u:1.6},{qty:6,name:"Pizzas mignardises",u:1.1}]},
-];
+/* ---- BOX ANNIVERSAIRE ---- */
+var ANNIV_BOX={id:"anniv",name:"Box Anniversaire",pieces:"",type:"anniversaire",price:70,
+  note:"Réservation minimum 3 jours à l'avance. Un acompte est nécessaire pour valider la commande.",
+  items:[{qty:1,name:"Bento (confiture / mont-blanc / forêt-noire / chocolat / vanille)",u:null},
+         {qty:1,name:"Mignonnette Hennessy",u:null},
+         {qty:6,name:"Hot-dogs mignardises",u:1.6},
+         {qty:6,name:"Burgers bœuf",u:1.6},
+         {qty:6,name:"Wraps bœuf",u:1.6},
+         {qty:6,name:"Pizzas mignardises",u:1.1}]};
 
-/* ---- PRODUITS INDIVIDUELS (mix personnalisé) ---- */
-var ITEMS = {
+/* ---- CATALOGUE PRODUITS (avec icônes) ---- */
+var ITEM_CATALOG={
   sucre:[
-    {name:"Choux",price:1.0},{name:"Éclairs",price:1.1},{name:"Tartelettes",price:1.1},
-    {name:"Fondants",price:2.0},{name:"Flan coco",price:2.0},{name:"Muffins",price:2.0},
-    {name:"Gaufres (×2)",price:2.5},{name:"Verrines mont-blanc / forêt-noire",price:2.5},
-    {name:"Verrines Oreo / fraise / kinder",price:2.8},
+    {name:"Choux",price:1.0,ico:"🍮"},
+    {name:"Éclairs",price:1.1,ico:"🍫"},
+    {name:"Tartelettes",price:1.1,ico:"🥧"},
+    {name:"Fondants",price:2.0,ico:"🍰"},
+    {name:"Flan coco",price:2.0,ico:"🥥"},
+    {name:"Muffins",price:2.0,ico:"🧁"},
+    {name:"Gaufres (×2)",price:2.5,ico:"🧇"},
+    {name:"Verrines mont-blanc / forêt-noire",price:2.5,ico:"🍮"},
+    {name:"Verrines Oreo / fraise / kinder",price:2.8,ico:"🫙"},
   ],
   sale:[
-    {name:"Roulés saucisse",price:0.5},{name:"Allumettes fromage",price:0.5},
-    {name:"Pizzas mignardises",price:1.1},{name:"Croques monsieur",price:1.3},
-    {name:"Burgers bœuf",price:1.6},{name:"Wraps bœuf",price:1.6},
-    {name:"Friands jambon / saucisse",price:1.6},{name:"Hot-dogs mignardises",price:1.6},
+    {name:"Roulés saucisse",price:0.5,ico:"🌯"},
+    {name:"Allumettes fromage",price:0.5,ico:"🧀"},
+    {name:"Pizzas mignardises",price:1.1,ico:"🍕"},
+    {name:"Croques monsieur",price:1.3,ico:"🥪"},
+    {name:"Burgers bœuf",price:1.6,ico:"🍔"},
+    {name:"Wraps bœuf",price:1.6,ico:"🌯"},
+    {name:"Friands jambon / saucisse",price:1.6,ico:"🥐"},
+    {name:"Hot-dogs mignardises",price:1.6,ico:"🌭"},
   ],
   viennoiseries:[
-    {name:"Petits pains",price:0.5},{name:"Pains au chocolat",price:1.2},
-    {name:"Pommes cannelle nature",price:1.4},{name:"Pains aux raisins",price:1.5},
-    {name:"Nattes nature",price:1.5},{name:"Pâtes goyave banane",price:1.6},
-    {name:"Pains à la saucisse",price:1.6},{name:"Pommes cannelle pépite",price:1.6},
-    {name:"Croissants",price:1.6},{name:"Pepito",price:1.7},{name:"Nattes pépite",price:2.0},
+    {name:"Petits pains",price:0.5,ico:"🍞"},
+    {name:"Pains au chocolat",price:1.2,ico:"🥐"},
+    {name:"Pommes cannelle nature",price:1.4,ico:"🍎"},
+    {name:"Pains aux raisins",price:1.5,ico:"🥐"},
+    {name:"Nattes nature",price:1.5,ico:"🥖"},
+    {name:"Pâtes goyave banane",price:1.6,ico:"🍌"},
+    {name:"Pains à la saucisse",price:1.6,ico:"🌭"},
+    {name:"Pommes cannelle pépite",price:1.6,ico:"🍎"},
+    {name:"Croissants",price:1.6,ico:"🥐"},
+    {name:"Pepito",price:1.7,ico:"🍪"},
+    {name:"Nattes pépite",price:2.0,ico:"🥖"},
   ],
   autres:[
-    {name:"Muffins",price:2.0},{name:"Flan coco",price:2.0},
-    {name:"Gaufres (×2)",price:2.5},{name:"Verrines mont-blanc / forêt-noire",price:2.5},
-    {name:"Verrines Oreo / fraise / kinder",price:2.8},{name:"Chocolat maison 50cl",price:5.0},
+    {name:"Muffins",price:2.0,ico:"🧁"},
+    {name:"Flan coco",price:2.0,ico:"🥥"},
+    {name:"Gaufres (×2)",price:2.5,ico:"🧇"},
+    {name:"Verrines mont-blanc / forêt-noire",price:2.5,ico:"🍮"},
+    {name:"Verrines Oreo / fraise / kinder",price:2.8,ico:"🫙"},
+    {name:"Chocolat maison 50cl",price:5.0,ico:"☕"},
   ],
 };
 
 function euro(v){return parseFloat(v||0).toFixed(2).replace(".",",")+"€";}
 
 /* ---- NB PERSONNES ---- */
-function changeNb(d){
-  nbPersonnes=Math.max(1,nbPersonnes+d);
-  document.getElementById("nbVal").textContent=nbPersonnes;
-}
+function changeNb(d){nbPersonnes=Math.max(1,nbPersonnes+d);document.getElementById("nbVal").textContent=nbPersonnes;}
 
-/* ---- BUDGET PILL ---- */
+/* ---- BUDGET ---- */
 function updateBudgetPill(){
   var v=parseFloat(document.getElementById("budget").value)||0;
   var pill=document.getElementById("budgetPill");
   if(v>=15){pill.style.display="block";document.getElementById("budgetAmt").textContent=euro(v);}
   else pill.style.display="none";
+}
+
+/* ---- PRODUITS : afficher le panel ---- */
+function showItemsPanel(type){
+  var panel=document.getElementById("itemsPanel");
+  var annivCard=document.getElementById("annivCard");
+  document.getElementById("btnAutre").style.display="block";
+  if(type==="anniversaire"){
+    panel.style.display="none";
+    annivCard.style.display="block";
+    document.getElementById("btnAutre").style.display="none";
+    return;
+  }
+  annivCard.style.display="none";
+  panel.style.display="block";
+  var pool=[];
+  if(type==="mixte")pool=ITEM_CATALOG.sucre.concat(ITEM_CATALOG.sale);
+  else if(ITEM_CATALOG[type])pool=ITEM_CATALOG[type];
+  var grid=document.getElementById("itemCheckGrid");
+  grid.innerHTML=pool.map(function(it){
+    return '<div class="item-check selected" data-name="'+escHtml(it.name)+'" data-price="'+it.price+'" onclick="toggleItem(this)">'
+      +'<div class="item-check-tick">✓</div>'
+      +'<div class="item-check-ico">'+it.ico+'</div>'
+      +'<div class="item-check-name">'+escHtml(it.name)+'</div>'
+      +'<div class="item-check-price">'+euro(it.price)+' / pièce</div>'
+      +'</div>';
+  }).join("");
+  showErr("items",false);
+}
+
+function escHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function toggleItem(el){el.classList.toggle("selected");}
+
+function selectAllItems(){
+  document.querySelectorAll(".item-check").forEach(function(el){el.classList.add("selected");});
+}
+
+function getSelectedItems(){
+  return Array.from(document.querySelectorAll(".item-check.selected")).map(function(el){
+    return{name:el.dataset.name,price:parseFloat(el.dataset.price)};
+  });
 }
 
 /* ---- STEPS ---- */
@@ -341,9 +422,7 @@ function showStep(n){
     var ps=document.getElementById("progStep"+i);
     ps.className="prog-step"+(i===n?" active":i<n?" done":"");
   });
-  [1,2].forEach(function(i){
-    document.getElementById("progLine"+i).classList.toggle("done",i<n);
-  });
+  [1,2].forEach(function(i){document.getElementById("progLine"+i).classList.toggle("done",i<n);});
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function goStep1(){showStep(1);}
@@ -374,25 +453,27 @@ function shuffleWithSeed(arr,seed){
   return a;
 }
 
-function generateCustomMix(budget,nbP,type,seed){
-  var pool=[];
-  if(type==="mixte")pool=ITEMS.sucre.concat(ITEMS.sale);
-  else if(ITEMS[type])pool=ITEMS[type];
-  pool=pool.filter(function(i){return i.price<=budget;});
-  if(!pool.length)return{error:true,msg:"Budget insuffisant pour ce type. Essayez d'augmenter votre budget."};
-  var shuffled=shuffleWithSeed(pool,seed);
+function generateFromSelection(budget,items,attempt){
+  if(!items.length)return{error:true,msg:"Sélectionnez au moins un produit 🩷"};
+  items=items.filter(function(i){return i.price<=budget;});
+  if(!items.length)return{error:true,msg:"Budget trop faible pour les produits sélectionnés. Augmentez votre budget ou choisissez d'autres produits."};
+  /* Varier l'ordre selon la tentative pour "composer une autre box" */
+  if(attempt>1)items=shuffleWithSeed(items,attempt+100);
   var result=[],remaining=budget;
-  var perItem=Math.max(2,Math.round(nbP*3/shuffled.length));
-  for(var i=0;i<shuffled.length&&remaining>=shuffled[i].price;i++){
-    var it=shuffled[i];
+  /* Quantité cible par produit : on répartit équitablement */
+  var avgPrice=items.reduce(function(s,i){return s+i.price;},0)/items.length;
+  var totalPieces=Math.max(items.length,Math.floor(budget/avgPrice));
+  var perItem=Math.max(1,Math.floor(totalPieces/items.length));
+  items.forEach(function(it){
     var maxQ=Math.floor(remaining/it.price);
     var qty=Math.min(maxQ,perItem);
     if(qty>0){result.push({qty:qty,name:it.name,u:it.price});remaining-=qty*it.price;}
-  }
-  /* dépenser le reste sur le premier item */
-  if(result.length>0&&remaining>=result[0].u){
-    var extra=Math.floor(remaining/result[0].u);
-    result[0].qty+=extra;remaining-=extra*result[0].u;
+  });
+  /* Dépenser le reste sur les premiers items abordables */
+  var idx=0;
+  while(remaining>0&&idx<result.length){
+    if(remaining>=result[idx].u){var e=Math.floor(remaining/result[idx].u);result[idx].qty+=e;remaining-=e*result[idx].u;}
+    idx++;
   }
   var total=result.reduce(function(s,i){return s+i.qty*i.u;},0);
   var totalPcs=result.reduce(function(s,i){return s+i.qty;},0);
@@ -407,17 +488,13 @@ function composeBox(){
   attemptCount++;
   var box;
   if(type==="anniversaire"){
-    var ab=BOXES.find(function(b){return b.id==="anniv";});
-    if(budget>=ab.price)box={predefined:true,data:ab};
+    if(budget>=ANNIV_BOX.price)box={predefined:true,data:ANNIV_BOX};
     else box={error:true,msg:"La Box Anniversaire est à 70€. Votre budget de "+euro(budget)+" est insuffisant.\n\nAugmentez votre budget ou choisissez un autre type de box 🩷"};
   } else {
-    var matching=BOXES.filter(function(b){return b.type===type&&b.price<=budget;});
-    if(matching.length>0&&attemptCount<=matching.length){
-      matching.sort(function(a,b){return b.price-a.price;});
-      box={predefined:true,data:matching[(attemptCount-1)%matching.length]};
-    } else {
-      box=generateCustomMix(budget,nbPersonnes,type,attemptCount+42);
-    }
+    var selected=getSelectedItems();
+    if(!selected.length){showErr("items",true);return;}
+    showErr("items",false);
+    box=generateFromSelection(budget,selected,attemptCount);
   }
   currentBox=box;
   renderBox(box);
@@ -440,14 +517,11 @@ function renderBox(box){
     html+='<span class="box-badge">✨ Box recommandée</span>';
     html+='<div class="box-name">'+d.name+'</div>';
     if(d.pieces)html+='<div class="box-pieces">'+d.pieces+'</div>';
-    /* Accordéon */
-    html+='<div class="box-toggle" onclick="toggleDetail(this)">';
-    html+='<span class="box-toggle-lbl">📋 '+totalPcs+' produits — voir le contenu</span>';
-    html+='<span class="box-toggle-arr">▾</span></div>';
+    html+='<div class="box-toggle" onclick="toggleDetail(this)"><span class="box-toggle-lbl">📋 '+totalPcs+' produits — voir le contenu</span><span class="box-toggle-arr">▾</span></div>';
     html+='<div class="box-detail"><ul class="box-items">';
     d.items.forEach(function(it){
-      var priceStr=it.u?'<span class="bi-price">'+euro(it.u)+' / pièce</span>':'';
-      html+='<li><span class="bi-qty">×'+it.qty+'</span><span class="bi-name">'+it.name+'</span>'+priceStr+'</li>';
+      var ps=it.u?'<span class="bi-price">'+euro(it.u)+' / pièce</span>':'';
+      html+='<li><span class="bi-qty">×'+it.qty+'</span><span class="bi-name">'+it.name+'</span>'+ps+'</li>';
     });
     html+='</ul></div>';
     html+='<div class="box-total-row"><span class="box-total-lbl">Total estimé</span><span class="box-total-amt">'+euro(d.price)+'</span></div>';
@@ -456,10 +530,7 @@ function renderBox(box){
     html+='<span class="box-badge">🎁 Composition personnalisée</span>';
     html+='<div class="box-name">Ma box sur mesure</div>';
     html+='<div class="box-pieces">'+box.totalPcs+' pièces composées pour vous 🩷</div>';
-    /* Accordéon */
-    html+='<div class="box-toggle" onclick="toggleDetail(this)">';
-    html+='<span class="box-toggle-lbl">📋 '+box.items.length+' articles — voir le contenu</span>';
-    html+='<span class="box-toggle-arr">▾</span></div>';
+    html+='<div class="box-toggle" onclick="toggleDetail(this)"><span class="box-toggle-lbl">📋 '+box.items.length+' articles — voir le contenu</span><span class="box-toggle-arr">▾</span></div>';
     html+='<div class="box-detail"><ul class="box-items">';
     box.items.forEach(function(it){
       html+='<li><span class="bi-qty">×'+it.qty+'</span><span class="bi-name">'+it.name+'</span><span class="bi-price">'+euro(it.u)+' / pièce</span></li>';
@@ -477,12 +548,8 @@ function toggleDetail(btn){
   var lbl=btn.querySelector(".box-toggle-lbl");
   var isOpen=detail.classList.toggle("open");
   arr.classList.toggle("open",isOpen);
-  if(isOpen){
-    lbl.dataset.orig=lbl.textContent;
-    lbl.textContent="📋 Masquer le contenu";
-  } else {
-    lbl.textContent=lbl.dataset.orig||lbl.textContent;
-  }
+  if(isOpen){lbl.dataset.orig=lbl.textContent;lbl.textContent="📋 Masquer le contenu";}
+  else lbl.textContent=lbl.dataset.orig||lbl.textContent;
 }
 
 /* ---- WHATSAPP ---- */
