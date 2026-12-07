@@ -3859,6 +3859,25 @@ function boxPhotoRow(label,key){
 }
 
 /* ====== OFFRES SAISONNIÈRES ====== */
+async function addValentinOffer(){
+  seasonalOffers=[{
+    id:"saint-valentin",
+    name:"Saint-Valentin",
+    emoji:"🩷",
+    tagline:"Une box gourmande pour célébrer l'amour — pour 2 personnes",
+    color_from:"#C41E3A",
+    active:false,
+    limited_note:"Commandes jusqu'au 11 février 2027",
+    note:"🎂 Saveur du gâteau au choix : Chocolat croustillant praliné · Chocolat blanc fruits rouges · Kinder Bueno\n🥤 Option : +2 Jus locaux 25cl pour +5€",
+    sizes:[
+      {label:"Box Saint-Valentin",pieces:"pour 2 personnes",price:50,items:["1 Gâteau en cœur (number cake) — saveur au choix","2 Fondants en cœur","2 Choux","2 Éclairs","2 Flans coco","2 Mini sandwiches (jambon ou thon)","2 Hot-dogs","2 Burgers","2 Pizzas"]},
+      {label:"Box + 2 Jus locaux",pieces:"pour 2 personnes",price:55,items:["1 Gâteau en cœur (number cake) — saveur au choix","2 Fondants en cœur","2 Choux","2 Éclairs","2 Flans coco","2 Mini sandwiches (jambon ou thon)","2 Hot-dogs","2 Burgers","2 Pizzas","2 Jus locaux 25cl"]}
+    ]
+  }];
+  var ok=await saveSeasonalOffers();
+  if(ok){showNotif('🩷 Box Saint-Valentin ajoutée !');openSeasonalSheet();}
+}
+
 async function saveSeasonalOffers(){
   var val=JSON.stringify(seasonalOffers);
   var {error}=await sb.from('settings').upsert([{key:'seasonal_offers',value:val}],{onConflict:'key'});
@@ -3874,7 +3893,8 @@ function openSeasonalSheet(){
 function renderSeasonalSheet(){
   var html='<div class="bs-title">🌸 Offres saisonnières</div>';
   if(seasonalOffers.length===0){
-    html+='<div style="text-align:center;padding:24px 0;color:var(--doux);font-size:.85rem;"><div style="font-size:2rem;margin-bottom:8px;">🌸</div>Aucune offre saisonnière pour l\'instant.<br/><span style="font-size:.75rem;">Envoie ton flyer → Claude ajoute l\'offre ici</span></div>';
+    html+='<div style="text-align:center;padding:20px 0 12px;color:var(--doux);font-size:.85rem;"><div style="font-size:2rem;margin-bottom:8px;">🌸</div>Aucune offre saisonnière pour l\'instant.</div>'+
+    '<button onclick="addValentinOffer()" style="width:100%;padding:13px;background:linear-gradient(135deg,#C41E3A,#E8407A);color:#fff;border:none;border-radius:12px;font-size:.88rem;font-weight:700;cursor:pointer;margin-bottom:10px;">🩷 Ajouter la Box Saint-Valentin</button>';
   } else {
     html+='<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">';
     seasonalOffers.forEach(function(offer){
