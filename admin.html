@@ -547,7 +547,8 @@ body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);fon
         <button class="sidebar-item" id="si-avis" onclick="setMainTab('avis');closeSidebar()"><span class="si-emoji">💬</span>Avis</button>
         <button class="sidebar-item" id="si-promos" onclick="setMainTab('promos');closeSidebar()"><span class="si-emoji">🏷️</span>Codes promo</button>
         <button class="sidebar-item" id="si-cat-photos" onclick="openCatCardsSheet();closeSidebar()"><span class="si-emoji">📂</span>Photos réalisations</button>
-        <button class="sidebar-item" id="si-box-photos" onclick="openBoxPhotosSheet();closeSidebar()"><span class="si-emoji">📦</span>Photos des Box</button>
+        <button class="sidebar-item" id="si-box-photos" onclick="openBoxPhotosSheet();closeSidebar()"><span class="si-emoji">🎁</span>Photos des Box</button>
+        <button class="sidebar-item" id="si-seasonal" onclick="openSeasonalSheet();closeSidebar()"><span class="si-emoji">🌸</span>Offres saisonnières</button>
       </div>
       <div class="sidebar-sep"></div>
 
@@ -1121,6 +1122,7 @@ var activeMainTab="accueil";
 var allProducts=[];
 var allCategories=["Nouveau Délice","Viennoiseries salées","Viennoiseries sucrées","Mignardises salées","Mignardises sucrées","Délibox","Chocolat & Pain au beurre","Gâteaux & Créations","Tartes & Tartelettes salées","Autres délices gourmands"];
 var shopSettings={};
+var seasonalOffers=[];
 
 // Stocks
 var stockItems=[];
@@ -3515,6 +3517,7 @@ async function loadSettings(){
     (data||[]).forEach(function(s){shopSettings[s.key]=s.value;});
     if(shopSettings.mosaic_photos){try{var mp=JSON.parse(shopSettings.mosaic_photos);if(Array.isArray(mp))mosaicPhotos=mp;}catch(e){}}
     if(shopSettings.cat_cards){try{var cc=JSON.parse(shopSettings.cat_cards);if(Array.isArray(cc))catCards=cc;}catch(e){}}
+    if(shopSettings.seasonal_offers){try{var so=JSON.parse(shopSettings.seasonal_offers);if(Array.isArray(so))seasonalOffers=so;}catch(e){}}
     applySettingsColors();
     renderSettings();
   }catch(e){}
@@ -3855,6 +3858,131 @@ function boxPhotoRow(label,key){
   return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bordure);">'+thumb+'<div style="flex:1;"><div style="font-size:.82rem;font-weight:700;color:var(--brun);margin-bottom:5px;">'+label+'</div><label style="cursor:pointer;background:var(--caramel);color:#fff;padding:6px 12px;border-radius:8px;font-size:.78rem;font-weight:700;display:inline-block;">📱 Choisir<input type="file" accept="image/*" style="display:none" onchange="uploadSettingPhoto(\''+key+'\',this,\'prev-'+key+'\',false)"/></label>'+(val?'<button onclick="clearBoxPhoto(\''+key+'\')" style="margin-left:6px;background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5;border-radius:8px;padding:6px 10px;font-size:.75rem;font-weight:700;cursor:pointer;">✕ Suppr.</button>':'')+'</div></div>';
 }
 
+/* ====== OFFRES SAISONNIÈRES ====== */
+async function addValentinOffer(){
+  seasonalOffers=[{
+    id:"saint-valentin",
+    name:"Saint-Valentin",
+    emoji:"🩷",
+    tagline:"Une box gourmande pour célébrer l'amour — pour 2 personnes",
+    color_from:"#C41E3A",
+    active:false,
+    limited_note:"Commandes jusqu'au 11 février 2027",
+    note:"🎂 Saveur du gâteau au choix : Chocolat croustillant praliné · Chocolat blanc fruits rouges · Kinder Bueno\n🥤 Option : +2 Jus locaux 25cl pour +5€",
+    sizes:[
+      {label:"Box Saint-Valentin",pieces:"pour 2 personnes",price:50,items:["1 Gâteau en cœur (number cake) — saveur au choix","2 Fondants en cœur","2 Choux","2 Éclairs","2 Flans coco","2 Mini sandwiches (jambon ou thon)","2 Hot-dogs","2 Burgers","2 Pizzas"]},
+      {label:"Box + 2 Jus locaux",pieces:"pour 2 personnes",price:55,items:["1 Gâteau en cœur (number cake) — saveur au choix","2 Fondants en cœur","2 Choux","2 Éclairs","2 Flans coco","2 Mini sandwiches (jambon ou thon)","2 Hot-dogs","2 Burgers","2 Pizzas","2 Jus locaux 25cl"]}
+    ]
+  }];
+  var ok=await saveSeasonalOffers();
+  if(ok){showNotif('🩷 Box Saint-Valentin ajoutée !');openSeasonalSheet();}
+}
+
+async function saveSeasonalOffers(){
+  var val=JSON.stringify(seasonalOffers);
+  var {error}=await sb.from('settings').upsert([{key:'seasonal_offers',value:val}],{onConflict:'key'});
+  if(error){showNotif('Erreur : '+error.message);return false;}
+  shopSettings.seasonal_offers=val;
+  return true;
+}
+
+function openSeasonalSheet(){
+  openModal(renderSeasonalSheet());
+}
+
+function renderSeasonalSheet(){
+  var html='<div class="bs-title">🌸 Offres saisonnières</div>';
+  if(seasonalOffers.length===0){
+    html+='<div style="text-align:center;padding:20px 0 12px;color:var(--doux);font-size:.85rem;"><div style="font-size:2rem;margin-bottom:8px;">🌸</div>Aucune offre saisonnière pour l\'instant.</div>'+
+    '<button onclick="addValentinOffer()" style="width:100%;padding:13px;background:linear-gradient(135deg,#C41E3A,#E8407A);color:#fff;border:none;border-radius:12px;font-size:.88rem;font-weight:700;cursor:pointer;margin-bottom:10px;">🩷 Ajouter la Box Saint-Valentin</button>';
+  } else {
+    html+='<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">';
+    seasonalOffers.forEach(function(offer){
+      var active=offer.active;
+      html+='<div style="background:#fff;border:2px solid '+(active?offer.color_from||'var(--fuchsia)':'var(--bordure)')+';border-radius:14px;padding:12px 14px;">'+
+        '<div style="display:flex;align-items:center;gap:10px;">'+
+        '<span style="font-size:1.6rem;line-height:1;">'+offer.emoji+'</span>'+
+        '<div style="flex:1;">'+
+          '<div style="font-weight:700;font-size:.88rem;color:var(--brun);">'+escHtml(offer.name)+'</div>'+
+          '<div style="font-size:.7rem;color:var(--doux);">'+escHtml(offer.tagline||'')+'</div>'+
+        '</div>'+
+        '<span style="font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:20px;background:'+(active?'#dcfce7':'#fee2e2')+';color:'+(active?'#166534':'#991b1b')+';">'+(active?'✅ Actif':'⏸ Inactif')+'</span>'+
+        '</div>'+
+        '<div style="display:flex;gap:7px;margin-top:10px;">'+
+        '<button onclick="toggleSeasonal(\''+offer.id+'\')" style="flex:1;padding:8px;border-radius:9px;border:1.5px solid var(--bordure);background:'+(active?'#fee2e2':'#f0fdf4')+';color:'+(active?'#991b1b':'#166534')+';font-weight:700;font-size:.78rem;cursor:pointer;">'+(active?'⏸ Désactiver':'▶ Activer')+'</button>'+
+        '<button onclick="editSeasonal(\''+offer.id+'\')" style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--bordure);background:#fff;color:var(--brun);font-weight:700;font-size:.78rem;cursor:pointer;">✏️ Modifier</button>'+
+        '<button onclick="deleteSeasonal(\''+offer.id+'\')" style="padding:8px 12px;border-radius:9px;border:1.5px solid #fca5a5;background:#fee2e2;color:#991b1b;font-weight:700;font-size:.78rem;cursor:pointer;">🗑</button>'+
+        '</div>'+
+        '</div>';
+    });
+    html+='</div>';
+  }
+  html+='<div style="font-size:.72rem;color:var(--doux);background:var(--fond);border-radius:10px;padding:9px 12px;margin-bottom:12px;line-height:1.5;">💡 Pour ajouter une nouvelle offre (Saint-Valentin, Fête des Mères…), envoie ton flyer à Claude — l\'offre sera ajoutée ici et tu pourras l\'activer en un clic.</div>';
+  html+='<button class="bs-btn-secondary" onclick="closeModal()">Fermer</button>';
+  return html;
+}
+
+async function toggleSeasonal(id){
+  var offer=seasonalOffers.find(function(o){return o.id===id;});
+  if(!offer)return;
+  offer.active=!offer.active;
+  var ok=await saveSeasonalOffers();
+  if(ok){
+    showNotif(offer.active?'✅ Offre activée ! Elle apparaît sur le site.':'⏸ Offre désactivée.');
+    openSeasonalSheet();
+  }
+}
+
+async function deleteSeasonal(id){
+  if(!confirm('Supprimer cette offre définitivement ?'))return;
+  seasonalOffers=seasonalOffers.filter(function(o){return o.id!==id;});
+  var ok=await saveSeasonalOffers();
+  if(ok){showNotif('Offre supprimée.');openSeasonalSheet();}
+}
+
+function editSeasonal(id){
+  var offer=seasonalOffers.find(function(o){return o.id===id;});
+  if(!offer)return;
+  var sizesText=offer.sizes.map(function(s){
+    return s.label+'|'+s.pieces+'|'+s.price+'|'+s.items.join(';');
+  }).join('\n');
+  var html='<div class="bs-title">✏️ Modifier l\'offre</div>'+
+    '<div class="ed-card">'+
+    '<label class="bs-label">Nom</label><input class="bs-input" id="eo_name" value="'+escHtml(offer.name||'')+'"/>'+
+    '<label class="bs-label">Emoji</label><input class="bs-input" id="eo_emoji" value="'+escHtml(offer.emoji||'')+'"/>'+
+    '<label class="bs-label">Accroche</label><input class="bs-input" id="eo_tagline" value="'+escHtml(offer.tagline||'')+'"/>'+
+    '<label class="bs-label">Note / Info (ex: Dispo jusqu\'au 14 fév.)</label><input class="bs-input" id="eo_limited" value="'+escHtml(offer.limited_note||'')+'"/>'+
+    '<label class="bs-label">Note importante (acompte, réservation…)</label><input class="bs-input" id="eo_note" value="'+escHtml(offer.note||'')+'"/>'+
+    '<label class="bs-label" style="margin-top:4px;">Couleur principale</label><input type="color" id="eo_color" value="'+(offer.color_from||'#E8407A')+'" style="width:100%;height:40px;padding:2px;border:1.5px solid var(--bordure);border-radius:8px;cursor:pointer;"/>'+
+    '</div>'+
+    '<div class="ed-card">'+
+    '<div class="ed-card-title">Tailles & Contenus</div>'+
+    '<div style="font-size:.7rem;color:var(--doux);margin-bottom:8px;line-height:1.5;">Format : <strong>Nom|Pièces|Prix|Item1;Item2;Item3</strong><br/>Une ligne par taille.</div>'+
+    '<textarea class="bs-input" id="eo_sizes" rows="6" style="font-size:.74rem;font-family:monospace;resize:vertical;">'+escHtml(sizesText)+'</textarea>'+
+    '</div>'+
+    '<button class="bs-btn-primary" onclick="saveEditSeasonal(\''+id+'\')">💾 Sauvegarder</button> '+
+    '<button class="bs-btn-secondary" onclick="openSeasonalSheet()">Annuler</button>';
+  openModal(html);
+}
+
+async function saveEditSeasonal(id){
+  var offer=seasonalOffers.find(function(o){return o.id===id;});
+  if(!offer)return;
+  offer.name=(document.getElementById('eo_name').value||'').trim();
+  offer.emoji=(document.getElementById('eo_emoji').value||'').trim();
+  offer.tagline=(document.getElementById('eo_tagline').value||'').trim();
+  offer.limited_note=(document.getElementById('eo_limited').value||'').trim();
+  offer.note=(document.getElementById('eo_note').value||'').trim();
+  offer.color_from=document.getElementById('eo_color').value;
+  var sizesRaw=(document.getElementById('eo_sizes').value||'').trim();
+  offer.sizes=sizesRaw.split('\n').filter(Boolean).map(function(line){
+    var parts=line.split('|');
+    return{label:parts[0]||'',pieces:parts[1]||'',price:parseFloat(parts[2])||0,items:(parts[3]||'').split(';').filter(Boolean)};
+  });
+  var ok=await saveSeasonalOffers();
+  if(ok){showNotif('✅ Offre mise à jour !');openSeasonalSheet();}
+}
+
 function clearBoxPhoto(key){
   if(!confirm('Supprimer la photo ?'))return;
   sb.from('settings').upsert([{key:key,value:''}],{onConflict:'key'}).then(function(r){
@@ -3864,7 +3992,7 @@ function clearBoxPhoto(key){
 }
 
 function openBoxPhotosSheet(){
-  var html='<div class="bs-title">📦 Photos des Box</div>'+
+  var html='<div class="bs-title">🎁 Photos des Box</div>'+
     '<div style="font-size:.75rem;color:var(--doux);margin-bottom:12px;line-height:1.5;">Ces photos apparaissent en haut de chaque catégorie sur la page <strong>Nos Box</strong>. Formats recommandés : JPG/PNG, paysage ou carré.</div>'+
     '<div class="ed-card">'+
     boxPhotoRow('🍰 Délibox Sucrée','box_sucree_photo')+

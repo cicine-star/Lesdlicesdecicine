@@ -133,7 +133,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
     <a href="index.html" class="sb-link"><span class="sb-link-icon">🏠</span>Accueil</a>
     <a href="commander.html" class="sb-link"><span class="sb-link-icon">🧁</span>Commander</a>
     <a href="produits.html" class="sb-link"><span class="sb-link-icon">🛍️</span>Nos produits</a>
-    <a href="nos-box.html" class="sb-link active"><span class="sb-link-icon">📦</span>Nos Box</a>
+    <a href="nos-box.html" class="sb-link active"><span class="sb-link-icon">🎁</span>Nos Box</a>
     <a href="devis.html" class="sb-link"><span class="sb-link-icon">✨</span>Devis personnalisé</a>
     <a href="composer-box.html" class="sb-link" style="background:linear-gradient(90deg,#fff5f8,#fff);border-left:3px solid var(--fuchsia);"><span class="sb-link-icon">🎁</span>Composer ma box</a>
     <a href="realisations.html" class="sb-link"><span class="sb-link-icon">📸</span>Réalisations</a>
@@ -166,7 +166,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- HERO -->
 <div class="page-hero">
-  <div class="page-hero-emoji">📦</div>
+  <div class="page-hero-emoji">🎁</div>
   <div class="page-hero-title">Nos Box</div>
   <div class="page-hero-sub">Des assortiments gourmands tout préparés<br/>prêts à régaler vos proches 🩷</div>
 </div>
@@ -635,10 +635,12 @@ var BOX_PHOTO_KEYS=[
 
 async function loadBoxPhotos(){
   try{
-    var keys=BOX_PHOTO_KEYS.map(function(b){return b.key;});
+    var keys=BOX_PHOTO_KEYS.map(function(b){return b.key;}).concat(["seasonal_offers"]);
     var {data}=await sb.from("settings").select("key,value").in("key",keys);
     if(!data)return;
+    var seasonalRaw=null;
     data.forEach(function(row){
+      if(row.key==="seasonal_offers"){seasonalRaw=row.value;return;}
       if(!row.value)return;
       var match=BOX_PHOTO_KEYS.find(function(b){return b.key===row.key;});
       if(!match)return;
@@ -646,7 +648,71 @@ async function loadBoxPhotos(){
       var wrap=document.getElementById("photo-wrap-"+match.id);
       if(img&&wrap){img.src=row.value;wrap.style.display="block";}
     });
+    if(seasonalRaw){
+      try{
+        var offers=JSON.parse(seasonalRaw);
+        renderSeasonalTabs(offers.filter(function(o){return o.active;}));
+      }catch(e){}
+    }
   }catch(e){}
+}
+
+function renderSeasonalTabs(offers){
+  if(!offers||!offers.length)return;
+  var tabsRow=document.querySelector(".tabs-row");
+  var firstTab=tabsRow.querySelector(".tab-btn");
+  offers.forEach(function(offer){
+    var btn=document.createElement("button");
+    btn.className="tab-btn seasonal-tab";
+    btn.style.color=offer.color_from||"var(--fuchsia)";
+    btn.textContent=(offer.emoji||"🌸")+" "+offer.name;
+    btn.setAttribute("onclick","showTab('seasonal-"+offer.id+"')");
+    tabsRow.insertBefore(btn,firstTab);
+    // Build section
+    var sec=document.createElement("div");
+    sec.className="box-section";
+    sec.id="tab-seasonal-"+offer.id;
+    var from=offer.color_from||"#E8407A";
+    var sizesHtml="";
+    (offer.sizes||[]).forEach(function(s){
+      var waText="Bonjour, je souhaite commander la "+offer.name+" — "+s.label+(s.pieces?" ("+s.pieces+")":"")+" ("+s.price.toFixed(2).replace(".",",")+"€). Pouvez-vous me confirmer la disponibilité ? Merci 🩷";
+      var itemsHtml=(s.items||[]).map(function(it){return'<div class="comp-item">'+it+'</div>';}).join("");
+      sizesHtml+='<div class="box-card">'+
+        '<div class="box-card-head" onclick="toggleDetail(this)">'+
+        '<span class="box-size-badge" style="background:linear-gradient(135deg,'+from+','+from+'cc);">'+s.label+(s.pieces?" · "+s.pieces:"")+'</span>'+
+        '<span class="box-price-big">'+s.price.toFixed(2).replace(".",",")+' €</span>'+
+        '<button class="box-toggle-btn">Voir ▾</button>'+
+        '</div>'+
+        '<div class="box-detail"><div class="box-detail-inner">'+
+        '<div class="box-detail-sep"></div>'+
+        (s.items&&s.items.length?'<div class="comp-title">Composition</div><div class="comp-items">'+itemsHtml+'</div>':'')+
+        '<a class="order-btn" href="https://wa.me/596696111440?text='+encodeURIComponent(waText)+'" target="_blank">💬 Commander sur WhatsApp</a>'+
+        '</div></div></div>';
+    });
+    var limitedHtml=offer.limited_note?'<div class="noel-banner" style="background:linear-gradient(135deg,'+from+','+from+'cc);"><span style="font-size:1.8rem;line-height:1;">'+offer.emoji+'</span><div class="noel-banner-text"><div class="noel-banner-title">Édition limitée</div><div class="noel-banner-sub">'+offer.limited_note+'</div><span class="noel-limited">⏰ '+offer.limited_note+'</span></div></div>':'';
+    var noteHtml=offer.note?'<div class="box-note" style="margin-top:14px;"><strong>⚠️ Informations importantes</strong><br/>'+offer.note+'</div>':'';
+    sec.innerHTML=
+      '<div class="cat-header">'+
+      '<div class="cat-emoji">'+offer.emoji+'</div>'+
+      '<div class="cat-title">'+offer.name+'</div>'+
+      '<div class="cat-sub">'+offer.tagline+'</div>'+
+      '</div>'+
+      limitedHtml+
+      '<div class="box-cards">'+sizesHtml+'</div>'+
+      noteHtml+
+      '<div class="box-note" style="margin-top:14px;">📍 Sur commande · <strong>Le Vauclin, Martinique</strong> · 0696 11 14 40</div>';
+    var firstSection=document.querySelector(".box-section");
+    firstSection.parentNode.insertBefore(sec,firstSection);
+  });
+  // Make first seasonal tab active by default if offers exist
+  if(offers.length>0){
+    document.querySelectorAll(".box-section").forEach(function(el){el.classList.remove("active");});
+    document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+    var firstSec=document.getElementById("tab-seasonal-"+offers[0].id);
+    var firstBtn=document.querySelector(".seasonal-tab");
+    if(firstSec)firstSec.classList.add("active");
+    if(firstBtn)firstBtn.classList.add("active");
+  }
 }
 
 function openSidebar(){document.getElementById("sbPanel").classList.add("open");document.getElementById("sbOverlay").classList.add("open");}

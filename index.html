@@ -235,7 +235,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
     <a href="commander.html" class="sb-link"><span class="sb-link-icon">🧁</span>Commander</a>
     <a href="produits.html" class="sb-link"><span class="sb-link-icon">🛍️</span>Nos produits</a>
     <a href="devis.html" class="sb-link"><span class="sb-link-icon">✨</span>Devis personnalisé</a>
-    <a href="nos-box.html" class="sb-link"><span class="sb-link-icon">📦</span>Nos Box</a>
+    <a href="nos-box.html" class="sb-link"><span class="sb-link-icon">🎁</span>Nos Box</a>
     <a href="composer-box.html" class="sb-link" style="background:linear-gradient(90deg,#fff5f8,#fff);border-left:3px solid var(--fuchsia);"><span class="sb-link-icon">🎁</span>Composer ma box</a>
     <a href="realisations.html" class="sb-link"><span class="sb-link-icon">📸</span>Réalisations</a>
     <a href="avis.html" class="sb-link"><span class="sb-link-icon">💬</span>Avis clients</a>
@@ -468,7 +468,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 <!-- LIENS RAPIDES -->
 <div class="quick" id="section-quick">
   <a href="nos-box.html" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--fuchsia),#c0306a);border-radius:16px;padding:14px 16px;text-decoration:none;margin-bottom:8px;">
-    <span style="font-size:2rem;line-height:1;">📦</span>
+    <span style="font-size:2rem;line-height:1;">🎁</span>
     <div style="flex:1;">
       <div style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:#fff;margin-bottom:2px;">Nos Box</div>
       <div style="font-size:.68rem;color:rgba(255,255,255,.85);line-height:1.4;">Délibox Sucrée, Salée, Mixte · Box Anniversaire 🩷</div>
@@ -653,6 +653,28 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
         var lbl=document.getElementById('ql-'+i+'-label');
         if(lbl&&item.label)lbl.textContent=item.label;
       });
+    }catch(e){}}
+    // Offres saisonnières
+    if(s.seasonal_offers){try{
+      var offs=JSON.parse(s.seasonal_offers);
+      var activeOff=offs.filter(function(o){return o.active;});
+      if(activeOff.length>0){
+        var o=activeOff[0];
+        var from=o.color_from||"#E8407A";
+        var card=document.createElement("a");
+        card.href="nos-box.html";
+        card.id="seasonal-banner";
+        card.style.cssText="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,"+from+","+from+"cc);border-radius:16px;padding:14px 16px;text-decoration:none;margin:12px 14px 0;";
+        card.innerHTML='<span style="font-size:2rem;line-height:1;">'+o.emoji+'</span>'+
+          '<div style="flex:1;">'+
+          '<div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.8);margin-bottom:2px;">✨ Offre du moment</div>'+
+          '<div style="font-family:\'Dancing Script\',cursive;font-size:1.2rem;color:#fff;margin-bottom:2px;">'+o.name+'</div>'+
+          '<div style="font-size:.68rem;color:rgba(255,255,255,.85);line-height:1.4;">'+o.tagline+'</div>'+
+          '</div>'+
+          '<span style="color:rgba(255,255,255,.6);font-size:1.3rem;font-weight:700;">›</span>';
+        var quickSec=document.getElementById("section-quick");
+        if(quickSec)quickSec.insertAdjacentElement("beforebegin",card);
+      }
     }catch(e){}}
     // CTA
     setText("site-cta-title",s.cta_title);setText("site-cta-sub",s.cta_sub);
