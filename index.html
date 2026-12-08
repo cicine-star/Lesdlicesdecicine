@@ -496,6 +496,16 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- LIENS RAPIDES -->
 <div class="quick" id="section-quick">
+  <!-- Bannière offre saisonnière — remplie dynamiquement, placeholder par défaut -->
+  <a href="nos-box.html" id="seasonal-banner" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--caramel),#7a3b0a);border-radius:16px;padding:14px 16px;text-decoration:none;margin-bottom:8px;">
+    <span style="font-size:2rem;line-height:1;" id="seasonal-emoji">🌸</span>
+    <div style="flex:1;">
+      <div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.75);margin-bottom:2px;">Box Saisonnière</div>
+      <div style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:#fff;margin-bottom:2px;" id="seasonal-name">Découvrez nos offres du moment</div>
+      <div style="font-size:.68rem;color:rgba(255,255,255,.8);line-height:1.4;" id="seasonal-tagline">Saint-Valentin · Fête des Mères · Noël · et plus encore</div>
+    </div>
+    <span style="color:rgba(255,255,255,.6);font-size:1.3rem;font-weight:700;">›</span>
+  </a>
   <a href="nos-box.html" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--fuchsia),#c0306a);border-radius:16px;padding:14px 16px;text-decoration:none;margin-bottom:8px;">
     <span style="font-size:2rem;line-height:1;">🎁</span>
     <div style="flex:1;">
@@ -515,7 +525,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   <div class="quick-grid" id="quickGrid">
     <a href="devis.html" class="ql" id="ql-0"><span class="ql-ico" id="ql-0-ico">✨</span><span id="ql-0-label">Devis</span></a>
     <a href="realisations.html" class="ql" id="ql-1"><span class="ql-ico" id="ql-1-ico">📸</span><span id="ql-1-label">Réalisations</span></a>
-    <a href="blog.html" class="ql" id="ql-blog"><span class="ql-ico">📝</span><span>Blog</span></a>
+    <a href="faq.html" class="ql"><span class="ql-ico">❓</span><span>FAQ</span></a>
     <a href="apropos.html" class="ql" id="ql-2"><span class="ql-ico" id="ql-2-ico">💕</span><span id="ql-2-label">À propos</span></a>
     <a href="cgv.html" class="ql" id="ql-3"><span class="ql-ico" id="ql-3-ico">📄</span><span id="ql-3-label">CGV</span></a>
   </div>
@@ -687,22 +697,20 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
     if(s.seasonal_offers){try{
       var offs=JSON.parse(s.seasonal_offers);
       var activeOff=offs.filter(function(o){return o.active;});
-      if(activeOff.length>0){
+      var banner=document.getElementById("seasonal-banner");
+      if(activeOff.length>0&&banner){
         var o=activeOff[0];
         var from=o.color_from||"#E8407A";
-        var card=document.createElement("a");
-        card.href="nos-box.html";
-        card.id="seasonal-banner";
-        card.style.cssText="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,"+from+","+from+"cc);border-radius:16px;padding:14px 16px;text-decoration:none;margin:12px 14px 0;";
-        card.innerHTML='<span style="font-size:2rem;line-height:1;">'+o.emoji+'</span>'+
-          '<div style="flex:1;">'+
-          '<div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.8);margin-bottom:2px;">✨ Offre du moment</div>'+
-          '<div style="font-family:\'Dancing Script\',cursive;font-size:1.2rem;color:#fff;margin-bottom:2px;">'+o.name+'</div>'+
-          '<div style="font-size:.68rem;color:rgba(255,255,255,.85);line-height:1.4;">'+o.tagline+'</div>'+
-          '</div>'+
-          '<span style="color:rgba(255,255,255,.6);font-size:1.3rem;font-weight:700;">›</span>';
-        var quickSec=document.getElementById("section-quick");
-        if(quickSec)quickSec.insertAdjacentElement("beforebegin",card);
+        banner.style.background="linear-gradient(135deg,"+from+","+from+"cc)";
+        var emojiEl=document.getElementById("seasonal-emoji");
+        var nameEl=document.getElementById("seasonal-name");
+        var tagEl=document.getElementById("seasonal-tagline");
+        if(emojiEl)emojiEl.textContent=o.emoji||"🌸";
+        if(nameEl)nameEl.textContent=o.name;
+        if(tagEl)tagEl.textContent=o.tagline;
+        // Update label
+        var labelDiv=banner.querySelector("div>div:first-child");
+        if(labelDiv)labelDiv.textContent="✨ Offre du moment";
       }
     }catch(e){}}
     // CTA
