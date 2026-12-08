@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /caisse.html
+Disallow: /tableau-de-bord.html
+Disallow: /tableau-de-bord-plan.html
+Disallow: /espace-client.html
 
 Sitemap: https://cicine-star.github.io/Lesdlicesdecicine/sitemap.xml
