@@ -46,7 +46,7 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .page-hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:28px;background:var(--fond);clip-path:ellipse(55% 100% at 50% 100%);}
 .page-hero-emoji{font-size:2.6rem;margin-bottom:8px;line-height:1;}
 .page-hero-title{font-family:"Dancing Script",cursive;font-size:2.1rem;color:#fff;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.2);}
-.page-hero-sub{font-size:.88rem;color:rgba(255,255,255,.9);line-height:1.6;}
+.page-hero-sub{font-size:1rem;color:#fff;line-height:1.6;text-shadow:0 1px 4px rgba(0,0,0,.2);}
 
 /* TABS */
 .tabs-wrap{background:#fff;border-bottom:2px solid var(--bordure);position:sticky;top:57px;z-index:98;overflow-x:auto;scrollbar-width:none;}
@@ -618,7 +618,7 @@ function renderSeasonalTabs(offers){
         orderBtn+
         '</div></div></div>';
     });
-    var noteHtml=offer.note?'<div class="box-note" style="margin-top:14px;"><strong>ℹ️ Le savoir</strong><br/>'+offer.note.replace(/\n/g,"<br/>")+'</div>':'';
+    var noteHtml=offer.note?'<div class="box-note" style="margin-top:14px;"><strong>À savoir :</strong><br/>'+offer.note.replace(/\n/g,"<br/>")+'</div>':'';
     html+='<div class="cat-header" '+headerStyle+'>'+
       '<div class="cat-emoji">'+offer.emoji+'</div>'+
       '<div class="cat-title">'+offer.name+'</div>'+
