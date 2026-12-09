@@ -690,7 +690,7 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
     setHref("site-ig",s.social_instagram);setHref("site-fb",s.social_facebook);
     if(s.social_whatsapp){var wa=document.getElementById("site-wa");if(wa)wa.href="https://wa.me/"+s.social_whatsapp.replace(/\D/g,"");}
     // Ordre et visibilité des sections
-    var SECTION_ORDER=["hero","about","horaires","specs","banner","pdlsem","nouveau-delice","how","saison","social","avis","mosaic","quick","pourquoi","cta"];
+    var SECTION_ORDER=["hero","about","horaires","banner","pdlsem","nouveau-delice","how","saison","pourquoi","specs","mosaic","social","avis","quick","cta"];
     var container=document.getElementById("page-sections");
     if(container){
       if(s.page_layout){try{var pl=JSON.parse(s.page_layout);(pl.hidden||[]).forEach(function(id){var el=document.getElementById("section-"+id);if(el)el.style.display="none";});}catch(e){}}
