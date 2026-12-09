@@ -682,30 +682,7 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
         if(lbl&&item.label)lbl.textContent=item.label;
       });
     }catch(e){}}
-    // Offres saisonnières
-    if(s.seasonal_offers){try{
-      var offs=JSON.parse(s.seasonal_offers);
-      var activeOff=offs.filter(function(o){return o.active;});
-      var banner=document.getElementById("seasonal-banner");
-      if(activeOff.length>0&&banner){
-        var o=activeOff[0];
-        var from=o.color_from||"#E8407A";
-        banner.style.background="linear-gradient(135deg,"+from+","+from+"cc)";
-        // Lien WhatsApp direct pour réserver
-        var waMsg="Bonjour Cicine, je souhaite réserver la "+o.name+" 🩷";
-        banner.href="https://wa.me/596696111440?text="+encodeURIComponent(waMsg);
-        banner.setAttribute("target","_blank");
-        banner.setAttribute("rel","noopener");
-        var emojiEl=document.getElementById("seasonal-emoji");
-        var nameEl=document.getElementById("seasonal-name");
-        var tagEl=document.getElementById("seasonal-tagline");
-        if(emojiEl)emojiEl.textContent=o.emoji||"🌸";
-        if(nameEl)nameEl.textContent=o.name;
-        if(tagEl)tagEl.textContent=o.tagline;
-        var labelDiv=banner.querySelector("div>div:first-child");
-        if(labelDiv)labelDiv.textContent="✨ Offre du moment — Réserver";
-      }
-    }catch(e){}}
+    // Offres saisonnières — la carte d'accueil reste générique, le contenu est dans Nos Box
     // CTA
     setText("site-cta-title",s.cta_title);setText("site-cta-sub",s.cta_sub);
     setFz("site-cta-title","cta_title_size","1.6rem");setFz("site-cta-sub","cta_sub_size","0.73rem");
