@@ -75,12 +75,12 @@ input:focus{border-color:var(--caramel);}
 <div id="ecranConnexion" class="wrap">
   <div class="card">
     <div class="card-title">Mon espace 🩷</div>
-    <div class="card-sub">Connecte-toi avec ton prénom et ton numéro de téléphone pour suivre tes commandes</div>
+    <div class="card-sub">Connectez-vous avec votre prénom et votre numéro de téléphone pour suivre vos commandes</div>
 
-    <label>Ton prénom</label>
+    <label>Votre prénom</label>
     <input type="text" id="inp_prenom" placeholder="Ex : Marie" autocomplete="given-name"/>
 
-    <label>Ton numéro de téléphone</label>
+    <label>Votre numéro de téléphone</label>
     <input type="tel" id="inp_phone" placeholder="Ex : 0696 12 34 56" autocomplete="tel"/>
 
     <p class="err" id="loginErr">Prénom ou numéro introuvable. Vérifie les informations ou inscris-toi.</p>
@@ -94,15 +94,15 @@ input:focus{border-color:var(--caramel);}
 <div id="ecranInscription" class="wrap" style="display:none;">
   <div class="card">
     <div class="card-title">Créer mon compte 🧁</div>
-    <div class="card-sub">Inscris-toi pour suivre tes commandes et accéder à ton historique</div>
+    <div class="card-sub">Inscrivez-vous pour suivre vos commandes et accéder à votre historique</div>
 
-    <label>Ton prénom *</label>
+    <label>Votre prénom *</label>
     <input type="text" id="reg_prenom" placeholder="Ex : Marie" autocomplete="given-name"/>
 
-    <label>Ton numéro de téléphone *</label>
+    <label>Votre numéro de téléphone *</label>
     <input type="tel" id="reg_phone" placeholder="Ex : 0696 12 34 56" autocomplete="tel"/>
 
-    <label>Ton code postal *</label>
+    <label>Votre code postal *</label>
     <input type="text" id="reg_cp" placeholder="Ex : 97232" inputmode="numeric" maxlength="10"/>
 
     <label>Jour de naissance *</label>
@@ -119,7 +119,7 @@ input:focus{border-color:var(--caramel);}
       <option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option>
     </select>
 
-    <p class="err" id="regErr">Ce numéro de téléphone est déjà utilisé. Connecte-toi à la place.</p>
+    <p class="err" id="regErr">Ce numéro de téléphone est déjà utilisé. Connectez-vous à la place.</p>
 
     <button class="btn-primary" onclick="sInscrire()">Créer mon compte</button>
     <button class="btn-secondary" onclick="showConnexion()">J'ai déjà un compte</button>
@@ -139,6 +139,9 @@ input:focus{border-color:var(--caramel);}
 
   <div class="section-title">📦 Mes commandes</div>
   <div id="mesCommandes"><div class="loading">Chargement...</div></div>
+
+  <div class="section-title" id="titreCommandesSaison" style="display:none;margin-top:8px;">🌸 Commandes saisonnières</div>
+  <div id="mesCommandesSaison"></div>
 
 </div>
 
@@ -196,7 +199,7 @@ async function seConnecter(){
   var phoneSaisi=normalizePhone(document.getElementById("inp_phone").value);
   var errEl=document.getElementById("loginErr");
   errEl.style.display="none";
-  if(!prenomSaisi||!phoneSaisi){errEl.style.display="block";errEl.textContent="Merci de remplir ton prénom et ton numéro.";return;}
+  if(!prenomSaisi||!phoneSaisi){errEl.style.display="block";errEl.textContent="Merci de renseigner votre prénom et votre numéro.";return;}
   try{
     // On charge tous les comptes et on compare en mémoire
     // (évite tout problème de format ou de policy Supabase côté filtre)
@@ -240,7 +243,7 @@ async function sInscrire(){
     var {data:existing}=await SB.from("client_accounts").select("id").eq("phone",phone).maybeSingle();
     if(existing){
       document.getElementById("regErr").style.display="block";
-      document.getElementById("regErr").textContent="Ce numéro est déjà utilisé. Connecte-toi à la place.";
+      document.getElementById("regErr").textContent="Ce numéro est déjà utilisé. Connectez-vous à la place.";
       return;
     }
     var row={prenom:prenom,phone:phone,code_postal:cp,jour_naissance:jour,mois_naissance:mois};
@@ -275,11 +278,12 @@ function afficherEspace(client){
   document.getElementById("profileName").textContent=client.prenom;
   document.getElementById("profilePhone").textContent=client.phone;
   chargerCommandes(client);
+  chargerCommandesSaison(client);
 }
 
 async function chargerCommandes(client){
   var el=document.getElementById("mesCommandes");
-  el.innerHTML='<div class="loading">Chargement de tes commandes...</div>';
+  el.innerHTML='<div class="loading">Chargement de vos commandes...</div>';
   try{
     // Chercher par téléphone dans la table orders
     var {data,error}=await SB.from("orders")
@@ -316,6 +320,41 @@ async function chargerCommandes(client){
     }).join('');
   }catch(e){
     el.innerHTML='<div class="oc-empty">⚠️ Impossible de charger les commandes.</div>';
+  }
+}
+
+async function chargerCommandesSaison(client){
+  var el=document.getElementById("mesCommandesSaison");
+  var titre=document.getElementById("titreCommandesSaison");
+  if(!el)return;
+  try{
+    var {data,error}=await SB.from("seasonal_orders")
+      .select("*")
+      .eq("client_phone",client.phone)
+      .order("created_at",{ascending:false});
+    if(error)throw error;
+    if(!data||data.length===0){return;}
+    if(titre)titre.style.display="flex";
+    var statusMap={pending:"⏳ En attente",confirmed:"✅ Confirmée",done:"✔ Terminée",cancelled:"✕ Annulée"};
+    var slMap={pending:"sl-pending",confirmed:"sl-confirmed",done:"sl-done",cancelled:"sl-cancelled"};
+    el.innerHTML=data.map(function(o){
+      var stTxt=statusMap[o.status]||o.status;
+      var slCls=slMap[o.status]||"sl-pending";
+      var dateStr=o.created_at?new Date(o.created_at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"";
+      return '<div class="order-card">'+
+        '<div class="oc-head">'+
+          '<span class="oc-date">'+dateStr+'</span>'+
+          '<span class="badge '+slCls+'">'+stTxt+'</span>'+
+        '</div>'+
+        '<div class="oc-body">'+
+          '<div style="font-weight:700;color:var(--brun);margin-bottom:3px;">'+o.offer_name+'</div>'+
+          '<div style="font-size:.8rem;color:var(--doux);">'+o.size_label+' — '+parseFloat(o.price||0).toFixed(2).replace(".",",")+'€</div>'+
+          (o.note?'<div style="font-size:.78rem;color:var(--doux);font-style:italic;margin-top:4px;">📝 '+o.note+'</div>':'')+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }catch(e){
+    console.error("Erreur commandes saisonnières:",e);
   }
 }
 

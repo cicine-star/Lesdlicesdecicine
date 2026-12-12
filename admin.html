@@ -519,6 +519,7 @@ body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);fon
       </button>
       <div class="sg-body" id="sgb-cmd">
         <button class="sidebar-item" id="si-commandes" onclick="setMainTab('commandes');closeSidebar()"><span class="si-emoji">📋</span>Commandes</button>
+        <button class="sidebar-item" id="si-seasonal-orders" onclick="setMainTab('seasonal-orders');closeSidebar()" style="display:flex;align-items:center;justify-content:space-between;"><span style="display:flex;align-items:center;gap:10px;"><span class="si-emoji">🌸</span>Cmd. saisonnières</span><span class="badge-pending" id="seasonalBadge" style="display:none;font-size:.6rem;">0</span></button>
         <button class="sidebar-item" id="si-planning" onclick="setMainTab('planning');closeSidebar()"><span class="si-emoji">📅</span>Planning</button>
         <button class="sidebar-item" id="si-taches" onclick="setMainTab('taches');closeSidebar()"><span class="si-emoji">✅</span>Tâches</button>
       </div>
@@ -1015,6 +1016,21 @@ body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);fon
     <div id="adminBlogList"></div>
   </div>
 
+  <!-- ===== TAB COMMANDES SAISONNIÈRES ===== -->
+  <div id="tab-seasonal-orders" class="wrap" style="display:none;">
+    <div class="section-title" style="margin-bottom:12px;">🌸 Commandes saisonnières</div>
+    <div class="filters">
+      <div class="filter-row" id="seasFilters">
+        <div class="ftab active" onclick="filterSeasonalOrders(this,'')">Toutes</div>
+        <div class="ftab" onclick="filterSeasonalOrders(this,'pending')">⏳ En attente</div>
+        <div class="ftab" onclick="filterSeasonalOrders(this,'confirmed')">✅ Confirmées</div>
+        <div class="ftab" onclick="filterSeasonalOrders(this,'done')">✔ Terminées</div>
+        <div class="ftab" onclick="filterSeasonalOrders(this,'cancelled')">✕ Annulées</div>
+      </div>
+    </div>
+    <div id="seasonalList"></div>
+  </div>
+
   <!-- ===== TAB PARAMÈTRES — ÉDITEUR DU SITE ===== -->
   <div id="tab-parametres" style="display:none;">
     <!-- Barre d'outils -->
@@ -1192,6 +1208,7 @@ function showDashboard(){
   calMonth=now.getMonth();
   renderCal();
   loadTasks();
+  checkSeasonalBadge();
   // Navigation directe par hash URL (ex: admin.html#planning)
   var hash=location.hash.replace("#","");
   if(["commandes","stocks","planning","taches","stats","avis","produits","saveurs","tresorerie","parametres"].indexOf(hash)>=0){
@@ -1231,7 +1248,7 @@ function updateSidebarCourseBadge(){
 /* ====== TAB SWITCHING ====== */
 function setMainTab(tab){
   activeMainTab=tab;
-  var tabs=["accueil","commandes","stocks","planning","taches","stats","clients","produits","saveurs","tresorerie","pdlsem","avis","promos","blog","parametres"];
+  var tabs=["accueil","commandes","seasonal-orders","stocks","planning","taches","stats","clients","produits","saveurs","tresorerie","pdlsem","avis","promos","blog","parametres"];
   tabs.forEach(function(t){
     var el=document.getElementById("tab-"+t);
     if(t===tab){
@@ -1267,6 +1284,7 @@ function setMainTab(tab){
   if(tab==="pdlsem"){loadProduitSemaine();}
   if(tab==="promos"){loadPromos();}
   if(tab==="blog"){loadBlog();}
+  if(tab==="seasonal-orders")loadSeasonalOrders();
   if(tab==="parametres"){loadAllSiteSettings();initWysiwygEditor();}
 }
 
@@ -4924,6 +4942,93 @@ async function subscribePush(){
     }
   }catch(e){}
 })();
+/* ====== SEASONAL ORDERS ====== */
+var _seasonalOrders=[];
+async function checkSeasonalBadge(){
+  try{
+    var {data}=await sb.from("seasonal_orders").select("id,status").eq("status","pending");
+    var n=(data||[]).length;
+    var b=document.getElementById("seasonalBadge");
+    if(b){b.textContent=n;b.style.display=n>0?"inline":"none";}
+  }catch(e){}
+}
+async function loadSeasonalOrders(){
+  var el=document.getElementById("seasonalList");
+  if(!el)return;
+  el.innerHTML='<div style="text-align:center;padding:20px;color:var(--doux);font-size:.85rem;">Chargement...</div>';
+  try{
+    var {data,error}=await sb.from("seasonal_orders").select("*").order("created_at",{ascending:false});
+    if(error)throw error;
+    _seasonalOrders=data||[];
+    renderSeasonalOrders(_seasonalOrders);
+    var pending=_seasonalOrders.filter(function(o){return o.status==="pending";}).length;
+    var badge=document.getElementById("seasonalBadge");
+    if(badge){badge.textContent=pending;badge.style.display=pending>0?"inline":"none";}
+  }catch(e){
+    el.innerHTML='<div style="text-align:center;padding:20px;color:#dc2626;font-size:.85rem;">⚠️ Erreur : '+e.message+'</div>';
+  }
+}
+function filterSeasonalOrders(btn,status){
+  document.querySelectorAll("#seasFilters .ftab").forEach(function(b){b.classList.remove("active");});
+  btn.classList.add("active");
+  var list=status?_seasonalOrders.filter(function(o){return o.status===status;}):_seasonalOrders;
+  renderSeasonalOrders(list);
+}
+function renderSeasonalOrders(orders){
+  var el=document.getElementById("seasonalList");
+  if(!el)return;
+  if(!orders||orders.length===0){
+    el.innerHTML='<div style="text-align:center;padding:30px;color:var(--doux);font-size:.85rem;">Aucune commande saisonnière.</div>';
+    return;
+  }
+  el.innerHTML=orders.map(function(o){
+    var statusMap={pending:"⏳ En attente",confirmed:"✅ Confirmée",done:"✔ Terminée",cancelled:"✕ Annulée"};
+    var slMap={pending:"sl-pending",confirmed:"sl-confirmed",done:"sl-done",cancelled:"sl-cancelled"};
+    var statusTxt=statusMap[o.status]||o.status;
+    var slCls=slMap[o.status]||"sl-pending";
+    var d=o.created_at?new Date(o.created_at):"";
+    var dateStr=d?d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):"";
+    var waPhone=(o.client_phone||"").replace(/\D/g,"");
+    var waMsg=encodeURIComponent("Bonjour "+o.client_name+" 👋\nVotre commande « "+o.offer_name+" » ("+o.size_label+") est confirmée !\nMerci de votre confiance. 🌸");
+    var waLink="https://wa.me/"+waPhone+"?text="+waMsg;
+    var sid=o.id;
+    var sph=(o.client_phone||"").replace(/'/g,"\\'");
+    var snm=(o.client_name||"").replace(/'/g,"\\'");
+    var sof=(o.offer_name||"").replace(/'/g,"\\'");
+    return '<div class="order-card" style="margin-bottom:12px;">'+
+      '<div class="oc-head" style="justify-content:space-between;">'+
+        '<span class="oc-date">'+dateStr+'</span>'+
+        '<span class="status-label '+slCls+'">'+statusTxt+'</span>'+
+      '</div>'+
+      '<div class="oc-body">'+
+        '<div style="font-weight:700;color:var(--brun);margin-bottom:4px;">'+o.offer_name+'</div>'+
+        '<div style="font-size:.8rem;color:var(--doux);margin-bottom:3px;">Taille&nbsp;: <b>'+o.size_label+'</b> — '+euro(o.price)+'</div>'+
+        '<div style="font-size:.82rem;margin-bottom:4px;">👤 <b>'+o.client_name+'</b> — '+o.client_phone+'</div>'+
+        (o.note?'<div style="font-size:.78rem;color:var(--doux);font-style:italic;margin-bottom:8px;">📝 '+o.note+'</div>':'')+
+        '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">'+
+          (o.status==="pending"?'<button onclick="updateSeasonalStatus(\''+sid+'\',\'confirmed\',\''+sph+'\',\''+snm+'\',\''+sof+'\')" style="padding:7px 14px;background:var(--brun);color:#fff;border:none;border-radius:20px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:\'Lato\',sans-serif;">✅ Confirmer</button>':'')+
+          (o.status==="confirmed"?'<button onclick="updateSeasonalStatus(\''+sid+'\',\'done\',null,null,null)" style="padding:7px 14px;background:var(--caramel);color:#fff;border:none;border-radius:20px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:\'Lato\',sans-serif;">✔ Marquer terminée</button>':'')+
+          (o.status!=="cancelled"&&o.status!=="done"?'<button onclick="updateSeasonalStatus(\''+sid+'\',\'cancelled\',null,null,null)" style="padding:7px 14px;background:#fff;color:#dc2626;border:1.5px solid #dc2626;border-radius:20px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:\'Lato\',sans-serif;">✕ Annuler</button>':'')+
+          '<a href="'+waLink+'" target="_blank" style="padding:7px 14px;background:#25D366;color:#fff;border-radius:20px;font-size:.75rem;font-weight:700;text-decoration:none;font-family:\'Lato\',sans-serif;">💬 WhatsApp</a>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+async function updateSeasonalStatus(id,status,phone,name,offerName){
+  try{
+    var {error}=await sb.from("seasonal_orders").update({status:status}).eq("id",id);
+    if(error)throw error;
+    showNotif("Statut mis à jour !");
+    loadSeasonalOrders();
+    if(status==="confirmed"&&phone&&name&&offerName){
+      var msg=encodeURIComponent("Bonjour "+name+" 👋\nVotre commande « "+offerName+" » est bien confirmée !\nJe vous contacterai prochainement pour le paiement. 🌸");
+      window.open("https://wa.me/"+phone.replace(/\D/g,"")+"?text="+msg,"_blank");
+    }
+  }catch(e){
+    showNotif("Erreur : "+e.message);
+  }
+}
 </script>
 </body>
 </html>

@@ -86,6 +86,12 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .pdlsem-card-img{font-size:2.6rem;margin-bottom:5px;}
 .pdlsem-card-name{font-family:"Dancing Script",cursive;font-size:.88rem;color:var(--brun);line-height:1.2;margin-bottom:3px;}
 .pdlsem-card-price{font-size:.7rem;font-weight:700;color:var(--fuchsia);}
+.pdlsem-split{display:flex;gap:0;}
+.pdlsem-col{flex:1;min-width:0;}
+.pdlsem-vsep{width:1.5px;background:var(--bordure);flex-shrink:0;margin:8px 2px;}
+.pdlsem-saison-label{font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px;}
+.pdlsem-saison-card{width:110px;flex-shrink:0;border-radius:14px;border:2px solid var(--caramel);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 5px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff8f0,var(--fond2));}
+.pdlsem-saison-cta{display:inline-block;background:var(--caramel);color:#fff;font-weight:700;font-size:.72rem;padding:8px 15px;border-radius:40px;text-decoration:none;margin-top:10px;}
 
 /* NOUVEAU DÉLICE */
 .nd-section{padding:16px 14px;background:linear-gradient(135deg,#fff5f8,#fff);border-bottom:1.5px solid var(--bordure);}
@@ -115,16 +121,16 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .btn-cmd{display:block;margin:12px auto 0;max-width:280px;background:var(--brun);color:#fff;font-weight:700;font-size:.84rem;padding:12px;border-radius:40px;text-align:center;text-decoration:none;}
 
 /* HORAIRES */
-.horaires-section{padding:10px 14px;background:#fff;border-top:1.5px solid var(--bordure);}
-.hor-list{display:flex;flex-direction:column;gap:4px;margin:8px 0 10px;}
-.hor-line{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;padding:5px 10px;border-radius:8px;}
-.hor-line.hor-ferme{color:#ef4444;font-weight:700;background:#fff1f2;}
-.hor-line.today{background:var(--fond2);border:1.5px solid var(--bordure);}
+.horaires-section{padding:7px 14px;background:#fff;border-top:1px solid var(--bordure);}
+.hor-list{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 7px;}
+.hor-line{display:flex;align-items:center;gap:5px;font-size:.67rem;padding:3px 8px;border-radius:20px;background:var(--fond);border:1px solid var(--bordure);}
+.hor-line.hor-ferme{color:#ef4444;font-weight:700;background:#fff1f2;border-color:#fecdd3;}
+.hor-line.today{background:var(--fond2);border-color:var(--caramel);}
 .hor-jour{font-weight:700;color:var(--brun);}
 .hor-line.hor-ferme .hor-jour{color:#ef4444;}
-.hor-heure{color:var(--doux);font-weight:600;}
-.hor-badge-today{font-size:.5rem;font-weight:700;background:var(--fuchsia);color:#fff;padding:1px 5px;border-radius:10px;margin-left:4px;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;}
-.hor-wa{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--fond);border:1.5px solid var(--bordure);border-radius:30px;padding:8px 14px;text-decoration:none;font-size:.72rem;font-weight:700;color:var(--brun);}
+.hor-heure{color:var(--doux);}
+.hor-badge-today{font-size:.48rem;font-weight:700;background:var(--fuchsia);color:#fff;padding:1px 4px;border-radius:10px;margin-left:3px;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;}
+.hor-wa{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--fond);border:1px solid var(--bordure);border-radius:30px;padding:5px 14px;text-decoration:none;font-size:.67rem;font-weight:700;color:var(--brun);}
 
 /* DOUBLE PHOTO — photo à gauche, texte à droite */
 .split-section{display:flex;gap:0;overflow:hidden;border-top:1.5px solid var(--bordure);}
@@ -215,9 +221,9 @@ footer{background:var(--brun);color:#e8d5c8;padding:24px 14px 90px;text-align:ce
 footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 .flinks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
 .flink{color:#e8d5c8;font-size:.68rem;text-decoration:none;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;}
-.status-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font-size:.78rem;font-weight:600;gap:10px;}
-.status-bar.open{background:#f0fdf4;border-bottom:1.5px solid #bbf7d0;color:#166534;}
-.status-bar.closed{background:#fff1f2;border-bottom:1.5px solid #fecdd3;color:#9f1239;}
+.status-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 14px;font-size:.68rem;font-weight:600;gap:8px;}
+.status-bar.open{background:#f0fdf4;border-bottom:1px solid #bbf7d0;color:#166534;}
+.status-bar.closed{background:#fff1f2;border-bottom:1px solid #fecdd3;color:#9f1239;}
 .status-bar a{color:inherit;text-decoration:underline;white-space:nowrap;}
 </style>
 <script type="application/ld+json">
@@ -373,18 +379,40 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- PRODUIT DE LA SEMAINE -->
 <div class="pdlsem" id="section-pdlsem">
-  <div class="pdlsem-inner">
-    <div class="pdlsem-title-col">
-      <div class="pdlsem-label">⭐ Coup de cœur</div>
-      <div class="pdlsem-heading" id="psNom">Produit<br/>de la semaine</div>
-      <div class="pdlsem-desc" id="psDesc">Chaque semaine je mets en avant une de mes créations — fraîche, faite maison, rien que pour vous 🩷</div>
-      <a href="commander.html" class="pdlsem-cta">Commander →</a>
+  <div class="pdlsem-split">
+    <!-- Gauche : coup de cœur -->
+    <div class="pdlsem-col">
+      <div class="pdlsem-inner">
+        <div class="pdlsem-title-col">
+          <div class="pdlsem-label">⭐ Coup de cœur</div>
+          <div class="pdlsem-heading" id="psNom">Produit<br/>de la semaine</div>
+          <div class="pdlsem-desc" id="psDesc">Chaque semaine je mets en avant une de mes créations — fraîche, faite maison, rien que pour vous 🩷</div>
+          <a href="commander.html" class="pdlsem-cta">Commander →</a>
+        </div>
+        <div class="pdlsem-card" id="psCard">
+          <div class="pdlsem-ribbon">Semaine</div>
+          <div class="pdlsem-card-img" id="psEmoji">🧁</div>
+          <div class="pdlsem-card-name" id="psCardNom">Bientôt…</div>
+          <div class="pdlsem-card-price" id="psPrix"></div>
+        </div>
+      </div>
     </div>
-    <div class="pdlsem-card" id="psCard">
-      <div class="pdlsem-ribbon">Semaine</div>
-      <div class="pdlsem-card-img" id="psEmoji">🧁</div>
-      <div class="pdlsem-card-name" id="psCardNom">Bientôt…</div>
-      <div class="pdlsem-card-price" id="psPrix"></div>
+    <!-- Séparateur + offre saisonnière (cachés par défaut, affichés par JS) -->
+    <div class="pdlsem-vsep" id="pdlsem-vsep" style="display:none;"></div>
+    <div class="pdlsem-col" id="pdlsem-saison-col" style="display:none;">
+      <div class="pdlsem-inner">
+        <div class="pdlsem-title-col">
+          <div class="pdlsem-saison-label" id="saisonLabel">🌸 Offre saisonnière</div>
+          <div class="pdlsem-heading" id="saisonNom" style="font-size:1.3rem;"></div>
+          <div class="pdlsem-desc" id="saisonTagline"></div>
+          <a href="commande-saisonniere.html" class="pdlsem-saison-cta" id="saisonCta">Réserver →</a>
+        </div>
+        <div class="pdlsem-saison-card" id="saisonCard">
+          <div class="pdlsem-card-img" id="saisonEmoji">🌸</div>
+          <div class="pdlsem-card-name" id="saisonCardNom"></div>
+          <div class="pdlsem-card-price" id="saisonPrix"></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -650,6 +678,24 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
         var lbl=document.getElementById('ql-'+i+'-label');
         if(lbl&&item.label)lbl.textContent=item.label;
       });
+    }catch(e){}}
+    // Offre saisonnière dans pdlsem
+    if(s.seasonal_offers){try{
+      var offs=JSON.parse(s.seasonal_offers);
+      var activeOff=Array.isArray(offs)?offs.find(function(o){return o.active;}):null;
+      if(activeOff){
+        var vsep=document.getElementById("pdlsem-vsep");
+        var saisonCol=document.getElementById("pdlsem-saison-col");
+        if(vsep)vsep.style.display="";
+        if(saisonCol)saisonCol.style.display="";
+        var minSize=activeOff.sizes&&activeOff.sizes[0];
+        document.getElementById("saisonLabel").textContent=(activeOff.emoji||"🌸")+" Offre saisonnière";
+        document.getElementById("saisonNom").textContent=activeOff.name||"";
+        document.getElementById("saisonTagline").textContent=activeOff.tagline||"";
+        document.getElementById("saisonEmoji").textContent=activeOff.emoji||"🌸";
+        document.getElementById("saisonCardNom").textContent=activeOff.name||"";
+        document.getElementById("saisonPrix").textContent=minSize?"dès "+minSize.price+"€":"";
+      }
     }catch(e){}}
     // CTA
     setText("site-cta-title",s.cta_title);setText("site-cta-sub",s.cta_sub);
