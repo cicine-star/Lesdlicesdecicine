@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<title>Réserver une offre saisonnière — Les Délices de Cicine</title>
+<style>
+:root{--fond:#FBE9E7;--fond2:#F5DCDA;--bordure:#EDD5D2;--brun:#5C2E0E;--caramel:#A0522D;--texte:#2A1A14;--doux:#6B4C42;--fuchsia:#E8407A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);min-height:100vh;}
+nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid var(--bordure);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 2px 8px rgba(92,46,14,.07);}
+.nav-logo{font-family:"Dancing Script",cursive;font-size:1.35rem;color:var(--brun);text-decoration:none;}
+.nav-back{background:none;border:1.5px solid var(--bordure);border-radius:20px;padding:6px 13px;font-size:.75rem;font-weight:700;color:var(--doux);cursor:pointer;font-family:"Lato",sans-serif;text-decoration:none;}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 80px;}
+.offer-hero{background:linear-gradient(135deg,var(--caramel),var(--brun));border-radius:20px;padding:20px;text-align:center;margin-bottom:20px;color:#fff;}
+.offer-hero-emoji{font-size:3rem;margin-bottom:8px;}
+.offer-hero-name{font-family:"Dancing Script",cursive;font-size:1.8rem;margin-bottom:4px;}
+.offer-hero-tagline{font-size:.8rem;opacity:.85;line-height:1.5;}
+.offer-hero-limited{font-size:.7rem;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;display:inline-block;margin-top:8px;}
+.card{background:#fff;border:1.5px solid var(--bordure);border-radius:18px;padding:20px;margin-bottom:14px;}
+.card-title{font-family:"Dancing Script",cursive;font-size:1.3rem;color:var(--brun);margin-bottom:14px;}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--doux);margin-bottom:5px;margin-top:12px;}
+label:first-child{margin-top:0;}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--bordure);border-radius:12px;font-size:.92rem;font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--caramel);}
+textarea{resize:vertical;min-height:90px;line-height:1.5;}
+.size-cards{display:flex;flex-direction:column;gap:9px;margin-top:4px;}
+.size-card{border:2px solid var(--bordure);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s;}
+.size-card.selected{border-color:var(--caramel);background:#fff9f5;}
+.size-card input[type=radio]{display:none;}
+.size-card-top{display:flex;align-items:center;justify-content:space-between;}
+.size-card-label{font-weight:700;font-size:.88rem;color:var(--brun);}
+.size-card-price{font-weight:700;font-size:.95rem;color:var(--caramel);}
+.size-card-pieces{font-size:.73rem;color:var(--doux);margin-top:2px;}
+.size-card-items{font-size:.7rem;color:var(--doux);margin-top:5px;line-height:1.5;}
+.note-hint{font-size:.7rem;color:var(--doux);margin-top:5px;line-height:1.5;}
+.autofill-banner{display:flex;align-items:center;gap:10px;background:var(--fond2);border:1.5px solid var(--bordure);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:.78rem;color:var(--doux);}
+.autofill-banner strong{color:var(--brun);}
+.btn-submit{width:100%;padding:15px;background:var(--brun);color:#fff;border:none;border-radius:40px;font-size:1rem;font-weight:700;cursor:pointer;font-family:"Lato",sans-serif;margin-top:6px;}
+.btn-submit:hover{background:var(--caramel);}
+.btn-submit:disabled{opacity:.5;cursor:default;}
+.err{color:#dc2626;font-size:.78rem;margin-top:8px;display:none;}
+#ecranConfirmation{display:none;}
+.confetti-box{text-align:center;padding:30px 20px;}
+.confetti-emoji{font-size:4rem;margin-bottom:12px;}
+.confetti-title{font-family:"Dancing Script",cursive;font-size:1.8rem;color:var(--brun);margin-bottom:8px;}
+.confetti-text{font-size:.85rem;color:var(--doux);line-height:1.6;margin-bottom:20px;}
+.btn-home{display:block;text-align:center;background:var(--brun);color:#fff;font-weight:700;font-size:.88rem;padding:12px;border-radius:40px;text-decoration:none;}
+#ecranChargement{text-align:center;padding:60px 20px;color:var(--doux);}
+#ecranErreur{display:none;text-align:center;padding:40px 20px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">🧁 Les Délices de Cicine</a>
+  <a href="index.html" class="nav-back">← Retour</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- Chargement -->
+  <div id="ecranChargement">
+    <div style="font-size:2.5rem;margin-bottom:12px;">🌸</div>
+    <div>Chargement de l'offre…</div>
+  </div>
+
+  <!-- Erreur / pas d'offre active -->
+  <div id="ecranErreur">
+    <div style="font-size:3rem;margin-bottom:12px;">🕐</div>
+    <div style="font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--brun);margin-bottom:10px;">Pas d'offre active pour l'instant</div>
+    <p style="font-size:.85rem;color:var(--doux);margin:10px 0 20px;line-height:1.6;">Revenez bientôt pour découvrir nos prochaines offres saisonnières !</p>
+    <a href="index.html" class="btn-home">← Retour à l'accueil</a>
+  </div>
+
+  <!-- Formulaire -->
+  <div id="ecranFormulaire" style="display:none;">
+
+    <!-- Bannière auto-fill -->
+    <div class="autofill-banner" id="autofillBanner" style="display:none;">
+      <span style="font-size:1.2rem;">👤</span>
+      <div>Bonjour <strong id="autofillNom"></strong> ! Vos informations ont été pré-remplies.</div>
+    </div>
+
+    <!-- Hero offre -->
+    <div class="offer-hero">
+      <div class="offer-hero-emoji" id="offerEmoji">🌸</div>
+      <div class="offer-hero-name" id="offerName"></div>
+      <div class="offer-hero-tagline" id="offerTagline"></div>
+      <div class="offer-hero-limited" id="offerLimited" style="display:none;"></div>
+    </div>
+
+    <!-- Choix de la formule -->
+    <div class="card">
+      <div class="card-title">Choisissez votre formule</div>
+      <div class="size-cards" id="sizeCards"></div>
+    </div>
+
+    <!-- Note personnalisée -->
+    <div class="card" id="noteCard">
+      <div class="card-title">Votre note personnalisée</div>
+      <label>Saveur du gâteau, couleurs, allergies, occasion spéciale…</label>
+      <textarea id="inp_note" placeholder="Ex : Gâteau chocolat praliné, déco rose et blanc, pour un anniversaire de mariage"></textarea>
+      <div class="note-hint">💡 Plus vous êtes précis·e, mieux je pourrai personnaliser votre commande !</div>
+    </div>
+
+    <!-- Vos informations -->
+    <div class="card">
+      <div class="card-title">Vos informations</div>
+      <label>Prénom *</label>
+      <input type="text" id="inp_prenom" placeholder="Votre prénom" autocomplete="given-name"/>
+      <label>Téléphone *</label>
+      <input type="tel" id="inp_phone" placeholder="0696 12 34 56" autocomplete="tel"/>
+      <p class="err" id="formErr">Merci de remplir tous les champs obligatoires.</p>
+    </div>
+
+    <button class="btn-submit" onclick="envoyerCommande()" id="btnEnvoyer">🌸 Envoyer ma réservation</button>
+    <p style="font-size:.7rem;color:var(--doux);text-align:center;margin-top:10px;line-height:1.5;">Je vous recontacterai par WhatsApp pour confirmer votre commande.</p>
+  </div>
+
+  <!-- Confirmation -->
+  <div id="ecranConfirmation">
+    <div class="card confetti-box">
+      <div class="confetti-emoji">🎉</div>
+      <div class="confetti-title">Réservation envoyée !</div>
+      <div class="confetti-text">Votre demande a bien été reçue. Je vous contacterai sur WhatsApp pour confirmer votre commande et vous donner les détails de paiement.</div>
+      <a href="index.html" class="btn-home">← Retour à l'accueil</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publishable_MhxgfdKYdDI6NHLszuXl5A_3B4sOplm");
+var currentOffer=null;
+var selectedSize=null;
+
+function show(id){var el=document.getElementById(id);if(el)el.style.display="";}
+function hide(id){var el=document.getElementById(id);if(el)el.style.display="none";}
+
+function tryAutofill(){
+  try{
+    var sess=JSON.parse(localStorage.getItem("cicine_client")||"null");
+    if(!sess)return;
+    document.getElementById("inp_prenom").value=sess.prenom||"";
+    document.getElementById("inp_phone").value=sess.phone||"";
+    document.getElementById("autofillNom").textContent=sess.prenom||"";
+    show("autofillBanner");
+  }catch(e){}
+}
+
+async function chargerOffre(){
+  try{
+    var {data,error}=await SB.from("settings").select("value").eq("key","seasonal_offers").maybeSingle();
+    if(error||!data){hide("ecranChargement");show("ecranErreur");return;}
+    var offs=JSON.parse(data.value||"[]");
+    var active=Array.isArray(offs)?offs.find(function(o){return o.active;}):null;
+    if(!active){hide("ecranChargement");show("ecranErreur");return;}
+    currentOffer=active;
+    afficherOffre(active);
+  }catch(e){hide("ecranChargement");show("ecranErreur");}
+}
+
+function afficherOffre(offer){
+  document.getElementById("offerEmoji").textContent=offer.emoji||"🌸";
+  document.getElementById("offerName").textContent=offer.name||"";
+  document.getElementById("offerTagline").textContent=offer.tagline||"";
+  if(offer.limited_note){
+    document.getElementById("offerLimited").textContent="⏰ "+offer.limited_note;
+    show("offerLimited");
+  }
+  var html="";
+  (offer.sizes||[]).forEach(function(sz,i){
+    var itemsHtml=(sz.items||[]).slice(0,5).join(" · ");
+    html+='<label class="size-card'+(i===0?" selected":"")+'" onclick="selectSize('+i+')" id="sc-'+i+'">'
+      +'<input type="radio" name="size" value="'+i+'"'+(i===0?" checked":"")+'/>'
+      +'<div class="size-card-top">'
+        +'<span class="size-card-label">'+sz.label+'</span>'
+        +'<span class="size-card-price">'+sz.price+'€</span>'
+      +'</div>'
+      +(sz.pieces?'<div class="size-card-pieces">'+sz.pieces+'</div>':'')
+      +(itemsHtml?'<div class="size-card-items">'+itemsHtml+(sz.items&&sz.items.length>5?'…':'')+'</div>':'')
+      +'</label>';
+  });
+  document.getElementById("sizeCards").innerHTML=html;
+  if(offer.sizes&&offer.sizes.length>0)selectedSize=offer.sizes[0];
+  if(offer.note){
+    var noteCard=document.getElementById("noteCard");
+    if(noteCard){
+      var noteDiv=document.createElement("div");
+      noteDiv.style.cssText="font-size:.72rem;color:var(--caramel);background:#fff9f5;border-left:3px solid var(--caramel);padding:8px 10px;border-radius:0 8px 8px 0;margin-top:12px;line-height:1.6;";
+      noteDiv.innerHTML="<strong>À savoir :</strong><br/>"+offer.note.replace(/\n/g,"<br/>");
+      noteCard.appendChild(noteDiv);
+    }
+  }
+  hide("ecranChargement");
+  show("ecranFormulaire");
+  tryAutofill();
+}
+
+function selectSize(i){
+  document.querySelectorAll(".size-card").forEach(function(el,j){
+    el.classList.toggle("selected",j===i);
+  });
+  selectedSize=currentOffer&&currentOffer.sizes?currentOffer.sizes[i]:null;
+}
+
+function normalizePhone(p){return (p||"").replace(/\D/g,"");}
+
+async function envoyerCommande(){
+  var btn=document.getElementById("btnEnvoyer");
+  var errEl=document.getElementById("formErr");
+  errEl.style.display="none";
+  var prenom=(document.getElementById("inp_prenom").value||"").trim();
+  var phone=normalizePhone(document.getElementById("inp_phone").value);
+  var note=(document.getElementById("inp_note").value||"").trim();
+  if(!prenom||!phone||phone.length<8){
+    errEl.style.display="block";
+    errEl.textContent="Merci de renseigner votre prénom et votre numéro de téléphone.";
+    return;
+  }
+  if(!selectedSize||!currentOffer){
+    errEl.style.display="block";
+    errEl.textContent="Veuillez choisir une formule.";
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent="Envoi en cours…";
+  try{
+    var row={
+      client_name:prenom,
+      client_phone:phone,
+      offer_id:currentOffer.id||"",
+      offer_name:currentOffer.name||"",
+      size_label:selectedSize.label||"",
+      price:selectedSize.price||0,
+      note:note||null,
+      status:"en attente"
+    };
+    var {error}=await SB.from("seasonal_orders").insert(row);
+    if(error)throw error;
+    hide("ecranFormulaire");
+    show("ecranConfirmation");
+  }catch(e){
+    btn.disabled=false;
+    btn.textContent="🌸 Envoyer ma réservation";
+    errEl.style.display="block";
+    errEl.textContent="Erreur lors de l'envoi : "+(e.message||"réessayez.");
+  }
+}
+
+chargerOffre();
+</script>
+</body>
+</html>
