@@ -15,7 +15,7 @@
 <style>
 :root{--fond:#FBE9E7;--fond2:#F5DCDA;--blanc:#FFFFFF;--bordure:#EDD5D2;--brun:#5C2E0E;--caramel:#A0522D;--texte:#2A1A14;--doux:#6B4C42;--rose:#F7C5C0;--fuchsia:#E8407A;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);font-size:16px;}
+body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);font-size:16px;overflow-x:hidden;}
 
 /* NAV */
 nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid var(--bordure);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 2px 8px rgba(92,46,14,.07);}
@@ -86,12 +86,6 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .pdlsem-card-img{font-size:2.6rem;margin-bottom:5px;}
 .pdlsem-card-name{font-family:"Dancing Script",cursive;font-size:.88rem;color:var(--brun);line-height:1.2;margin-bottom:3px;}
 .pdlsem-card-price{font-size:.7rem;font-weight:700;color:var(--fuchsia);}
-.pdlsem-split{display:flex;gap:0;}
-.pdlsem-col{flex:1;min-width:0;}
-.pdlsem-vsep{width:1.5px;background:var(--bordure);flex-shrink:0;margin:8px 2px;}
-.pdlsem-saison-label{font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px;}
-.pdlsem-saison-card{width:110px;flex-shrink:0;border-radius:14px;border:2px solid var(--caramel);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 5px;position:relative;overflow:hidden;background:linear-gradient(135deg,#fff8f0,var(--fond2));}
-.pdlsem-saison-cta{display:inline-block;background:var(--caramel);color:#fff;font-weight:700;font-size:.72rem;padding:8px 15px;border-radius:40px;text-decoration:none;margin-top:10px;}
 
 /* NOUVEAU DÉLICE */
 .nd-section{padding:16px 14px;background:linear-gradient(135deg,#fff5f8,#fff);border-bottom:1.5px solid var(--bordure);}
@@ -121,16 +115,16 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .btn-cmd{display:block;margin:12px auto 0;max-width:280px;background:var(--brun);color:#fff;font-weight:700;font-size:.84rem;padding:12px;border-radius:40px;text-align:center;text-decoration:none;}
 
 /* HORAIRES */
-.horaires-section{padding:7px 14px;background:#fff;border-top:1px solid var(--bordure);}
-.hor-list{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 7px;}
-.hor-line{display:flex;align-items:center;gap:5px;font-size:.67rem;padding:3px 8px;border-radius:20px;background:var(--fond);border:1px solid var(--bordure);}
+.horaires-section{padding:5px 14px 7px;background:#fff;border-top:1px solid var(--bordure);}
+.hor-list{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 5px;}
+.hor-line{display:flex;align-items:center;gap:5px;font-size:.63rem;padding:3px 8px;border-radius:20px;background:var(--fond);border:1px solid var(--bordure);white-space:nowrap;}
 .hor-line.hor-ferme{color:#ef4444;font-weight:700;background:#fff1f2;border-color:#fecdd3;}
 .hor-line.today{background:var(--fond2);border-color:var(--caramel);}
 .hor-jour{font-weight:700;color:var(--brun);}
 .hor-line.hor-ferme .hor-jour{color:#ef4444;}
 .hor-heure{color:var(--doux);}
-.hor-badge-today{font-size:.48rem;font-weight:700;background:var(--fuchsia);color:#fff;padding:1px 4px;border-radius:10px;margin-left:3px;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;}
-.hor-wa{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--fond);border:1px solid var(--bordure);border-radius:30px;padding:5px 14px;text-decoration:none;font-size:.67rem;font-weight:700;color:var(--brun);}
+.hor-badge-today{font-size:.44rem;font-weight:700;background:var(--fuchsia);color:#fff;padding:1px 4px;border-radius:10px;margin-left:2px;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;}
+.hor-wa{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--fond);border:1px solid var(--bordure);border-radius:30px;padding:3px 12px;text-decoration:none;font-size:.62rem;font-weight:700;color:var(--brun);}
 
 /* DOUBLE PHOTO — photo à gauche, texte à droite */
 .split-section{display:flex;gap:0;overflow:hidden;border-top:1.5px solid var(--bordure);}
@@ -194,10 +188,10 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .hero-rating-txt{font-size:.7rem;color:rgba(255,255,255,.8);}
 
 /* QUI SUIS-JE */
-.about-cicine{padding:20px 14px;background:#fff;border-top:1.5px solid var(--bordure);display:flex;gap:14px;align-items:center;}
-.about-cicine-img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid var(--caramel);flex-shrink:0;box-shadow:0 4px 14px rgba(92,46,14,.18);}
-.about-cicine-name{font-family:"Dancing Script",cursive;font-size:1.3rem;color:var(--brun);margin-bottom:5px;}
-.about-cicine-bio{font-size:.73rem;color:var(--doux);line-height:1.65;}
+.about-cicine{padding:10px 14px;background:#fff;border-top:1.5px solid var(--bordure);display:flex;gap:10px;align-items:center;}
+.about-cicine-img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--caramel);flex-shrink:0;box-shadow:0 2px 8px rgba(92,46,14,.14);}
+.about-cicine-name{font-family:"Dancing Script",cursive;font-size:1.05rem;color:var(--brun);margin-bottom:3px;}
+.about-cicine-bio{font-size:.67rem;color:var(--doux);line-height:1.5;}
 
 /* GALERIE SCROLL */
 .gallery-scroll-wrap{background:var(--fond);padding:14px 0 14px 14px;border-top:1.5px solid var(--bordure);}
@@ -221,39 +215,11 @@ footer{background:var(--brun);color:#e8d5c8;padding:24px 14px 90px;text-align:ce
 footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 .flinks{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
 .flink{color:#e8d5c8;font-size:.68rem;text-decoration:none;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:20px;}
-.status-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 14px;font-size:.68rem;font-weight:600;gap:8px;}
-.status-bar.open{background:#f0fdf4;border-bottom:1px solid #bbf7d0;color:#166534;}
-.status-bar.closed{background:#fff1f2;border-bottom:1px solid #fecdd3;color:#9f1239;}
+.status-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font-size:.78rem;font-weight:600;gap:10px;}
+.status-bar.open{background:#f0fdf4;border-bottom:1.5px solid #bbf7d0;color:#166534;}
+.status-bar.closed{background:#fff1f2;border-bottom:1.5px solid #fecdd3;color:#9f1239;}
 .status-bar a{color:inherit;text-decoration:underline;white-space:nowrap;}
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Bakery",
-  "name": "Les Délices de Cicine",
-  "description": "Pâtisserie artisanale au Vauclin, Martinique. Gâteaux sur mesure, Délibox gourmandes, viennoiseries. Livraison partout en Martinique.",
-  "url": "https://cicine-star.github.io/Lesdlicesdecicine/",
-  "telephone": "+596696111440",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Le Vauclin",
-    "addressRegion": "Martinique",
-    "addressCountry": "MQ"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 14.5538,
-    "longitude": -60.8369
-  },
-  "image": "https://cicine-star.github.io/Lesdlicesdecicine/photos/gateau-rouge-roses.jpg",
-  "priceRange": "€€",
-  "servesCuisine": "Pâtisserie, Boulangerie",
-  "sameAs": [
-    "https://www.instagram.com/lesdelices_de_cicine",
-    "https://www.facebook.com/profile.php?id=61586132193455"
-  ]
-}
-</script>
 </head>
 <body>
 
@@ -272,7 +238,6 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
     <a href="realisations.html" class="sb-link"><span class="sb-link-icon">📸</span>Réalisations</a>
     <a href="avis.html" class="sb-link"><span class="sb-link-icon">💬</span>Avis clients</a>
     <a href="blog.html" class="sb-link"><span class="sb-link-icon">📝</span>Blog</a>
-    <a href="faq.html" class="sb-link"><span class="sb-link-icon">❓</span>FAQ & Livraison</a>
     <a href="apropos.html" class="sb-link"><span class="sb-link-icon">💕</span>À propos</a>
     <a href="panier.html" class="sb-link"><span class="sb-link-icon">🛒</span>Mon panier</a>
     <a href="cgv.html" class="sb-link"><span class="sb-link-icon">📄</span>CGV</a>
@@ -289,7 +254,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- PROMO BANNER -->
 <div class="promo-banner" id="promoBanner">
-  <div class="promo-banner-txt" id="promoBannerTxt">🧁 Commandez vos créations sur mesure avec amour — délai minimum 3 jours !</div>
+  <div class="promo-banner-txt" id="promoBannerTxt">🎄 Les fêtes approchent — commandez vos créations dès maintenant pour être sûre d'avoir votre date !</div>
   <button class="promo-close" onclick="this.parentElement.style.display='none'" aria-label="Fermer">✕</button>
 </div>
 
@@ -342,9 +307,8 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- HORAIRES -->
 <div class="horaires-section" id="section-horaires">
-  <div class="section-title" style="font-size:1.2rem;margin-bottom:2px;">Mes horaires 🕐</div>
   <div class="hor-list" id="horairesGrid"></div>
-  <a href="https://wa.me/596696111440" target="_blank" class="hor-wa">💬 Une question ? Écrivez-moi sur WhatsApp</a>
+  <a href="https://wa.me/596696111440" target="_blank" class="hor-wa">💬 Écrivez-moi sur WhatsApp</a>
 </div>
 
 <!-- SPÉCIALITÉS avec photos en fond -->
@@ -379,40 +343,18 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- PRODUIT DE LA SEMAINE -->
 <div class="pdlsem" id="section-pdlsem">
-  <div class="pdlsem-split">
-    <!-- Gauche : coup de cœur -->
-    <div class="pdlsem-col">
-      <div class="pdlsem-inner">
-        <div class="pdlsem-title-col">
-          <div class="pdlsem-label">⭐ Coup de cœur</div>
-          <div class="pdlsem-heading" id="psNom">Produit<br/>de la semaine</div>
-          <div class="pdlsem-desc" id="psDesc">Chaque semaine je mets en avant une de mes créations — fraîche, faite maison, rien que pour vous 🩷</div>
-          <a href="commander.html" class="pdlsem-cta">Commander →</a>
-        </div>
-        <div class="pdlsem-card" id="psCard">
-          <div class="pdlsem-ribbon">Semaine</div>
-          <div class="pdlsem-card-img" id="psEmoji">🧁</div>
-          <div class="pdlsem-card-name" id="psCardNom">Bientôt…</div>
-          <div class="pdlsem-card-price" id="psPrix"></div>
-        </div>
-      </div>
+  <div class="pdlsem-inner">
+    <div class="pdlsem-title-col">
+      <div class="pdlsem-label">⭐ Coup de cœur</div>
+      <div class="pdlsem-heading" id="psNom">Produit<br/>de la semaine</div>
+      <div class="pdlsem-desc" id="psDesc">Chaque semaine je mets en avant une de mes créations — fraîche, faite maison, rien que pour vous 🩷</div>
+      <a href="commander.html" class="pdlsem-cta">Commander →</a>
     </div>
-    <!-- Séparateur + offre saisonnière (cachés par défaut, affichés par JS) -->
-    <div class="pdlsem-vsep" id="pdlsem-vsep" style="display:none;"></div>
-    <div class="pdlsem-col" id="pdlsem-saison-col" style="display:none;">
-      <div class="pdlsem-inner">
-        <div class="pdlsem-title-col">
-          <div class="pdlsem-saison-label" id="saisonLabel">🌸 Offre saisonnière</div>
-          <div class="pdlsem-heading" id="saisonNom" style="font-size:1.3rem;"></div>
-          <div class="pdlsem-desc" id="saisonTagline"></div>
-          <a href="commande-saisonniere.html" class="pdlsem-saison-cta" id="saisonCta">Réserver →</a>
-        </div>
-        <div class="pdlsem-saison-card" id="saisonCard">
-          <div class="pdlsem-card-img" id="saisonEmoji">🌸</div>
-          <div class="pdlsem-card-name" id="saisonCardNom"></div>
-          <div class="pdlsem-card-price" id="saisonPrix"></div>
-        </div>
-      </div>
+    <div class="pdlsem-card" id="psCard">
+      <div class="pdlsem-ribbon">Semaine</div>
+      <div class="pdlsem-card-img" id="psEmoji">🧁</div>
+      <div class="pdlsem-card-name" id="psCardNom">Bientôt…</div>
+      <div class="pdlsem-card-price" id="psPrix"></div>
     </div>
   </div>
 </div>
@@ -525,7 +467,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   <div class="quick-grid" id="quickGrid">
     <a href="devis.html" class="ql" id="ql-0"><span class="ql-ico" id="ql-0-ico">✨</span><span id="ql-0-label">Devis</span></a>
     <a href="realisations.html" class="ql" id="ql-1"><span class="ql-ico" id="ql-1-ico">📸</span><span id="ql-1-label">Réalisations</span></a>
-    <a href="faq.html" class="ql"><span class="ql-ico">❓</span><span>FAQ</span></a>
+    <a href="blog.html" class="ql" id="ql-blog"><span class="ql-ico">📝</span><span>Blog</span></a>
     <a href="apropos.html" class="ql" id="ql-2"><span class="ql-ico" id="ql-2-ico">💕</span><span id="ql-2-label">À propos</span></a>
     <a href="cgv.html" class="ql" id="ql-3"><span class="ql-ico" id="ql-3-ico">📄</span><span id="ql-3-label">CGV</span></a>
   </div>
@@ -617,7 +559,21 @@ function closeSidebar(){document.getElementById("sbPanel").classList.remove("ope
   grid.innerHTML=html;
 })();
 
-// Bannière promo : texte géré directement dans le HTML
+// Bannière saisonnière dynamique
+(function(){
+  var now=new Date();
+  var m=now.getMonth()+1,d=now.getDate();
+  var msg="";
+  if((m===11)||(m===12&&d<=20)) msg="🎄 Noël approche — commandez vos créations dès maintenant, les places sont limitées !";
+  else if(m===12||m===1) msg="🎉 Bonne année ! Commandez votre gâteau de fête avec Cicine 🧁";
+  else if(m===2) msg="💝 Saint-Valentin — offrez une création sucrée faite avec amour !";
+  else if(m===3||m===4) msg="🌸 Pâques arrive — passez commande à l'avance, les places sont limitées !";
+  else if(m===5) msg="🌺 Fête des Mères bientôt — surprenez maman avec une création unique 🩷";
+  else if(m===6) msg="☀️ Saison des communions & fêtes — commandez à l'avance pour votre événement !";
+  else msg="⏰ Pensez à commander 3 à 5 jours à l'avance pour votre événement 🧁";
+  var el=document.getElementById("promoBannerTxt");
+  if(el)el.textContent=msg;
+})();
 
 var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publishable_MhxgfdKYdDI6NHLszuXl5A_3B4sOplm");
 
@@ -679,24 +635,6 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
         if(lbl&&item.label)lbl.textContent=item.label;
       });
     }catch(e){}}
-    // Offre saisonnière dans pdlsem
-    if(s.seasonal_offers){try{
-      var offs=JSON.parse(s.seasonal_offers);
-      var activeOff=Array.isArray(offs)?offs.find(function(o){return o.active;}):null;
-      if(activeOff){
-        var vsep=document.getElementById("pdlsem-vsep");
-        var saisonCol=document.getElementById("pdlsem-saison-col");
-        if(vsep)vsep.style.display="";
-        if(saisonCol)saisonCol.style.display="";
-        var minSize=activeOff.sizes&&activeOff.sizes[0];
-        document.getElementById("saisonLabel").textContent=(activeOff.emoji||"🌸")+" Offre saisonnière";
-        document.getElementById("saisonNom").textContent=activeOff.name||"";
-        document.getElementById("saisonTagline").textContent=activeOff.tagline||"";
-        document.getElementById("saisonEmoji").textContent=activeOff.emoji||"🌸";
-        document.getElementById("saisonCardNom").textContent=activeOff.name||"";
-        document.getElementById("saisonPrix").textContent=minSize?"dès "+minSize.price+"€":"";
-      }
-    }catch(e){}}
     // CTA
     setText("site-cta-title",s.cta_title);setText("site-cta-sub",s.cta_sub);
     setFz("site-cta-title","cta_title_size","1.6rem");setFz("site-cta-sub","cta_sub_size","0.73rem");
@@ -704,7 +642,7 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
     setHref("site-ig",s.social_instagram);setHref("site-fb",s.social_facebook);
     if(s.social_whatsapp){var wa=document.getElementById("site-wa");if(wa)wa.href="https://wa.me/"+s.social_whatsapp.replace(/\D/g,"");}
     // Ordre et visibilité des sections
-    var SECTION_ORDER=["hero","about","horaires","banner","pdlsem","nouveau-delice","how","pourquoi","specs","mosaic","social","avis","quick","cta"];
+    var SECTION_ORDER=["hero","about","horaires","specs","how","pourquoi","mosaic","banner","pdlsem","nouveau-delice","social","avis","quick","cta"];
     var container=document.getElementById("page-sections");
     if(container){
       if(s.page_layout){try{var pl=JSON.parse(s.page_layout);(pl.hidden||[]).forEach(function(id){var el=document.getElementById("section-"+id);if(el)el.style.display="none";});}catch(e){}}
