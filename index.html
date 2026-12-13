@@ -308,7 +308,6 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 <!-- HORAIRES -->
 <div class="horaires-section" id="section-horaires">
   <div class="hor-list" id="horairesGrid"></div>
-  <a href="https://wa.me/596696111440" target="_blank" class="hor-wa">💬 Écrivez-moi sur WhatsApp</a>
 </div>
 
 <!-- SPÉCIALITÉS avec photos en fond -->
@@ -347,7 +346,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
     <div class="pdlsem-title-col">
       <div class="pdlsem-label">⭐ Coup de cœur</div>
       <div class="pdlsem-heading" id="psNom">Produit<br/>de la semaine</div>
-      <div class="pdlsem-desc" id="psDesc">Chaque semaine je mets en avant une de mes créations — fraîche, faite maison, rien que pour vous 🩷</div>
+      <div class="pdlsem-desc" id="psDesc">Ma création du moment, fraîche et faite maison 🩷</div>
       <a href="commander.html" class="pdlsem-cta">Commander →</a>
     </div>
     <div class="pdlsem-card" id="psCard">
@@ -499,17 +498,8 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   <p>© 2026 Les Délices de Cicine — Fait avec ❤️</p>
 </footer>
 
-<!-- STICKY COMMANDER -->
-<div class="sticky-cmd">
-  <div class="sticky-cmd-info">
-    <strong>🧁 Les Délices de Cicine</strong>
-    <span id="stickyDelay">Commandez en ligne</span>
-  </div>
-  <a href="commander.html" class="sticky-cmd-btn">Commander</a>
-</div>
-
 <!-- WhatsApp flottant -->
-<a href="https://wa.me/596696111440" target="_blank" rel="noopener" style="position:fixed;bottom:76px;right:18px;z-index:9999;background:#25D366;color:#fff;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 18px rgba(37,211,102,.55);text-decoration:none;animation:wapulse 2s ease-in-out infinite;">💬</a>
+<a href="https://wa.me/596696111440" target="_blank" rel="noopener" style="position:fixed;bottom:18px;right:18px;z-index:9999;background:#25D366;color:#fff;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 18px rgba(37,211,102,.55);text-decoration:none;animation:wapulse 2s ease-in-out infinite;">💬</a>
 <style>@keyframes wapulse{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.55)}50%{box-shadow:0 4px 28px rgba(37,211,102,.85)}}</style>
 
 <!-- Araignée admin -->
@@ -533,10 +523,12 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   }else{
     var dayNames=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
     var nextDay=null,nextOpen=null;
-    for(var i=1;i<=7;i++){var nd=(day+i)%7;if(schedule[nd]){nextDay=nd;nextOpen=schedule[nd][0];break;}}
+    if(today&&mins<today[0]){nextDay=day;nextOpen=today[0];}
+    else{for(var i=1;i<=7;i++){var nd=(day+i)%7;if(schedule[nd]){nextDay=nd;nextOpen=schedule[nd][0];break;}}}
     var nextHour=nextOpen?Math.floor(nextOpen/60)+":"+(nextOpen%60===0?"00":String(nextOpen%60).padStart(2,"0")):"";
-    var isNextTomorrow=(nextDay===(day+1)%7);
-    var nextLabel=isNextTomorrow?"demain":dayNames[nextDay];
+    var isToday=(nextDay===day);
+    var isNextTomorrow=(!isToday&&nextDay===(day+1)%7);
+    var nextLabel=isToday?"aujourd'hui":isNextTomorrow?"demain":dayNames[nextDay];
     bar.className="status-bar closed";
     bar.innerHTML='<span>🔴 Je suis actuellement fermée — retrouvez-moi '+nextLabel+' à '+nextHour+' 🧁</span><a href="https://wa.me/596696111440" target="_blank" rel="noopener">💬 Urgence ? WhatsApp</a>';
   }
@@ -642,7 +634,7 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
     setHref("site-ig",s.social_instagram);setHref("site-fb",s.social_facebook);
     if(s.social_whatsapp){var wa=document.getElementById("site-wa");if(wa)wa.href="https://wa.me/"+s.social_whatsapp.replace(/\D/g,"");}
     // Ordre et visibilité des sections
-    var SECTION_ORDER=["hero","about","horaires","specs","how","pourquoi","mosaic","banner","pdlsem","nouveau-delice","social","avis","quick","cta"];
+    var SECTION_ORDER=["hero","about","pdlsem","horaires","specs","how","pourquoi","mosaic","banner","nouveau-delice","social","avis","quick","cta"];
     var container=document.getElementById("page-sections");
     if(container){
       if(s.page_layout){try{var pl=JSON.parse(s.page_layout);(pl.hidden||[]).forEach(function(id){var el=document.getElementById("section-"+id);if(el)el.style.display="none";});}catch(e){}}
