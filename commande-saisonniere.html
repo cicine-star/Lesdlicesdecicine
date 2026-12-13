@@ -37,6 +37,16 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
 .size-card-pieces{font-size:.73rem;color:var(--doux);margin-top:2px;}
 .size-card-items{font-size:.7rem;color:var(--doux);margin-top:5px;line-height:1.5;}
 .note-hint{font-size:.7rem;color:var(--doux);margin-top:5px;line-height:1.5;}
+.flavor-cards{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+.flavor-card{border:2px solid var(--bordure);border-radius:12px;padding:11px 14px;cursor:pointer;transition:border-color .15s,background .15s;display:flex;align-items:center;gap:10px;}
+.flavor-card.selected{border-color:var(--fuchsia);background:#fff5f8;}
+.flavor-card input[type=radio]{display:none;}
+.flavor-card-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--bordure);flex-shrink:0;transition:border-color .15s,background .15s;}
+.flavor-card.selected .flavor-card-dot{border-color:var(--fuchsia);background:var(--fuchsia);}
+.flavor-card-txt{font-size:.88rem;font-weight:700;color:var(--brun);}
+.composition-list{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:4px;}
+.composition-list li{font-size:.8rem;color:var(--doux);display:flex;align-items:flex-start;gap:6px;}
+.composition-list li::before{content:"♥";color:var(--fuchsia);flex-shrink:0;font-size:.7rem;margin-top:2px;}
 .autofill-banner{display:flex;align-items:center;gap:10px;background:var(--fond2);border:1.5px solid var(--bordure);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:.78rem;color:var(--doux);}
 .autofill-banner strong{color:var(--brun);}
 .btn-submit{width:100%;padding:15px;background:var(--brun);color:#fff;border:none;border-radius:40px;font-size:1rem;font-weight:700;cursor:pointer;font-family:"Lato",sans-serif;margin-top:6px;}
@@ -99,12 +109,19 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
       <div class="size-cards" id="sizeCards"></div>
     </div>
 
+    <!-- Saveur du gâteau (injecté par JS si l'offre a des saveurs) -->
+    <div class="card" id="flavorCard" style="display:none;">
+      <div class="card-title">Saveur du gâteau *(au choix)*</div>
+      <div class="flavor-cards" id="flavorCards"></div>
+      <p class="err" id="flavorErr" style="display:none;">Veuillez choisir une saveur.</p>
+    </div>
+
     <!-- Note personnalisée -->
     <div class="card" id="noteCard">
-      <div class="card-title">Votre note personnalisée</div>
-      <label>Saveur du gâteau, couleurs, allergies, occasion spéciale…</label>
-      <textarea id="inp_note" placeholder="Ex : Gâteau chocolat praliné, déco rose et blanc, pour un anniversaire de mariage"></textarea>
-      <div class="note-hint">💡 Plus vous êtes précis·e, mieux je pourrai personnaliser votre commande !</div>
+      <div class="card-title">Note personnalisée</div>
+      <label>Allergies, couleurs souhaitées, occasion particulière…</label>
+      <textarea id="inp_note" placeholder="Ex : Déco rose et blanc, pour un anniversaire de mariage"></textarea>
+      <div class="note-hint">💡 Facultatif — mais plus vous êtes précis·e, mieux je peux personnaliser votre commande !</div>
     </div>
 
     <!-- Vos informations -->
@@ -138,6 +155,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
 var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publishable_MhxgfdKYdDI6NHLszuXl5A_3B4sOplm");
 var currentOffer=null;
 var selectedSize=null;
+var selectedFlavor=null;
 
 function show(id){var el=document.getElementById(id);if(el)el.style.display="";}
 function hide(id){var el=document.getElementById(id);if(el)el.style.display="none";}
@@ -175,7 +193,7 @@ function afficherOffre(offer){
   }
   var html="";
   (offer.sizes||[]).forEach(function(sz,i){
-    var itemsHtml=(sz.items||[]).slice(0,5).join(" · ");
+    var itemsList=(sz.items||[]).map(function(it){return'<li>'+it+'</li>';}).join("");
     html+='<label class="size-card'+(i===0?" selected":"")+'" onclick="selectSize('+i+')" id="sc-'+i+'">'
       +'<input type="radio" name="size" value="'+i+'"'+(i===0?" checked":"")+'/>'
       +'<div class="size-card-top">'
@@ -183,11 +201,25 @@ function afficherOffre(offer){
         +'<span class="size-card-price">'+sz.price+'€</span>'
       +'</div>'
       +(sz.pieces?'<div class="size-card-pieces">'+sz.pieces+'</div>':'')
-      +(itemsHtml?'<div class="size-card-items">'+itemsHtml+(sz.items&&sz.items.length>5?'…':'')+'</div>':'')
+      +(itemsList?'<ul class="composition-list">'+itemsList+'</ul>':'')
       +'</label>';
   });
   document.getElementById("sizeCards").innerHTML=html;
   if(offer.sizes&&offer.sizes.length>0)selectedSize=offer.sizes[0];
+  /* Saveurs */
+  if(offer.flavors&&offer.flavors.length>0){
+    var fhtml="";
+    offer.flavors.forEach(function(fl,i){
+      fhtml+='<label class="flavor-card'+(i===0?" selected":"")+'" onclick="selectFlavor('+i+',\''+fl.replace(/'/g,"\\'")+'\')">'
+        +'<input type="radio" name="flavor" value="'+i+'"'+(i===0?" checked":"")+'/>'
+        +'<div class="flavor-card-dot"></div>'
+        +'<span class="flavor-card-txt">'+fl+'</span>'
+        +'</label>';
+    });
+    document.getElementById("flavorCards").innerHTML=fhtml;
+    document.getElementById("flavorCard").style.display="";
+    selectedFlavor=offer.flavors[0];
+  }
   if(offer.note){
     var noteCard=document.getElementById("noteCard");
     if(noteCard){
@@ -207,6 +239,13 @@ function selectSize(i){
     el.classList.toggle("selected",j===i);
   });
   selectedSize=currentOffer&&currentOffer.sizes?currentOffer.sizes[i]:null;
+}
+function selectFlavor(i,fl){
+  document.querySelectorAll(".flavor-card").forEach(function(el,j){
+    el.classList.toggle("selected",j===i);
+  });
+  selectedFlavor=fl;
+  document.getElementById("flavorErr").style.display="none";
 }
 
 function normalizePhone(p){return (p||"").replace(/\D/g,"");}
@@ -228,9 +267,17 @@ async function envoyerCommande(){
     errEl.textContent="Veuillez choisir une formule.";
     return;
   }
+  if(currentOffer.flavors&&currentOffer.flavors.length>0&&!selectedFlavor){
+    document.getElementById("flavorErr").style.display="block";
+    document.getElementById("flavorCard").scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   btn.disabled=true;
   btn.textContent="Envoi en cours…";
   try{
+    var fullNote="";
+    if(selectedFlavor)fullNote="Saveur : "+selectedFlavor+(note?"\n"+note:"");
+    else fullNote=note||"";
     var row={
       client_name:prenom,
       client_phone:phone,
@@ -238,8 +285,8 @@ async function envoyerCommande(){
       offer_name:currentOffer.name||"",
       size_label:selectedSize.label||"",
       price:selectedSize.price||0,
-      note:note||null,
-      status:"en attente"
+      note:fullNote||null,
+      status:"pending"
     };
     var {error}=await SB.from("seasonal_orders").insert(row);
     if(error)throw error;
