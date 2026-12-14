@@ -116,15 +116,20 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 
 /* HORAIRES */
 .horaires-section{padding:5px 14px 7px;background:#fff;border-top:1px solid var(--bordure);}
-.hor-list{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 5px;}
-.hor-line{display:flex;align-items:center;gap:5px;font-size:.63rem;padding:3px 8px;border-radius:20px;background:var(--fond);border:1px solid var(--bordure);white-space:nowrap;}
-.hor-line.hor-ferme{color:#ef4444;font-weight:700;background:#fff1f2;border-color:#fecdd3;}
-.hor-line.today{background:var(--fond2);border-color:var(--caramel);}
-.hor-jour{font-weight:700;color:var(--brun);}
-.hor-line.hor-ferme .hor-jour{color:#ef4444;}
-.hor-heure{color:var(--doux);}
-.hor-badge-today{font-size:.44rem;font-weight:700;background:var(--fuchsia);color:#fff;padding:1px 4px;border-radius:10px;margin-left:2px;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;}
-.hor-wa{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--fond);border:1px solid var(--bordure);border-radius:30px;padding:3px 12px;text-decoration:none;font-size:.62rem;font-weight:700;color:var(--brun);}
+.hor-grid{display:grid;gap:0;}
+.hor-row{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-radius:7px;}
+.hor-row+.hor-row{border-top:1px solid var(--fond2);}
+.hor-left{display:flex;align-items:center;gap:5px;}
+.hor-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.hor-dot-open{background:#22c55e;}
+.hor-dot-closed{background:#ef4444;}
+.hor-jour{font-size:.74rem;font-weight:700;color:var(--brun);}
+.hor-row.ferme .hor-jour{color:#ef4444;}
+.hor-heure{font-size:.72rem;color:var(--doux);}
+.hor-row.ferme .hor-heure{color:#ef4444;}
+.hor-row.today{background:var(--fond2);}
+.hor-row.today .hor-jour,.hor-row.today .hor-heure{color:var(--fuchsia);font-weight:700;}
+.hor-badge-today{font-size:.6rem;background:var(--fuchsia);color:#fff;border-radius:10px;padding:1px 5px;margin-left:4px;vertical-align:middle;}
 
 /* DOUBLE PHOTO — photo à gauche, texte à droite */
 .split-section{display:flex;gap:0;overflow:hidden;border-top:1.5px solid var(--bordure);}
@@ -178,9 +183,6 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .btn-wa{background:#25D366;color:#fff;}
 
 /* PROMO BANNER */
-.promo-banner{background:linear-gradient(90deg,var(--fuchsia),#b91c68);color:#fff;padding:9px 14px;display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;line-height:1.4;}
-.promo-banner-txt{flex:1;}
-.promo-close{background:none;border:none;color:rgba(255,255,255,.75);font-size:1.1rem;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;}
 
 /* BADGE ÉTOILES HERO */
 .hero-rating{display:none;align-items:center;gap:5px;margin-top:10px;}
@@ -252,11 +254,6 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   </div>
 </div>
 
-<!-- PROMO BANNER -->
-<div class="promo-banner" id="promoBanner">
-  <div class="promo-banner-txt" id="promoBannerTxt">🎄 Les fêtes approchent — commandez vos créations dès maintenant pour être sûre d'avoir votre date !</div>
-  <button class="promo-close" onclick="this.parentElement.style.display='none'" aria-label="Fermer">✕</button>
-</div>
 
 <!-- NAV -->
 <nav>
@@ -307,7 +304,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
 
 <!-- HORAIRES -->
 <div class="horaires-section" id="section-horaires">
-  <div class="hor-list" id="horairesGrid"></div>
+  <div class="hor-grid" id="horairesGrid"></div>
 </div>
 
 <!-- SPÉCIALITÉS avec photos en fond -->
@@ -544,28 +541,13 @@ function closeSidebar(){document.getElementById("sbPanel").classList.remove("ope
   var grid=document.getElementById("horairesGrid");
   if(!grid)return;
   var html="";
-  html+='<div class="hor-line hor-ferme'+(isLun?" today":"")+'"><span class="hor-jour">🔴 Lundi'+(isLun?'<span class="hor-badge-today">auj.</span>':'')+'</span><span class="hor-heure">Fermée</span></div>';
-  html+='<div class="hor-line'+(isMar?" today":"")+'"><span class="hor-jour">Mardi – Vendredi'+(isMar?'<span class="hor-badge-today">auj.</span>':'')+'</span><span class="hor-heure">7h30 – 18h00</span></div>';
-  html+='<div class="hor-line'+(isSam?" today":"")+'"><span class="hor-jour">Samedi'+(isSam?'<span class="hor-badge-today">auj.</span>':'')+'</span><span class="hor-heure">7h30 – 17h00</span></div>';
-  html+='<div class="hor-line'+(isDim?" today":"")+'"><span class="hor-jour">Dimanche'+(isDim?'<span class="hor-badge-today">auj.</span>':'')+'</span><span class="hor-heure">8h30 – 16h30</span></div>';
+  html+='<div class="hor-row ferme'+(isLun?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-closed"></div><span class="hor-jour">Lundi'+(isLun?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">Fermée</span></div>';
+  html+='<div class="hor-row'+(isMar?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Mar – Ven'+(isMar?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">7h30 – 18h00</span></div>';
+  html+='<div class="hor-row'+(isSam?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Samedi'+(isSam?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">7h30 – 17h00</span></div>';
+  html+='<div class="hor-row'+(isDim?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Dimanche'+(isDim?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">8h30 – 16h30</span></div>';
   grid.innerHTML=html;
 })();
 
-// Bannière saisonnière dynamique
-(function(){
-  var now=new Date();
-  var m=now.getMonth()+1,d=now.getDate();
-  var msg="";
-  if((m===11)||(m===12&&d<=20)) msg="🎄 Noël approche — commandez vos créations dès maintenant, les places sont limitées !";
-  else if(m===12||m===1) msg="🎉 Bonne année ! Commandez votre gâteau de fête avec Cicine 🧁";
-  else if(m===2) msg="💝 Saint-Valentin — offrez une création sucrée faite avec amour !";
-  else if(m===3||m===4) msg="🌸 Pâques arrive — passez commande à l'avance, les places sont limitées !";
-  else if(m===5) msg="🌺 Fête des Mères bientôt — surprenez maman avec une création unique 🩷";
-  else if(m===6) msg="☀️ Saison des communions & fêtes — commandez à l'avance pour votre événement !";
-  else msg="⏰ Pensez à commander 3 à 5 jours à l'avance pour votre événement 🧁";
-  var el=document.getElementById("promoBannerTxt");
-  if(el)el.textContent=msg;
-})();
 
 var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publishable_MhxgfdKYdDI6NHLszuXl5A_3B4sOplm");
 

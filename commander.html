@@ -513,7 +513,7 @@ function renderCal(){
     var dtEndMs=new Date(calYear,calMonth,d,23,59,59).getTime();
     var isPast=dtEndMs<nowMs;
     var isWithin72=!isPast&&(dt.getTime()<limit72);
-    var isBlocked=blockedDatesSet.indexOf(dateStr)>=0;
+    var isBlocked=blockedDatesSet.indexOf(dateStr)>=0||dt.getDay()===1;
     var isToday=dt.toDateString()===todayObj.toDateString();
     var isSelected=dateStr===selectedDate;
     var cls="cal-day";
