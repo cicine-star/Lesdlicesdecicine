@@ -1371,6 +1371,9 @@ function renderOrders(){
     var typeBadge=o.delivery_type==="livraison"?'<span class="badge badge-livraison">🚚 Livraison</span>':'<span class="badge badge-recup">🏠 Récupération</span>';
     var addrHtml=o.delivery_type==="livraison"&&o.delivery_address?'<div class="oc-addr">📍 '+o.delivery_address+'</div>':"";
     var noteHtml=o.note?'<div class="oc-note">💬 '+o.note+'</div>':"";
+    var discHtml="";
+    if(o.discount_type==="birthday")discHtml='<div style="margin:4px 0;font-size:.74rem;font-weight:700;color:#92400e;background:#fef3c7;border:1px solid #f59e0b;border-radius:7px;padding:4px 9px;display:inline-block;">🎂 Remise anniversaire -'+o.discount_percent+'% (-'+parseFloat(o.discount_amount||0).toFixed(2).replace(".",",")+'€)</div>';
+    else if(o.discount_type==="promo")discHtml='<div style="margin:4px 0;font-size:.74rem;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #93c5fd;border-radius:7px;padding:4px 9px;display:inline-block;">🎁 Code promo '+o.discount_code+' -'+o.discount_percent+'% (-'+parseFloat(o.discount_amount||0).toFixed(2).replace(".",",")+'€)</div>';
     var adminNoteVal=(o.admin_note||"").replace(/"/g,"&quot;");
     var waHtml="";
     if(o.client_phone){
@@ -1396,6 +1399,7 @@ function renderOrders(){
     html+='<div class="oc-body"><div class="items-list">'+itemsHtml+'</div>';
     html+='<div class="oc-total"><span>Total</span><span>'+total+'€</span></div>';
     html+='<div class="oc-acompte">Acompte 50% : '+acompte+'€</div>';
+    if(discHtml)html+=discHtml;
     var pSt=o.payment_status||"none";
     html+='<div class="oc-pay-row"><span class="oc-pay-label">💶 Paiement :</span>';
     html+='<button class="pay-btn'+(pSt==="acompte"?" pay-acompte-active":"")+'" onclick="setPaymentStatus(\''+id+'\',\'acompte\')">Acompte reçu ✓</button>';
@@ -2378,7 +2382,7 @@ function renderBdayAlerts(){
     var phone=(c.phone+"").replace(/\D/g,"");
     if(phone.startsWith("0"))phone="596"+phone.substring(1);
     var prenom=(c.name||"").split(" ")[0];
-    var msg="Bonjour "+prenom+" c'est bientôt ton anniversaire 💕🥳 et pour cette occasion je t'offre une réduction de 5% peut importe le montant de ta commande🫶🏽\nBisous de Cicine passe une bonne journée 🫂\n« Réduction valable sur une commande durant tout le mois d'anniversaire »";
+    var msg="Bonjour "+prenom+" 🎂💕 C'est bientôt ton anniversaire et pour te gâter, je t'offre -5% sur ta prochaine commande ! Cette réduction est valable uniquement durant le mois de ton anniversaire, alors n'oublie pas d'en profiter 🎉\nBisous de Cicine 🫂";
     var waUrl="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);
     var sent=c.discount_active;
     return'<div style="display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:8px 10px;margin-bottom:6px;">'+

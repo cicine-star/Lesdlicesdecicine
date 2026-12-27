@@ -718,7 +718,7 @@ async function envoyerCommande(){
   sendOrderNotification(payload);
   document.getElementById("orderForm").style.display="none";
   document.getElementById("confirmCard").style.display="block";
-  var discMsg=discPct2>0?"<br><br>🎁 Réduction <strong>-"+discPct2+"%</strong> appliquée — vous avez économisé <strong>"+discSaved.toFixed(2).replace(".",",")+"€</strong>.":"";
+  var discMsg=discPct2>0?"<br><br>🎁 Réduction <strong>-"+discPct2+"%</strong> appliquée — tu as économisé <strong>"+discSaved.toFixed(2).replace(".",",")+"€</strong>.":"";
   document.getElementById("confirmMsg").innerHTML=
     "Merci <strong>"+nom+"</strong> ! Ta commande du <strong>"+fmtDateLabel(selectedDate)+"</strong> est bien enregistrée."+discMsg;
 }
@@ -762,8 +762,12 @@ document.getElementById("productSection").addEventListener("change",function(e){
     // Vérifier si réduction anniversaire active
     if(c.phone){
       var tNorm=(c.phone+"").replace(/\D/g,"");
-      sb.from("clients").select("discount_active").eq("phone",tNorm).maybeSingle().then(function(r){
+      sb.from("clients").select("discount_active,birthday").eq("phone",tNorm).maybeSingle().then(function(r){
         if(r&&r.data&&r.data.discount_active){
+          var bday=r.data.birthday;
+          var currentMonth=new Date().getMonth()+1;
+          var bdayMonth=bday?parseInt(bday.split("-")[1]):0;
+          if(bdayMonth&&bdayMonth!==currentMonth)return;
           _bdayDiscountActive=true;
           var row=document.getElementById("bday-discount-row");
           if(row)row.style.display="block";
