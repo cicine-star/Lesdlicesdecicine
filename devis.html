@@ -49,6 +49,8 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
 .flinks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0;}
 .flink{color:#e8d5c8;font-size:.75rem;text-decoration:none;background:rgba(255,255,255,.1);padding:5px 12px;border-radius:20px;}
 @media(max-width:400px){.fgr{grid-template-columns:1fr;}}
+.autofill-banner{display:flex;align-items:center;gap:10px;background:var(--fond2);border:1.5px solid var(--bordure);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:.78rem;color:var(--doux);}
+.autofill-banner strong{color:var(--brun);}
 </style>
 <meta name="description" content="Demandez un devis gratuit pour votre gâteau sur mesure, pièce montée ou création sucrée. Pâtisserie artisanale Les Délices de Cicine au Vauclin, Martinique."/>
 <meta property="og:title" content="Devis personnalisé — Les Délices de Cicine"/>
@@ -58,17 +60,26 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
 <title>Devis personnalisé — Les Délices de Cicine</title></head><body><nav><a class="nav-logo" href="index.html">Les Délices de Cicine</a><a class="nav-panier" href="panier.html">&#128722; Panier</a></nav><div class="wrap"><a href="index.html" class="back">&#8592; Accueil</a>
 <h2 class="title">Demander un devis</h2>
 <p class="sub">Pour vos &eacute;v&eacute;nements et cr&eacute;ations personnalis&eacute;es</p>
+<div class="autofill-banner" id="autofillBanner" style="display:none;"><span style="font-size:1.2rem;">👤</span><div>Bonjour <strong id="autofillNom"></strong> ! Vos informations ont été pré-remplies.</div></div>
 <div class="fnote">&#128172; Aucun paiement sur le site &mdash; lien de paiement envoy&eacute; apr&egrave;s notre &eacute;change WhatsApp</div>
 <div class="fgr"><div class="fg"><label>Pr&eacute;nom &amp; Nom</label><input type="text" id="dN" placeholder="Nom complet"/></div><div class="fg"><label>WhatsApp</label><input type="tel" id="dT" placeholder="0696 XX XX XX"/></div></div>
-<div class="fg"><label>Type de devis</label><select id="dTy"><option value="">-- Choisir --</option><option>Mignardises</option><option>G&acirc;teau personnalis&eacute;</option><option>D&eacute;libox sur mesure</option><option>&#201;v&eacute;nement (mariage, bapt&ecirc;me...)</option><option>Autre</option></select></div>
+<div class="fg"><label>Type de devis</label><select id="dTy" onchange="onTypeChange()"><option value="">-- Choisir --</option><option>Mignardises</option><option>G&acirc;teau personnalis&eacute;</option><option>D&eacute;libox sur mesure</option><option>&#201;v&eacute;nement (mariage, bapt&ecirc;me...)</option><option>Autre</option></select></div>
+<div id="composerBoxBanner" style="display:none;background:var(--fond2);border:1.5px solid var(--bordure);border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+  <div style="font-size:.82rem;font-weight:700;color:var(--brun);margin-bottom:4px;">💡 Vous pouvez composer votre box vous-même !</div>
+  <div style="font-size:.74rem;color:var(--doux);margin-bottom:10px;">Choisissez vos articles à l'avance — je prépare votre box exactement comme vous le souhaitez.</div>
+  <a href="composer-box.html" class="btn btn-c" style="margin-bottom:0;display:block;text-align:center;font-size:.85rem;padding:11px;">🎁 Composer ma box →</a>
+</div>
 <div class="fg"><label>Date de l&apos;&eacute;v&eacute;nement</label><input type="date" id="dD"/></div>
 <div class="fg"><label>Nombre de personnes</label><input type="number" id="dNb" placeholder="Ex : 30" inputmode="numeric"/></div>
-<div class="fg"><label>D&eacute;crivez votre projet</label><textarea id="dM" placeholder="Th&egrave;me, couleurs, saveurs, budget..." style="min-height:90px;"></textarea></div>
+<div class="fg"><label>Budget approximatif (optionnel)</label><input type="text" id="dBdg" placeholder="Ex : 50€, 100€..."/></div>
+<div class="fg"><label>D&eacute;crivez votre projet</label><textarea id="dM" placeholder="Th&egrave;me, couleurs, saveurs..." style="min-height:90px;"></textarea></div>
 <button class="btn btn-wa" onclick="dWA()">&#128241; Envoyer ma demande</button>
 <script>
 function openSidebar(){document.getElementById("sbPanel").classList.add("open");document.getElementById("sbOverlay").classList.add("open");document.body.style.overflow="hidden";}
 function closeSidebar(){document.getElementById("sbPanel").classList.remove("open");document.getElementById("sbOverlay").classList.remove("open");document.body.style.overflow="";}
-function dWA(){var n=document.getElementById("dN").value;if(!n){alert("Entrez votre nom.");return;}var t=document.getElementById("dT").value,ty=document.getElementById("dTy").value,d=document.getElementById("dD").value,nb=document.getElementById("dNb").value,m=document.getElementById("dM").value;var txt="Bonjour Cicine ! ✨\n\nJe souhaite demander un devis.\n\n👤 "+n+"\n";if(t)txt+="📱 "+t+"\n";if(ty)txt+="📋 Type : "+ty+"\n";if(d)txt+="📅 Date : "+d+"\n";if(nb)txt+="👥 Personnes : "+nb+"\n";if(m)txt+="💬 Projet : "+m+"\n";txt+="\nMerci ! 😊";window.open("https://wa.me/596696111440?text="+encodeURIComponent(txt),"_blank");}</script></div><footer>
+function onTypeChange(){var v=document.getElementById("dTy").value;var show=v==="Mignardises"||v==="Délibox sur mesure";document.getElementById("composerBoxBanner").style.display=show?"":"none";}
+function dWA(){var n=document.getElementById("dN").value;if(!n){alert("Entrez votre nom.");return;}var t=document.getElementById("dT").value,ty=document.getElementById("dTy").value,d=document.getElementById("dD").value,nb=document.getElementById("dNb").value,bdg=document.getElementById("dBdg").value,m=document.getElementById("dM").value;var txt="Bonjour Cicine ! ✨\n\nJe souhaite demander un devis.\n\n👤 "+n+"\n";if(t)txt+="📱 "+t+"\n";if(ty)txt+="📋 Type : "+ty+"\n";if(d)txt+="📅 Date : "+d+"\n";if(nb)txt+="👥 Personnes : "+nb+"\n";if(bdg)txt+="💰 Budget : "+bdg+"\n";if(m)txt+="💬 Projet : "+m+"\n";txt+="\nMerci ! 😊";window.open("https://wa.me/596696111440?text="+encodeURIComponent(txt),"_blank");}
+(function(){try{var sess=JSON.parse(localStorage.getItem("cicine_client")||"null");if(!sess)return;var n=sess.prenom||"";var p=sess.phone||"";if(n)document.getElementById("dN").value=n;if(p)document.getElementById("dT").value=p;if(n){document.getElementById("autofillNom").textContent=n;document.getElementById("autofillBanner").style.display="flex";}}catch(e){}})();</script></div><footer>
 <div class="flogo">Les Délices de Cicine</div>
 <div class="flinks">
 <a href="https://www.instagram.com/lesdelices_de_cicine?igsh=MXEzYXJjYmozcjhsbQ%3D%3D&utm_source=qr" class="flink" target="_blank" rel="noopener">📸 Instagram</a>

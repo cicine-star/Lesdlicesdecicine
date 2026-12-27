@@ -1774,12 +1774,14 @@ function renderCal(){
     var dt=new Date(calYear,calMonth,d);dt.setHours(0,0,0,0);
     var isPast=dt.getTime()<todayTs;
     var isToday=dt.getTime()===todayTs;
+    var isMonday=(dt.getDay()===1);
     var isBlocked=!!blockedMap[dateStr];
     var cnt=orderDateMap[dateStr]||0;
-    var cls="cal-day"+(isPast?" past":"")+(isBlocked?" blocked":"")+(isToday?" today":"")+(cnt>0?" has-orders":"");
+    var cls="cal-day"+(isPast?" past":"")+((isBlocked||isMonday)?" blocked":"")+(isToday?" today":"")+(cnt>0?" has-orders":"")+(isMonday?" auto-blocked":"");
     var dot=cnt>0?'<div class="dot"></div>':"";
     var click="";
-    if(!isPast&&isBlocked)click=' onclick="openUnblock(\''+dateStr+'\')"';
+    if(!isPast&&isMonday)click=' onclick="showNotif(\'🔒 Lundi fermé automatiquement\')" title="Fermé le lundi"';
+    else if(!isPast&&isBlocked)click=' onclick="openUnblock(\''+dateStr+'\')"';
     else if(!isPast)click=' onclick="openBlock(\''+dateStr+'\')"';
     html+='<div class="'+cls+'"'+click+'>'+d+dot+'</div>';
   }
