@@ -509,7 +509,7 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   var day=now.getDay();
   var h=now.getHours(),m=now.getMinutes();
   var mins=h*60+m;
-  var schedule={0:[8*60+30,16*60+30],1:null,2:[7*60+30,18*60],3:[7*60+30,18*60],4:[7*60+30,18*60],5:[7*60+30,18*60],6:[7*60+30,17*60]};
+  var schedule={0:[510,720],1:null,2:[510,1020],3:[510,1020],4:[510,1020],5:[510,1050],6:[510,990]};
   var today=schedule[day];
   var isOpen=today&&mins>=today[0]&&mins<today[1];
   var bar=document.getElementById("statusBar");
@@ -537,14 +537,15 @@ function closeSidebar(){document.getElementById("sbPanel").classList.remove("ope
 (function(){
   var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Martinique"}));
   var todayIdx=now.getDay();
-  var isMar=(todayIdx>=2&&todayIdx<=5),isSam=(todayIdx===6),isDim=(todayIdx===0),isLun=(todayIdx===1);
+  var isLun=(todayIdx===1),isMJJ=(todayIdx>=2&&todayIdx<=4),isVen=(todayIdx===5),isSam=(todayIdx===6),isDim=(todayIdx===0);
   var grid=document.getElementById("horairesGrid");
   if(!grid)return;
   var html="";
   html+='<div class="hor-row ferme'+(isLun?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-closed"></div><span class="hor-jour">Lundi'+(isLun?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">Fermée</span></div>';
-  html+='<div class="hor-row'+(isMar?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Mar – Ven'+(isMar?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">7h30 – 18h00</span></div>';
-  html+='<div class="hor-row'+(isSam?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Samedi'+(isSam?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">7h30 – 17h00</span></div>';
-  html+='<div class="hor-row'+(isDim?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Dimanche'+(isDim?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">8h30 – 16h30</span></div>';
+  html+='<div class="hor-row'+(isMJJ?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Mar – Jeu'+(isMJJ?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">8h30 – 17h00</span></div>';
+  html+='<div class="hor-row'+(isVen?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Vendredi'+(isVen?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">8h30 – 17h30</span></div>';
+  html+='<div class="hor-row'+(isSam?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Samedi'+(isSam?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">8h30 – 16h30</span></div>';
+  html+='<div class="hor-row'+(isDim?" today":"")+'"><div class="hor-left"><div class="hor-dot hor-dot-open"></div><span class="hor-jour">Dimanche'+(isDim?'<span class="hor-badge-today">auj.</span>':'')+'</span></div><span class="hor-heure">8h30 – 12h00</span></div>';
   grid.innerHTML=html;
 })();
 
