@@ -174,7 +174,7 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
       <span class="info-icon">🚚</span>
       <div class="info-body">
         <strong>Livraison & récupération</strong>
-        <span>Mar–Ven : 07:30–18:00 · Sam : 07:30–17:00 · Dim : 08:30–16:30 · Lun : Fermé</span>
+        <span>Mar–Jeu : 08:30–17:00 · Ven : 08:30–17:30 · Sam : 08:30–16:30 · Dim : 08:30–12:00 · Lun : Fermé</span>
       </div>
     </div>
     <div class="info-item">
@@ -192,12 +192,12 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
   <div id="statutOuverture" style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:14px;font-weight:700;font-size:.88rem;"></div>
   <div style="background:#fff;border:1.5px solid var(--bordure);border-radius:14px;overflow:hidden;margin-bottom:20px;">
     <div class="horaire-row" data-jour="1"><span>Lundi</span><span class="hfermé">Fermé</span></div>
-    <div class="horaire-row" data-jour="2"><span>Mardi</span><span>07:30 – 18:00</span></div>
-    <div class="horaire-row" data-jour="3"><span>Mercredi</span><span>07:30 – 18:00</span></div>
-    <div class="horaire-row" data-jour="4"><span>Jeudi</span><span>07:30 – 18:00</span></div>
-    <div class="horaire-row" data-jour="5"><span>Vendredi</span><span>07:30 – 18:00</span></div>
-    <div class="horaire-row" data-jour="6"><span>Samedi</span><span>07:30 – 17:00</span></div>
-    <div class="horaire-row" data-jour="0"><span>Dimanche</span><span>08:30 – 16:30</span></div>
+    <div class="horaire-row" data-jour="2"><span>Mardi</span><span>08:30 – 17:00</span></div>
+    <div class="horaire-row" data-jour="3"><span>Mercredi</span><span>08:30 – 17:00</span></div>
+    <div class="horaire-row" data-jour="4"><span>Jeudi</span><span>08:30 – 17:00</span></div>
+    <div class="horaire-row" data-jour="5"><span>Vendredi</span><span>08:30 – 17:30</span></div>
+    <div class="horaire-row" data-jour="6"><span>Samedi</span><span>08:30 – 16:30</span></div>
+    <div class="horaire-row" data-jour="0"><span>Dimanche</span><span>08:30 – 12:00</span></div>
   </div>
   <style>
   .horaire-row{display:flex;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--bordure);font-size:.85rem;color:var(--texte);}
@@ -210,7 +210,7 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
     var now=new Date();
     var day=now.getDay();
     var h=now.getHours()*60+now.getMinutes();
-    var schedule={0:[510,990],1:null,2:[450,1080],3:[450,1080],4:[450,1080],5:[450,1080],6:[450,1020]};
+    var schedule={0:[510,720],1:null,2:[510,1020],3:[510,1020],4:[510,1020],5:[510,1050],6:[510,990]};
     var rows=document.querySelectorAll(".horaire-row");
     rows.forEach(function(r){if(parseInt(r.dataset.jour)===day)r.classList.add("today");});
     var open=false;
