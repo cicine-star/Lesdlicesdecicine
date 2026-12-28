@@ -142,8 +142,8 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
   <div id="ecranConfirmation">
     <div class="card confetti-box">
       <div class="confetti-emoji">🎉</div>
-      <div class="confetti-title">Réservation envoyée !</div>
-      <div class="confetti-text">Votre demande a bien été reçue. Je vous contacterai sur WhatsApp pour confirmer votre commande et vous donner les détails de paiement.</div>
+      <div class="confetti-title">Ta réservation est envoyée !</div>
+      <div class="confetti-text">Ta demande a bien été reçue 🩷<br/>Je te recontacte le plus rapidement possible sur WhatsApp pour confirmer ta réservation et te donner les détails.<br/><br/>À très vite !<br/><strong>Cicine</strong></div>
       <a href="index.html" class="btn-home">← Retour à l'accueil</a>
     </div>
   </div>
@@ -157,7 +157,7 @@ var currentOffer=null;
 var selectedSize=null;
 var selectedFlavor=null;
 
-function show(id){var el=document.getElementById(id);if(el)el.style.display="";}
+function show(id){var el=document.getElementById(id);if(el)el.style.display="block";}
 function hide(id){var el=document.getElementById(id);if(el)el.style.display="none";}
 
 function tryAutofill(){
