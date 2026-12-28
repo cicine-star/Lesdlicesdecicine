@@ -73,19 +73,17 @@ nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid v
 .photo-banner p{font-size:.75rem;color:rgba(255,255,255,.85);margin-bottom:14px;}
 .photo-banner a{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-weight:700;font-size:.75rem;padding:8px 20px;border-radius:30px;text-decoration:none;}
 
-/* PRODUIT DE LA SEMAINE */
-.pdlsem{padding:18px 14px;background:#fff;border-bottom:1.5px solid var(--bordure);}
-.pdlsem-inner{display:flex;align-items:center;gap:14px;}
-.pdlsem-title-col{flex:1;}
-.pdlsem-label{font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fuchsia);margin-bottom:4px;}
-.pdlsem-heading{font-family:"Dancing Script",cursive;font-size:1.55rem;color:var(--brun);line-height:1.1;margin-bottom:6px;}
-.pdlsem-desc{font-size:.73rem;color:var(--doux);line-height:1.5;margin-bottom:12px;}
-.pdlsem-cta{display:inline-block;background:var(--fuchsia);color:#fff;font-weight:700;font-size:.77rem;padding:9px 18px;border-radius:40px;text-decoration:none;}
-.pdlsem-card{width:120px;flex-shrink:0;background:linear-gradient(135deg,var(--fond2),var(--rose));border-radius:16px;border:2px solid var(--bordure);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 6px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(92,46,14,.12);}
-.pdlsem-ribbon{position:absolute;top:8px;right:-18px;background:var(--fuchsia);color:#fff;font-size:.52rem;font-weight:700;padding:3px 22px;transform:rotate(30deg);letter-spacing:.05em;text-transform:uppercase;}
-.pdlsem-card-img{font-size:2.6rem;margin-bottom:5px;}
-.pdlsem-card-name{font-family:"Dancing Script",cursive;font-size:.88rem;color:var(--brun);line-height:1.2;margin-bottom:3px;}
-.pdlsem-card-price{font-size:.7rem;font-weight:700;color:var(--fuchsia);}
+/* COUP DE CŒUR + OFFRE DU MOMENT */
+.pdlsem{background:#fff;border-bottom:1.5px solid var(--bordure);}
+.pdlsem-duo{display:flex;align-items:stretch;min-height:148px;}
+.pdlsem-half{flex:1;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;}
+.pdlsem-half-offre{background:linear-gradient(135deg,#fff5f8,#fff);}
+.pdlsem-sep{width:1.5px;background:var(--bordure);flex-shrink:0;margin:14px 0;}
+.pdlsem-emoji-big{font-size:2.2rem;margin:5px 0 7px;}
+.pdlsem-label{font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fuchsia);margin-bottom:2px;}
+.pdlsem-heading{font-family:"Dancing Script",cursive;font-size:1.3rem;color:var(--brun);line-height:1.15;margin-bottom:6px;}
+.pdlsem-desc{font-size:.72rem;color:var(--doux);line-height:1.5;margin-bottom:10px;}
+.pdlsem-cta{display:inline-block;background:var(--fuchsia);color:#fff;font-weight:700;font-size:.73rem;padding:8px 14px;border-radius:40px;text-decoration:none;}
 
 /* NOUVEAU DÉLICE */
 .nd-section{padding:16px 14px;background:linear-gradient(135deg,#fff5f8,#fff);border-bottom:1.5px solid var(--bordure);}
@@ -337,19 +335,23 @@ footer p{font-size:.72rem;color:#c4a898;margin-bottom:3px;}
   </div>
 </div>
 
-<!-- PRODUIT DE LA SEMAINE -->
+<!-- COUP DE CŒUR + OFFRE DU MOMENT -->
 <div class="pdlsem" id="section-pdlsem">
-  <div class="pdlsem-inner">
-    <div class="pdlsem-title-col">
+  <div class="pdlsem-duo">
+    <div class="pdlsem-half">
       <div class="pdlsem-label">⭐ Coup de cœur</div>
+      <div class="pdlsem-emoji-big" id="psEmoji">🧁</div>
       <div class="pdlsem-heading" id="psNom">Coup de cœur<br/>de la semaine</div>
       <div class="pdlsem-desc" id="psDesc">Ma création du moment, fraîche et faite maison 🩷</div>
-      <a href="commander.html" class="pdlsem-cta">Commander →</a>
+      <a href="commander.html" class="pdlsem-cta" id="psCta">Commander →</a>
     </div>
-    <div class="pdlsem-card" id="psCard">
-      <div class="pdlsem-card-img" id="psEmoji">🧁</div>
-      <div class="pdlsem-card-name" id="psCardNom">Bientôt…</div>
-      <div class="pdlsem-card-price" id="psPrix"></div>
+    <div class="pdlsem-sep" id="pdlsemSep" style="display:none;"></div>
+    <div class="pdlsem-half pdlsem-half-offre" id="offreMomentBlock" style="display:none;">
+      <div class="pdlsem-label" style="color:var(--rose);">🌸 Offre du moment</div>
+      <div class="pdlsem-emoji-big" id="omEmoji">💝</div>
+      <div class="pdlsem-heading" id="omNom">Box du moment</div>
+      <div class="pdlsem-desc" id="omDesc"></div>
+      <a href="commande-saisonniere.html" class="pdlsem-cta" id="omCta" style="background:var(--rose);">Je réserve →</a>
     </div>
   </div>
 </div>
@@ -632,19 +634,29 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
     var p=data&&data[0];
     if(!p)return;
     document.getElementById("psNom").innerHTML=(p.nom||"").replace(" ","<br/>");
-    document.getElementById("psCardNom").textContent=p.nom||"";
     if(p.emoji)document.getElementById("psEmoji").textContent=p.emoji;
-    if(p.prix)document.getElementById("psPrix").textContent=p.prix+"€";
     if(p.description)document.getElementById("psDesc").textContent=p.description;
-    var ctaEl=document.querySelector(".pdlsem-cta");
+    var ctaEl=document.getElementById("psCta");
     if(ctaEl&&p.nom)ctaEl.href="commander.html?produit="+encodeURIComponent(p.nom)+"&prix="+(p.prix||"")+"&emoji="+encodeURIComponent(p.emoji||"🧁");
-    if(p.image_url){
-      var img=document.createElement("img");
-      img.src=p.image_url;img.style.cssText="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:14px;";
-      document.getElementById("psCard").style.position="relative";
-      document.getElementById("psEmoji").style.display="none";
-      document.getElementById("psCard").prepend(img);
-    }
+  }catch(e){}
+})();
+
+(async function(){
+  try{
+    var {data}=await SB.from("settings").select("value").eq("key","seasonal_offers").maybeSingle();
+    if(!data||!data.value)return;
+    var offs=JSON.parse(data.value||"[]");
+    var active=Array.isArray(offs)?offs.find(function(o){return o.active;}):null;
+    if(!active)return;
+    document.getElementById("omEmoji").textContent=active.emoji||"💝";
+    document.getElementById("omNom").textContent=active.name||"Box du moment";
+    var tagline=active.tagline||"";
+    if(!tagline&&active.sizes&&active.sizes[0])tagline=active.sizes[0].label+" · "+active.sizes[0].price+"€";
+    document.getElementById("omDesc").textContent=tagline;
+    var ctaEl=document.getElementById("omCta");
+    if(ctaEl)ctaEl.textContent="Je réserve ma "+active.name+" →";
+    document.getElementById("pdlsemSep").style.display="";
+    document.getElementById("offreMomentBlock").style.display="flex";
   }catch(e){}
 })();
 
