@@ -10,38 +10,42 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);font-size:17px;}
 nav{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1.5px solid var(--bordure);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 2px 8px rgba(92,46,14,.07);}
-.nav-left{display:flex;align-items:center;gap:10px;}
-.nav-cake{background:none;border:none;font-size:1.5rem;cursor:pointer;padding:2px;line-height:1;display:flex;align-items:center;}
-.nav-right{display:flex;align-items:center;gap:8px;}
-/* SIDEBAR CLIENT */
-.sb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;}
-.sb-overlay.open{opacity:1;pointer-events:all;}
-.sb-panel{position:fixed;top:0;left:0;height:100%;width:260px;max-width:80vw;background:#fff;z-index:201;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(92,46,14,.18);}
-.sb-panel.open{transform:translateX(0);}
-.sb-head{background:var(--brun);padding:20px 18px 16px;display:flex;align-items:center;justify-content:space-between;}
-.sb-brand{font-family:"Dancing Script",cursive;font-size:1.25rem;color:#f0e0d6;}
-.sb-close{background:none;border:none;color:rgba(255,255,255,.7);font-size:1.4rem;cursor:pointer;line-height:1;padding:2px;}
-.sb-body{flex:1;overflow-y:auto;padding:10px 0;}
-.sb-link{display:flex;align-items:center;gap:12px;padding:13px 20px;color:var(--texte);text-decoration:none;font-size:.9rem;font-weight:600;border-bottom:1px solid var(--bordure);transition:background .15s;}
-.sb-link:hover,.sb-link.active{background:var(--fond2);color:var(--brun);}
-.sb-link-icon{font-size:1.2rem;width:24px;text-align:center;}
-.sb-foot{padding:16px 20px;border-top:1.5px solid var(--bordure);}
-.sb-social{display:flex;gap:8px;justify-content:center;}
-.sb-soc{font-size:1.3rem;text-decoration:none;opacity:.75;}
-.wrap{max-width:600px;margin:0 auto;padding:20px 16px 60px;}
+.nav-logo{font-family:"Dancing Script",cursive;font-size:1.3rem;color:var(--brun);text-decoration:none;font-weight:700;}
+.nav-panier{display:flex;align-items:center;gap:5px;color:var(--brun);text-decoration:none;font-size:.85rem;font-weight:700;position:relative;}
+.cart-badge{background:var(--rose);color:#fff;border-radius:50%;width:18px;height:18px;font-size:.6rem;display:none;align-items:center;justify-content:center;position:absolute;top:-5px;right:-8px;}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 60px;}
 .back{display:inline-flex;align-items:center;gap:5px;color:var(--caramel);font-weight:700;font-size:.82rem;text-decoration:none;margin-bottom:18px;}
 .page-title{font-family:"Dancing Script",cursive;font-size:2.2rem;color:var(--brun);margin-bottom:4px;}
 .page-sub{font-size:.84rem;color:var(--doux);margin-bottom:20px;}
-.hdiv{display:flex;align-items:center;gap:8px;margin:0 0 20px;}
+.hdiv{display:flex;align-items:center;gap:8px;margin:0 0 18px;}
 .hdiv hr{flex:1;border:none;border-top:1.5px solid var(--rose);opacity:.35;}
 .hdiv span{color:var(--rose);}
-.post-card{background:#fff;border:1.5px solid var(--bordure);border-radius:16px;padding:20px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(92,46,14,.05);}
-.post-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.post-emoji{font-size:1.8rem;flex-shrink:0;}
+
+/* Category filter */
+.cat-filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.cat-btn{background:#fff;border:1.5px solid var(--bordure);color:var(--doux);font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .15s;}
+.cat-btn.active,.cat-btn:hover{background:var(--brun);color:#fff;border-color:var(--brun);}
+
+/* Post card */
+.post-card{background:#fff;border:1.5px solid var(--bordure);border-radius:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(92,46,14,.06);overflow:hidden;}
+.post-cover{width:100%;height:190px;object-fit:cover;display:block;}
+.post-body{padding:18px 18px 14px;}
+.post-cat-badge{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:12px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em;}
+.cat-aventure{background:#fce7f3;color:#9d174d;}
+.cat-coulisses{background:#fef3c7;color:#92400e;}
+.cat-conseils{background:#d1fae5;color:#065f46;}
+.cat-coups-coeur{background:#ede9fe;color:#5b21b6;}
+.cat-evenements{background:#dbeafe;color:#1e40af;}
+.cat-default{background:var(--fond2);color:var(--brun);}
+.post-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.post-emoji{font-size:1.6rem;flex-shrink:0;line-height:1.2;}
 .post-meta{flex:1;}
-.post-title{font-family:"Dancing Script",cursive;font-size:1.35rem;color:var(--brun);line-height:1.2;}
-.post-date{font-size:.72rem;color:var(--doux);margin-top:3px;}
-.post-content{font-size:.87rem;color:var(--texte);line-height:1.75;white-space:pre-line;}
+.post-title{font-family:"Dancing Script",cursive;font-size:1.3rem;color:var(--brun);line-height:1.25;}
+.post-info{font-size:.72rem;color:var(--doux);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;}
+.post-preview{font-size:.86rem;color:var(--texte);line-height:1.72;margin-bottom:12px;opacity:.85;}
+.read-more-btn{background:none;border:none;color:var(--caramel);font-size:.82rem;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:4px;}
+.read-more-btn:hover{color:var(--rose);}
+.post-full{font-size:.87rem;color:var(--texte);line-height:1.78;margin-top:14px;padding-top:14px;border-top:1px solid var(--bordure);white-space:pre-line;}
 .empty-blog{text-align:center;padding:40px 20px;font-size:.88rem;color:var(--doux);font-style:italic;}
 .loading{text-align:center;padding:30px;font-size:.85rem;color:var(--doux);}
 footer{background:var(--brun);color:#e8d5c8;padding:28px 16px 20px;text-align:center;margin-top:20px;}
@@ -66,6 +70,15 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
   <p class="page-sub">Actualités, conseils et coulisses de ma cuisine 💕</p>
   <div class="hdiv"><hr/><span>♡</span><hr/></div>
 
+  <div class="cat-filter-bar" id="catFilters">
+    <button class="cat-btn active" onclick="filterCat('')">Tous</button>
+    <button class="cat-btn" onclick="filterCat('aventure')">Mon aventure</button>
+    <button class="cat-btn" onclick="filterCat('coulisses')">Dans les coulisses</button>
+    <button class="cat-btn" onclick="filterCat('conseils')">Conseils de Cicine</button>
+    <button class="cat-btn" onclick="filterCat('coups-coeur')">Coups de cœur</button>
+    <button class="cat-btn" onclick="filterCat('evenements')">Vos événements</button>
+  </div>
+
   <div id="blogList"><div class="loading">Chargement des articles…</div></div>
 </div>
 
@@ -86,9 +99,6 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
-function openSidebar(){document.getElementById("sbPanel").classList.add("open");document.getElementById("sbOverlay").classList.add("open");document.body.style.overflow="hidden";}
-function closeSidebar(){document.getElementById("sbPanel").classList.remove("open");document.getElementById("sbOverlay").classList.remove("open");document.body.style.overflow="";}
-
 (function(){
   try{
     var g=JSON.parse(localStorage.getItem("groupes")||"[]");
@@ -101,11 +111,84 @@ var SB_URL="https://uousxxvrgcyvyaahdtda.supabase.co";
 var SB_KEY="sb_publishable_MhxgfdKYdDI6NHLszuXl5A_3B4sOplm";
 var sb=supabase.createClient(SB_URL,SB_KEY);
 
+var allPosts=[];
+var activeCat="";
+
+var CAT_LABELS={
+  "aventure":"Mon aventure",
+  "coulisses":"Dans les coulisses",
+  "conseils":"Conseils de Cicine",
+  "coups-coeur":"Coups de cœur",
+  "evenements":"Vos événements"
+};
+var CAT_CLASSES={
+  "aventure":"cat-aventure",
+  "coulisses":"cat-coulisses",
+  "conseils":"cat-conseils",
+  "coups-coeur":"cat-coups-coeur",
+  "evenements":"cat-evenements"
+};
+
 function fmtDate(ts){
   if(!ts)return"";
   var d=new Date(ts);
   var months=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+}
+function readTime(text){
+  var words=(text||"").trim().split(/\s+/).length;
+  return Math.max(1,Math.round(words/200));
+}
+function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function filterCat(cat){
+  activeCat=cat;
+  document.querySelectorAll(".cat-btn").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("onclick")==="filterCat('"+cat+"')");
+  });
+  renderBlog();
+}
+
+function togglePost(id){
+  var full=document.getElementById("full-"+id);
+  var btn=document.getElementById("readbtn-"+id);
+  if(!full)return;
+  var open=full.style.display!=="none";
+  full.style.display=open?"none":"block";
+  btn.textContent=open?"Lire la suite ↓":"Réduire ↑";
+}
+
+function renderBlog(){
+  var el=document.getElementById("blogList");
+  var posts=activeCat?allPosts.filter(function(p){return(p.category||"aventure")===activeCat;}):allPosts;
+  if(posts.length===0){
+    el.innerHTML='<div class="empty-blog">Aucun article dans cette catégorie pour l\'instant ✨</div>';
+    return;
+  }
+  var html="";
+  posts.forEach(function(p){
+    var cat=p.category||"aventure";
+    var catLabel=CAT_LABELS[cat]||cat;
+    var catClass=CAT_CLASSES[cat]||"cat-default";
+    var mins=readTime(p.content);
+    var preview=(p.content||"").replace(/\n+/g," ").substring(0,160)+"…";
+    var imgHtml=p.image_url?'<img class="post-cover" src="'+esc(p.image_url)+'" alt="'+esc(p.title)+'"/>':'';
+    html+='<div class="post-card">'+
+      imgHtml+
+      '<div class="post-body">'+
+      '<span class="post-cat-badge '+catClass+'">'+esc(catLabel)+'</span>'+
+      '<div class="post-header">'+
+      '<span class="post-emoji">'+(p.emoji||"🧁")+'</span>'+
+      '<div class="post-meta">'+
+      '<div class="post-title">'+esc(p.title)+'</div>'+
+      '<div class="post-info"><span>'+fmtDate(p.created_at)+'</span><span>· '+mins+' min de lecture</span></div>'+
+      '</div></div>'+
+      '<p class="post-preview">'+esc(preview)+'</p>'+
+      '<button class="read-more-btn" id="readbtn-'+p.id+'" onclick="togglePost(\''+p.id+'\')">Lire la suite ↓</button>'+
+      '<div class="post-full" id="full-'+p.id+'" style="display:none;">'+esc(p.content)+'</div>'+
+      '</div></div>';
+  });
+  el.innerHTML=html;
 }
 
 async function loadBlog(){
@@ -113,24 +196,12 @@ async function loadBlog(){
   try{
     var {data,error}=await sb.from("blog_posts").select("*").eq("published",true).order("created_at",{ascending:false});
     if(error)throw error;
-    var posts=data||[];
-    if(posts.length===0){
+    allPosts=data||[];
+    if(allPosts.length===0){
       el.innerHTML='<div class="empty-blog">Aucun article pour l\'instant.<br/>Revenez bientôt pour découvrir les coulisses de ma cuisine ✨</div>';
       return;
     }
-    var html="";
-    posts.forEach(function(p){
-      html+='<div class="post-card">'+
-        '<div class="post-header">'+
-        '<span class="post-emoji">'+(p.emoji||"🧁")+'</span>'+
-        '<div class="post-meta">'+
-        '<div class="post-title">'+p.title+'</div>'+
-        '<div class="post-date">'+fmtDate(p.created_at)+'</div>'+
-        '</div></div>'+
-        '<p class="post-content">'+p.content.replace(/</g,"&lt;")+'</p>'+
-        '</div>';
-    });
-    el.innerHTML=html;
+    renderBlog();
   }catch(e){
     el.innerHTML='<div class="empty-blog">Les articles arrivent bientôt… ✨</div>';
   }
@@ -138,7 +209,5 @@ async function loadBlog(){
 
 loadBlog();
 </script>
-
-<a href="admin.html" style="position:fixed;top:68px;right:14px;z-index:9997;opacity:0.08;font-size:.8rem;text-decoration:none;transition:opacity .25s;" onmouseover="this.style.opacity='.45'" onmouseout="this.style.opacity='.08'" title="">🕷️</a>
 </body>
 </html>

@@ -3686,6 +3686,16 @@ function openAddPost(){
     '<div><label class="bs-label">Titre *</label><input class="bs-input" id="bpTitle" placeholder="Titre de l\'article..."/></div>'+
     '<div><label class="bs-label">Emoji</label><input class="bs-input" id="bpEmoji" placeholder="🧁" maxlength="2"/></div>'+
     '</div>'+
+    '<label class="bs-label">Catégorie</label>'+
+    '<select class="bs-select" id="bpCat">'+
+    '<option value="aventure">Mon aventure</option>'+
+    '<option value="coulisses">Dans les coulisses</option>'+
+    '<option value="conseils">Conseils de Cicine</option>'+
+    '<option value="coups-coeur">Coups de cœur</option>'+
+    '<option value="evenements">Vos événements</option>'+
+    '</select>'+
+    '<label class="bs-label">Image (URL, optionnel)</label>'+
+    '<input class="bs-input" id="bpImage" placeholder="https://... (lien d\'une photo)"/>'+
     '<label class="bs-label">Contenu *</label>'+
     '<textarea class="bs-textarea" id="bpContent" style="height:140px;" placeholder="Rédigez votre article..."></textarea>'+
     '<div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;">'+
@@ -3705,6 +3715,8 @@ async function saveNewPost(){
     var {error}=await sb.from("blog_posts").insert({
       title:title,content:content,
       emoji:(document.getElementById("bpEmoji").value||"🧁").trim(),
+      category:(document.getElementById("bpCat").value||"aventure"),
+      image_url:(document.getElementById("bpImage").value||"").trim()||null,
       published:document.getElementById("bpPublished").checked
     });
     if(error)throw error;
@@ -3714,12 +3726,19 @@ async function saveNewPost(){
 function openEditPost(id){
   var p=allPosts.find(function(x){return x.id===id;});
   if(!p)return;
+  var cats=["aventure","coulisses","conseils","coups-coeur","evenements"];
+  var catLabels={"aventure":"Mon aventure","coulisses":"Dans les coulisses","conseils":"Conseils de Cicine","coups-coeur":"Coups de cœur","evenements":"Vos événements"};
+  var catOpts=cats.map(function(c){return'<option value="'+c+'"'+(p.category===c?" selected":"")+'>'+catLabels[c]+'</option>';}).join("");
   openModal(
     '<div class="bs-title">✏️ Modifier l\'article</div>'+
     '<div class="fgr">'+
     '<div><label class="bs-label">Titre *</label><input class="bs-input" id="epbTitle" value="'+(p.title||"").replace(/"/g,"&quot;")+'"/></div>'+
     '<div><label class="bs-label">Emoji</label><input class="bs-input" id="epbEmoji" value="'+(p.emoji||"🧁")+'" maxlength="2"/></div>'+
     '</div>'+
+    '<label class="bs-label">Catégorie</label>'+
+    '<select class="bs-select" id="epbCat">'+catOpts+'</select>'+
+    '<label class="bs-label">Image (URL, optionnel)</label>'+
+    '<input class="bs-input" id="epbImage" value="'+(p.image_url||"").replace(/"/g,"&quot;")+'"/>'+
     '<label class="bs-label">Contenu *</label>'+
     '<textarea class="bs-textarea" id="epbContent" style="height:140px;">'+(p.content||"").replace(/</g,"&lt;")+'</textarea>'+
     '<div style="display:flex;align-items:center;gap:10px;margin-bottom:11px;">'+
@@ -3740,6 +3759,8 @@ async function saveEditPost(id){
     var {error}=await sb.from("blog_posts").update({
       title:title,content:content,
       emoji:(document.getElementById("epbEmoji").value||"🧁").trim(),
+      category:(document.getElementById("epbCat").value||"aventure"),
+      image_url:(document.getElementById("epbImage").value||"").trim()||null,
       published:document.getElementById("epbPublished").checked
     }).eq("id",id);
     if(error)throw error;
