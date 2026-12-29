@@ -406,6 +406,12 @@ var _pdsInfo=null;
     banner.style.display="block";
   }
   injectPdsRow();
+  // Cacher le catalogue quand on vient du coup de cœur
+  var ps=document.getElementById("productSection");
+  if(ps)ps.style.display="none";
+  // Le bouton "Commander un autre délice" réaffiche le catalogue
+  var btn=document.querySelector("#pds-banner button");
+  if(btn){btn.onclick=function(){var s=document.getElementById("productSection");if(s){s.style.display="block";s.scrollIntoView({behavior:"smooth"});}return false;};}
 })();
 
 function injectPdsRow(){
