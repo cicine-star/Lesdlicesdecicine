@@ -701,6 +701,7 @@ async function envoyerCommande(){
   };
   var res=await sb.from("orders").insert([payload]);
   if(res.error){alert("Erreur lors de l'envoi : "+res.error.message);return;}
+  try{var _ntfyTotal=(payload.total||0).toFixed(2).replace(".",",");fetch("https://ntfy.sh/cicine-commandes-2027",{method:"POST",headers:{"Title":"🧁 Nouvelle commande !","Tags":"bell,cake","Priority":"high","Content-Type":"text/plain"},body:"Commande de "+(payload.client_name||"")+" — "+(payload.delivery_type||"")+" le "+(payload.delivery_date||"")+" — "+_ntfyTotal+"€"});}catch(_){}
   // Upsert fiche client
   try{
     var telNorm=(tel+"").replace(/\D/g,"");
