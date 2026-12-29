@@ -632,7 +632,14 @@ var SB=supabase.createClient("https://uousxxvrgcyvyaahdtda.supabase.co","sb_publ
     var today=new Date().toISOString().slice(0,10);
     var {data}=await SB.from("produit_semaine").select("*").lte("date_publication",today).order("date_publication",{ascending:false}).limit(1);
     var p=data&&data[0];
-    if(!p)return;
+    if(!p){
+      document.getElementById("psNom").textContent="Bientôt disponible";
+      document.getElementById("psEmoji").textContent="✨";
+      document.getElementById("psDesc").textContent="Le coup de cœur de la semaine arrive très bientôt !";
+      var ctaEl=document.getElementById("psCta");
+      if(ctaEl){ctaEl.style.opacity=".5";ctaEl.style.pointerEvents="none";ctaEl.textContent="Bientôt →";}
+      return;
+    }
     document.getElementById("psNom").innerHTML=(p.nom||"").replace(" ","<br/>");
     if(p.emoji)document.getElementById("psEmoji").textContent=p.emoji;
     if(p.description)document.getElementById("psDesc").textContent=p.description;
