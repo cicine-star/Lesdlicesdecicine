@@ -92,7 +92,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
     <!-- Bannière auto-fill -->
     <div class="autofill-banner" id="autofillBanner" style="display:none;">
       <span style="font-size:1.2rem;">👤</span>
-      <div>Bonjour <strong id="autofillNom"></strong> ! Vos informations ont été pré-remplies.</div>
+      <div>Bonjour <strong id="autofillNom"></strong> ! Tes informations ont été pré-remplies.</div>
     </div>
 
     <!-- Hero offre -->
@@ -290,6 +290,7 @@ async function envoyerCommande(){
     };
     var {error}=await SB.from("seasonal_orders").insert(row);
     if(error)throw error;
+    try{fetch("https://ntfy.sh/cicine-commandes-2027",{method:"POST",headers:{"Title":"🌸 Nouvelle réservation !","Tags":"bell,cherry_blossom","Priority":"high","Content-Type":"text/plain"},body:"Réservation de "+prenom+" — "+row.offer_name+" ("+row.size_label+") "+row.price+"€"});}catch(_){}
     hide("ecranFormulaire");
     show("ecranConfirmation");
   }catch(e){
