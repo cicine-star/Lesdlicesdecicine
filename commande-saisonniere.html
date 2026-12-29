@@ -290,7 +290,7 @@ async function envoyerCommande(){
     };
     var {error}=await SB.from("seasonal_orders").insert(row);
     if(error)throw error;
-    try{fetch("https://ntfy.sh/cicine-commandes-2027",{method:"POST",headers:{"Title":"🌸 Nouvelle réservation !","Tags":"bell,cherry_blossom","Priority":"high","Content-Type":"text/plain"},body:"Réservation de "+prenom+" — "+row.offer_name+" ("+row.size_label+") "+row.price+"€"});}catch(_){}
+    fetch("https://ntfy.sh/cicine-commandes-2027",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:"🌸 Nouvelle réservation !\nDe : "+prenom+"\n"+row.offer_name+" — "+row.size_label+" — "+row.price+"€"}).catch(function(){});
     hide("ecranFormulaire");
     show("ecranConfirmation");
   }catch(e){
