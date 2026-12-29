@@ -608,9 +608,7 @@ body{font-family:"Lato",sans-serif;background:var(--fond);color:var(--texte);fon
         <span id="notif-label" style="font-size:.76rem;color:var(--doux);flex:1;">Vérification des notifications…</span>
         <button id="notif-test-btn" onclick="testNotif()" style="display:none;background:var(--brun);color:#fff;border:none;padding:5px 11px;border-radius:8px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif;">Tester</button>
         <button id="notif-enable-btn" onclick="enableNotif()" style="display:none;background:var(--caramel);color:#fff;border:none;padding:5px 11px;border-radius:8px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif;">Activer</button>
-        <button id="push-btn" onclick="subscribePush()" style="display:none;background:var(--fuchsia);color:#fff;border:none;padding:5px 11px;border-radius:8px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Lato',sans-serif;">🔔 Push</button>
       </div>
-      <div id="push-status" style="font-size:.72rem;color:var(--doux);margin-top:4px;display:none;"></div>
     </div>
 
     <!-- 3 cartes clés -->
@@ -4822,52 +4820,6 @@ async function deletePromo(id){
   }catch(e){showNotif("Erreur : "+e.message);}
 }
 
-/* ===== PUSH NOTIFICATIONS ===== */
-var VAPID_PUBLIC_KEY="BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjZJkHAAikIm4BqNGfRa8f5HmP3-g";
-function urlBase64ToUint8Array(b64){var pad=b64.length%4,s=b64.replace(/-/g,"+").replace(/_/g,"/");if(pad){s+="====".slice(pad);}var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
-async function subscribePush(){
-  var btn=document.getElementById("push-btn");
-  var statusEl=document.getElementById("push-status");
-  if(!("serviceWorker"in navigator)||!("PushManager"in window)){
-    if(statusEl)statusEl.innerHTML='<span style="color:#991b1b;">❌ Notifications non supportées sur ce navigateur.</span>';return;
-  }
-  try{
-    if(btn)btn.disabled=true;
-    var perm=await Notification.requestPermission();
-    if(perm!=="granted"){
-      if(statusEl)statusEl.innerHTML='<span style="color:#991b1b;">❌ Permission refusée.</span>';
-      if(btn){btn.disabled=false;btn.textContent="🔔 Activer les notifications";}
-      return;
-    }
-    var reg=await navigator.serviceWorker.ready;
-    var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
-    var subJson=sub.toJSON();
-    var {error}=await sb.from("push_subscriptions").upsert({endpoint:subJson.endpoint,p256dh:subJson.keys.p256dh,auth:subJson.keys.auth,device:navigator.userAgent.substring(0,120)},{onConflict:"endpoint"});
-    if(error)throw error;
-    if(statusEl)statusEl.innerHTML='<span style="color:#166534;">✅ Notifications activées sur cet appareil !</span>';
-    if(btn){btn.textContent="✅ Notifications activées";btn.style.background="var(--fond2)";btn.style.color="var(--brun)";}
-  }catch(e){
-    if(statusEl)statusEl.innerHTML='<span style="color:#991b1b;">❌ Erreur : '+e.message+'</span>';
-    if(btn){btn.disabled=false;}
-  }
-}
-(async function checkPushStatus(){
-  if(!("serviceWorker"in navigator)||!("PushManager"in window))return;
-  try{
-    var reg=await navigator.serviceWorker.ready;
-    var sub=await reg.pushManager.getSubscription();
-    var btn=document.getElementById("push-btn");
-    var statusEl=document.getElementById("push-status");
-    if(btn)btn.style.display="inline-block";
-    if(statusEl)statusEl.style.display="block";
-    if(sub){
-      if(statusEl)statusEl.innerHTML='<span style="color:#166534;">✅ Push Supabase activé sur cet appareil.</span>';
-      if(btn){btn.textContent="✅ Push activé";btn.style.background="var(--fond2)";btn.style.color="var(--brun)";}
-    }else{
-      if(statusEl)statusEl.innerHTML='<span style="color:var(--doux);">Push non activé — cliquer 🔔 Push pour sauvegarder dans Supabase.</span>';
-    }
-  }catch(e){}
-})();
 </script>
 </body>
 </html>
