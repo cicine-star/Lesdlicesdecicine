@@ -290,7 +290,7 @@ async function envoyerCommande(){
     };
     var {error}=await SB.from("seasonal_orders").insert(row);
     if(error)throw error;
-    fetch("https://ntfy.sh/cicine-commandes-2027",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:"🌸 Nouvelle réservation !\nDe : "+prenom+"\n"+row.offer_name+" — "+row.size_label+" — "+row.price+"€"}).catch(function(){});
+    SB.rpc("send_ntfy_notification",{title:"🌸 Nouvelle réservation !",message:"De : "+prenom+"\n"+row.offer_name+" — "+row.size_label+" — "+row.price+"€"}).catch(function(){});
     hide("ecranFormulaire");
     show("ecranConfirmation");
   }catch(e){
