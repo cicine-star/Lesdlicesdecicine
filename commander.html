@@ -707,7 +707,7 @@ async function envoyerCommande(){
   };
   var res=await sb.from("orders").insert([payload]);
   if(res.error){alert("Erreur lors de l'envoi : "+res.error.message);return;}
-  var _ntfyTotal=(payload.total||0).toFixed(2).replace(".",",");sb.rpc("send_ntfy_notification",{title:"🧁 Nouvelle commande !",message:"De : "+(payload.client_name||"")+"\n"+(payload.delivery_type||"")+" le "+(payload.delivery_date||"")+"\nTotal : "+_ntfyTotal+"€"}).catch(function(){});
+  var _ntfyTotal=(payload.total||0).toFixed(2).replace(".",",");try{await sb.rpc("send_ntfy_notification",{title:"🧁 Nouvelle commande !",message:"De : "+(payload.client_name||"")+"\n"+(payload.delivery_type||"")+" le "+(payload.delivery_date||"")+"\nTotal : "+_ntfyTotal+"€"});}catch(_){}
   // Upsert fiche client
   try{
     var telNorm=(tel+"").replace(/\D/g,"");
