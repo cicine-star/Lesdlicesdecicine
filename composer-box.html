@@ -147,12 +147,12 @@ footer p{font-size:.72rem;color:#c4a898;}
 
 <div class="wrap">
   <div class="page-title">Composer ma box 🎁</div>
-  <p class="page-sub">Je vous prépare une box sur mesure selon votre budget 🩷</p>
+  <p class="page-sub">Je te prépare une box sur mesure selon ton budget 🩷</p>
 
   <div class="progress-bar">
-    <div class="prog-step active" id="progStep1"><div class="prog-dot">1</div><div>Vos infos</div></div>
+    <div class="prog-step active" id="progStep1"><div class="prog-dot">1</div><div>Tes infos</div></div>
     <div class="prog-line" id="progLine1"></div>
-    <div class="prog-step" id="progStep2"><div class="prog-dot">2</div><div>Votre box</div></div>
+    <div class="prog-step" id="progStep2"><div class="prog-dot">2</div><div>Ta box</div></div>
     <div class="prog-line" id="progLine2"></div>
     <div class="prog-step" id="progStep3"><div class="prog-dot">3</div><div>Résultat</div></div>
   </div>
@@ -160,16 +160,16 @@ footer p{font-size:.72rem;color:#c4a898;}
   <!-- STEP 1 -->
   <div class="step active" id="step1">
     <div class="card">
-      <div class="card-title">👤 Vos informations</div>
+      <div class="card-title">👤 Tes informations</div>
       <div class="field">
         <label>Prénom *</label>
         <input type="text" id="prenom" placeholder="Ex : Marie" autocomplete="given-name"/>
-        <div class="field-err" id="err-prenom">Veuillez saisir votre prénom</div>
+        <div class="field-err" id="err-prenom">Saisis ton prénom</div>
       </div>
       <div class="field">
         <label>Nom *</label>
         <input type="text" id="nom" placeholder="Ex : Dupont" autocomplete="family-name"/>
-        <div class="field-err" id="err-nom">Veuillez saisir votre nom</div>
+        <div class="field-err" id="err-nom">Saisis ton nom</div>
       </div>
       <div class="field">
         <label>Date de l'événement *</label>
@@ -203,10 +203,10 @@ footer p{font-size:.72rem;color:#c4a898;}
   <!-- STEP 2 -->
   <div class="step" id="step2">
     <div class="card">
-      <div class="card-title">🎁 Composez votre box</div>
+      <div class="card-title">🎁 Compose ta box</div>
 
       <div class="field">
-        <label>Votre budget (€) *</label>
+        <label>Ton budget (€) *</label>
         <input type="number" id="budget" min="15" step="5" placeholder="Ex : 50" inputmode="decimal" oninput="updateBudgetPill()"/>
         <div class="budget-pill" id="budgetPill"><span id="budgetAmt">0,00€</span><small>de budget</small></div>
         <div class="field-err" id="err-budget">Budget minimum : 15€</div>
@@ -255,7 +255,7 @@ footer p{font-size:.72rem;color:#c4a898;}
         <div class="items-panel" id="itemsPanel">
           <div style="height:10px;"></div>
           <div class="items-panel-head">
-            <span class="items-panel-label">Choisissez vos produits :</span>
+            <span class="items-panel-label">Choisis tes produits :</span>
             <button class="items-sel-all" onclick="selectAllItems()">Tout cocher</button>
           </div>
           <div class="item-check-grid" id="itemCheckGrid"></div>
@@ -456,7 +456,7 @@ function shuffleWithSeed(arr,seed){
 function generateFromSelection(budget,items,attempt){
   if(!items.length)return{error:true,msg:"Sélectionnez au moins un produit 🩷"};
   items=items.filter(function(i){return i.price<=budget;});
-  if(!items.length)return{error:true,msg:"Budget trop faible pour les produits sélectionnés. Augmentez votre budget ou choisissez d'autres produits."};
+  if(!items.length)return{error:true,msg:"Budget trop faible pour les produits sélectionnés. Augmente ton budget ou choisis d'autres produits."};
   /* Varier l'ordre selon la tentative pour "composer une autre box" */
   if(attempt>1)items=shuffleWithSeed(items,attempt+100);
   var result=[],remaining=budget;
@@ -489,7 +489,7 @@ function composeBox(){
   var box;
   if(type==="anniversaire"){
     if(budget>=ANNIV_BOX.price)box={predefined:true,data:ANNIV_BOX};
-    else box={error:true,msg:"La Box Anniversaire est à 70€. Votre budget de "+euro(budget)+" est insuffisant.\n\nAugmentez votre budget ou choisissez un autre type de box 🩷"};
+    else box={error:true,msg:"La Box Anniversaire est à 70€. Ton budget de "+euro(budget)+" est insuffisant.\n\nAugmente ton budget ou choisis un autre type de box 🩷"};
   } else {
     var selected=getSelectedItems();
     if(!selected.length){showErr("items",true);return;}
@@ -529,7 +529,7 @@ function renderBox(box){
   } else {
     html+='<span class="box-badge">🎁 Composition personnalisée</span>';
     html+='<div class="box-name">Ma box sur mesure</div>';
-    html+='<div class="box-pieces">'+box.totalPcs+' pièces composées pour vous 🩷</div>';
+    html+='<div class="box-pieces">'+box.totalPcs+' pièces composées pour toi 🩷</div>';
     html+='<div class="box-toggle" onclick="toggleDetail(this)"><span class="box-toggle-lbl">📋 '+box.items.length+' articles — voir le contenu</span><span class="box-toggle-arr">▾</span></div>';
     html+='<div class="box-detail"><ul class="box-items">';
     box.items.forEach(function(it){

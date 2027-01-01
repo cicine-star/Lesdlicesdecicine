@@ -76,12 +76,12 @@ input:focus{border-color:var(--caramel);}
 <div id="ecranConnexion" class="wrap">
   <div class="card">
     <div class="card-title">Mon espace 🩷</div>
-    <div class="card-sub">Connectez-vous avec votre prénom et votre numéro de téléphone pour suivre vos commandes</div>
+    <div class="card-sub">Connecte-toi avec ton prénom et ton numéro de téléphone pour suivre tes commandes</div>
 
-    <label>Votre prénom</label>
+    <label>Ton prénom</label>
     <input type="text" id="inp_prenom" placeholder="Ex : Marie" autocomplete="given-name"/>
 
-    <label>Votre numéro de téléphone</label>
+    <label>Ton numéro de téléphone</label>
     <input type="tel" id="inp_phone" placeholder="Ex : 0696 12 34 56" autocomplete="tel"/>
 
     <p class="err" id="loginErr">Prénom ou numéro introuvable. Vérifie les informations ou inscris-toi.</p>
@@ -95,15 +95,15 @@ input:focus{border-color:var(--caramel);}
 <div id="ecranInscription" class="wrap" style="display:none;">
   <div class="card">
     <div class="card-title">Créer mon compte 🧁</div>
-    <div class="card-sub">Inscrivez-vous pour suivre vos commandes et accéder à votre historique</div>
+    <div class="card-sub">Inscris-toi pour suivre tes commandes et accéder à ton historique</div>
 
-    <label>Votre prénom *</label>
+    <label>Ton prénom *</label>
     <input type="text" id="reg_prenom" placeholder="Ex : Marie" autocomplete="given-name"/>
 
-    <label>Votre numéro de téléphone *</label>
+    <label>Ton numéro de téléphone *</label>
     <input type="tel" id="reg_phone" placeholder="Ex : 0696 12 34 56" autocomplete="tel"/>
 
-    <label>Votre code postal *</label>
+    <label>Ton code postal *</label>
     <input type="text" id="reg_cp" placeholder="Ex : 97232" inputmode="numeric" maxlength="10"/>
 
     <label>Jour de naissance *</label>
@@ -200,7 +200,7 @@ async function seConnecter(){
   var phoneSaisi=normalizePhone(document.getElementById("inp_phone").value);
   var errEl=document.getElementById("loginErr");
   errEl.style.display="none";
-  if(!prenomSaisi||!phoneSaisi){errEl.style.display="block";errEl.textContent="Merci de renseigner votre prénom et votre numéro.";return;}
+  if(!prenomSaisi||!phoneSaisi){errEl.style.display="block";errEl.textContent="Merci de renseigner ton prénom et ton numéro.";return;}
   try{
     // On charge tous les comptes et on compare en mémoire
     // (évite tout problème de format ou de policy Supabase côté filtre)
@@ -284,7 +284,7 @@ function afficherEspace(client){
 
 async function chargerCommandes(client){
   var el=document.getElementById("mesCommandes");
-  el.innerHTML='<div class="loading">Chargement de vos commandes...</div>';
+  el.innerHTML='<div class="loading">Chargement de tes commandes...</div>';
   try{
     // Chercher par téléphone dans la table orders
     var {data,error}=await SB.from("orders")
