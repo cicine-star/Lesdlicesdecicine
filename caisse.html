@@ -587,7 +587,7 @@ function buildTicket(s){
   else if(s.carte>0)paiement=`💳 Carte bancaire`;
   else paiement=`💵 Espèces`;
   var monnaie=s.cash>0&&s.change>0?`\nMonnaie rendue : ${euro(s.change)}`:"";
-  return`🧁 Les Délices de Cicine\n📍 Le Vauclin, Martinique\n📅 ${s.date} à ${s.time}\n\n${lignes}\n\n💰 TOTAL : ${euro(s.total)}\n${paiement}${monnaie}\n\nMerci pour votre confiance ! 💛`;
+  return`🧁 Les Délices de Cicine\n📍 Le Vauclin, Martinique\n📅 ${s.date} à ${s.time}\n\n${lignes}\n\n💰 TOTAL : ${euro(s.total)}\n${paiement}${monnaie}\n\nMerci pour ta confiance ! 💛`;
 }
 function partagerTicket(text){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
 function nouvellVente(){closePayModal();}
