@@ -127,7 +127,7 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
 <div class="wrap">
   <a href="index.html" class="back">&#8592; Accueil</a>
   <h2 class="title">Commander</h2>
-  <p class="sub">Choisissez votre date, sélectionnez vos produits et envoyez votre commande</p>
+  <p class="sub">Choisis ta date, sélectionne tes produits et envoie ta commande</p>
 
   <div id="orderForm">
     <!-- Bannière produit de la semaine -->
@@ -160,18 +160,18 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
     </div>
     <div style="background:#fff;border:1.5px solid var(--bordure);border-radius:14px;padding:16px;margin-bottom:14px;">
       <p style="font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--brun);margin-bottom:10px;">👤 Pour qui est cette commande ?</p>
-      <div class="fnote">💡 Vous pouvez ajouter plusieurs commandes avec des noms et dates différents — idéal pour les groupes !</div>
+      <div class="fnote">💡 Tu peux ajouter plusieurs commandes avec des noms et dates différents — idéal pour les groupes !</div>
       <div class="fgr">
-        <div class="fg"><label>Prénom &amp; Nom *</label><input type="text" id="cNom" placeholder="Votre nom"/></div>
+        <div class="fg"><label>Prénom &amp; Nom *</label><input type="text" id="cNom" placeholder="Ton prénom &amp; nom"/></div>
         <div class="fg"><label>WhatsApp *</label><input type="tel" id="cTel" placeholder="0696 XX XX XX" required/></div>
       </div>
       <div class="fg"><label>Précisions (optionnel)</label><input type="text" id="cNote" placeholder="Allergies, message..."/></div>
     </div>
 
     <div style="background:#fff;border:1.5px solid var(--bordure);border-radius:14px;padding:14px;margin-bottom:14px;">
-      <p style="font-family:'Dancing Script',cursive;font-size:1.15rem;color:var(--brun);margin-bottom:4px;">👤 Votre profil <span style="font-family:'Lato',sans-serif;font-size:.7rem;color:var(--doux);font-weight:400;">(optionnel)</span></p>
-      <p style="font-size:.75rem;color:var(--doux);margin-bottom:12px;">Ces infos me permettent de mieux vous servir et de vous souhaiter un joyeux anniversaire 🎂</p>
-      <div class="fg"><label>Vous êtes</label>
+      <p style="font-family:'Dancing Script',cursive;font-size:1.15rem;color:var(--brun);margin-bottom:4px;">👤 Ton profil <span style="font-family:'Lato',sans-serif;font-size:.7rem;color:var(--doux);font-weight:400;">(optionnel)</span></p>
+      <p style="font-size:.75rem;color:var(--doux);margin-bottom:12px;">Ces infos me permettent de mieux te servir et de te souhaiter un joyeux anniversaire 🎂</p>
+      <div class="fg"><label>Tu es</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div id="typeParticulier" onclick="setClientType('particulier')" style="padding:10px;border:2px solid var(--caramel);border-radius:9px;text-align:center;font-size:.82rem;font-weight:700;cursor:pointer;background:var(--fond2);color:var(--brun);">🏠 Particulier</div>
           <div id="typeProfessionnel" onclick="setClientType('professionnel')" style="padding:10px;border:2px solid var(--bordure);border-radius:9px;text-align:center;font-size:.82rem;font-weight:700;cursor:pointer;background:#fff;color:var(--doux);">🏢 Professionnel</div>
@@ -570,7 +570,7 @@ function useGPS(){
         document.getElementById("cAdresse").value=gpsLat+", "+gpsLng;
       });
   },function(){
-    alert("Impossible d'obtenir votre position. Saisissez l'adresse manuellement.");
+    alert("Impossible d'obtenir ta position. Saisis l'adresse manuellement.");
   });
 }
 
@@ -656,8 +656,8 @@ function maj(){
 
 async function envoyerCommande(){
   var nom=(document.getElementById("cNom").value||"").trim();
-  if(!nom){alert("Veuillez entrer votre prénom et nom.");document.getElementById("cNom").focus();return;}
-  if(!selectedDate){alert("Veuillez sélectionner une date de livraison.");return;}
+  if(!nom){alert("Entre ton prénom et ton nom.");document.getElementById("cNom").focus();return;}
+  if(!selectedDate){alert("Sélectionne une date de livraison.");return;}
   var rows=document.querySelectorAll(".ir");
   var items=[];var total=0;
   for(var i=0;i<rows.length;i++){
@@ -683,10 +683,10 @@ async function envoyerCommande(){
   var adresse="";
   if(deliveryType==="livraison"){
     adresse=(document.getElementById("cAdresse").value||"").trim();
-    if(!adresse){alert("Veuillez saisir une adresse de livraison.");document.getElementById("cAdresse").focus();return;}
+    if(!adresse){alert("Saisis une adresse de livraison.");document.getElementById("cAdresse").focus();return;}
   }
   var tel=(document.getElementById("cTel").value||"").trim();
-  if(!tel){alert("Veuillez saisir votre numéro WhatsApp pour recevoir la confirmation de commande.");document.getElementById("cTel").focus();return;}
+  if(!tel){alert("Saisis ton numéro WhatsApp pour recevoir la confirmation.");document.getElementById("cTel").focus();return;}
   var note=(document.getElementById("cNote").value||"").trim();
   var payload={
     client_name:nom,
