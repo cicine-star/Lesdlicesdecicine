@@ -1377,7 +1377,7 @@ function renderOrders(){
     if(o.client_phone){
       var phone=(o.client_phone+"").replace(/\s/g,"");
       if(phone.startsWith("0"))phone="596"+phone.substring(1);
-      var waMsg=encodeURIComponent("Bonjour "+o.client_name+" ! Votre commande du "+fmtDate(o.delivery_date)+" est bien enregistrée. Merci de votre confiance — Les Délices de Cicine 🧁");
+      var waMsg=encodeURIComponent("Bonjour "+o.client_name+" ! Ta commande du "+fmtDate(o.delivery_date)+" est bien enregistrée. Merci de ta confiance — Les Délices de Cicine 🧁");
       waHtml='<button class="act-btn act-wa" onclick="window.open(\'https://wa.me/'+phone+'?text='+waMsg+'\',\'_blank\')">💬 WhatsApp</button>';
     }
     var id=o.id;
@@ -1421,7 +1421,7 @@ function renderOrders(){
       if(o.client_phone){
         var sphone=(o.client_phone+"").replace(/\D/g,"");
         if(sphone.startsWith("0"))sphone="596"+sphone.substring(1);
-        var swaMsg=encodeURIComponent("Bonjour "+o.client_name+" ! Votre réservation saisonnière est bien enregistrée. Merci de votre confiance — Les Délices de Cicine 🧁");
+        var swaMsg=encodeURIComponent("Bonjour "+o.client_name+" ! Ta réservation saisonnière est bien enregistrée. Merci de ta confiance — Les Délices de Cicine 🧁");
         swaHtml='<button class="act-btn act-wa" onclick="window.open(\'https://wa.me/'+sphone+'?text='+swaMsg+'\',\'_blank\')">💬 WhatsApp</button>';
       }
       var sactHtml="";
@@ -1461,7 +1461,7 @@ async function updateStatus(id,status){
   renderOrders();updateStats();
   if(status==="ready"&&order&&order.client_phone){
     var phone=toWAPhone(order.client_phone);
-    var msg="Bonjour "+order.client_name+" ! 🎂✨\n\nVotre commande du "+fmtDate(order.delivery_date)+" est prête !\n\nVous pouvez venir la récupérer ou nous vous contacterons pour la livraison.\n\nMerci et à bientôt ! 💕\nLes Délices de Cicine";
+    var msg="Bonjour "+order.client_name+" ! 🎂✨\n\nTa commande du "+fmtDate(order.delivery_date)+" est prête !\n\nTu peux venir la récupérer ou je te contacterai pour la livraison.\n\nMerci et à bientôt ! 💕\nLes Délices de Cicine";
     window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
   }
 }
@@ -1488,7 +1488,7 @@ async function doCancelOrder(id,sendWA){
   renderOrders();updateStats();
   if(sendWA&&order&&order.client_phone){
     var phone=toWAPhone(order.client_phone);
-    var msg="Bonjour "+order.client_name+",\n\nNous sommes désolées, mais nous ne pouvons malheureusement pas traiter votre commande du "+fmtDate(order.delivery_date)+".\n\nN'hésitez pas à nous recontacter pour reprogrammer. 💕\nLes Délices de Cicine";
+    var msg="Bonjour "+order.client_name+",\n\nJe suis désolée, mais je ne peux malheureusement pas traiter ta commande du "+fmtDate(order.delivery_date)+".\n\nN'hésite pas à me recontacter pour reprogrammer. 💕\nLes Délices de Cicine";
     window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
   }
 }
@@ -1506,7 +1506,7 @@ async function confirmSeasonalOrder(id){
   renderOrders();updateStats();
   if(order&&order.client_phone){
     var phone=toWAPhone(order.client_phone);
-    var msg="Bonjour "+order.client_name+" ! 🌸✨\n\nVotre réservation saisonnière « "+order.offer_name+" » ("+order.size_label+") est confirmée !\n\nNous vous contacterons prochainement pour les modalités. Merci et à bientôt ! 💕\nLes Délices de Cicine";
+    var msg="Bonjour "+order.client_name+" ! 🌸✨\n\nTa réservation saisonnière « "+order.offer_name+" » ("+order.size_label+") est confirmée !\n\nJe te contacterai prochainement pour les modalités. Merci et à bientôt ! 💕\nLes Délices de Cicine";
     window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
   }
 }
@@ -2839,7 +2839,7 @@ function renderReminders(){
     var total=euro(parseFloat(o.total||0));
     var waHtml="";
     if(phone){
-      var msg="Bonjour "+o.client_name+" ! 🧁\n\nPetit rappel : votre commande est prévue demain "+fmtDate(o.delivery_date)+".\n"+type+"\n\nN'hésitez pas si vous avez des questions ! 💕\nLes Délices de Cicine";
+      var msg="Bonjour "+o.client_name+" ! 🧁\n\nPetit rappel : ta commande est prévue demain "+fmtDate(o.delivery_date)+".\n"+type+"\n\nN'hésite pas si tu as des questions ! 💕\nLes Délices de Cicine";
       waHtml='<button class="act-btn act-wa" style="margin-left:auto;" onclick="window.open(\'https://wa.me/'+phone+'?text='+encodeURIComponent(msg)+'\',\'_blank\')">💬 Rappel WA</button>';
     }
     return'<div class="order-card" style="margin-bottom:8px;"><div class="oc-head"><span class="oc-client">'+o.client_name+'</span><span style="font-size:.72rem;color:var(--doux);">'+type+'</span><span style="font-size:.8rem;font-weight:700;color:var(--brun);">'+total+'</span></div>'+
