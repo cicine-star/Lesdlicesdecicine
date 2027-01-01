@@ -105,7 +105,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
 
     <!-- Choix de la formule -->
     <div class="card">
-      <div class="card-title">Choisissez votre formule</div>
+      <div class="card-title">Choisis ta formule</div>
       <div class="size-cards" id="sizeCards"></div>
     </div>
 
@@ -113,7 +113,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
     <div class="card" id="flavorCard" style="display:none;">
       <div class="card-title">Saveur du gâteau *(au choix)*</div>
       <div class="flavor-cards" id="flavorCards"></div>
-      <p class="err" id="flavorErr" style="display:none;">Veuillez choisir une saveur.</p>
+      <p class="err" id="flavorErr" style="display:none;">Choisis une saveur.</p>
     </div>
 
     <!-- Note personnalisée -->
@@ -121,21 +121,21 @@ textarea{resize:vertical;min-height:90px;line-height:1.5;}
       <div class="card-title">Note personnalisée</div>
       <label>Allergies, couleurs souhaitées, occasion particulière…</label>
       <textarea id="inp_note" placeholder="Ex : Déco rose et blanc, pour un anniversaire de mariage"></textarea>
-      <div class="note-hint">💡 Facultatif — mais plus vous êtes précis·e, mieux je peux personnaliser votre commande !</div>
+      <div class="note-hint">💡 Facultatif — mais plus tu es précis·e, mieux je peux personnaliser ta commande !</div>
     </div>
 
     <!-- Vos informations -->
     <div class="card">
-      <div class="card-title">Vos informations</div>
+      <div class="card-title">Tes informations</div>
       <label>Prénom *</label>
-      <input type="text" id="inp_prenom" placeholder="Votre prénom" autocomplete="given-name"/>
+      <input type="text" id="inp_prenom" placeholder="Ton prénom" autocomplete="given-name"/>
       <label>Téléphone *</label>
       <input type="tel" id="inp_phone" placeholder="0696 12 34 56" autocomplete="tel"/>
       <p class="err" id="formErr">Merci de remplir tous les champs obligatoires.</p>
     </div>
 
     <button class="btn-submit" onclick="envoyerCommande()" id="btnEnvoyer">🌸 Envoyer ma réservation</button>
-    <p style="font-size:.7rem;color:var(--doux);text-align:center;margin-top:10px;line-height:1.5;">Je vous recontacterai par WhatsApp pour confirmer votre commande.</p>
+    <p style="font-size:.7rem;color:var(--doux);text-align:center;margin-top:10px;line-height:1.5;">Je te recontacterai par WhatsApp pour confirmer ta commande.</p>
   </div>
 
   <!-- Confirmation -->
@@ -259,12 +259,12 @@ async function envoyerCommande(){
   var note=(document.getElementById("inp_note").value||"").trim();
   if(!prenom||!phone||phone.length<8){
     errEl.style.display="block";
-    errEl.textContent="Merci de renseigner votre prénom et votre numéro de téléphone.";
+    errEl.textContent="Merci de renseigner ton prénom et ton numéro de téléphone.";
     return;
   }
   if(!selectedSize||!currentOffer){
     errEl.style.display="block";
-    errEl.textContent="Veuillez choisir une formule.";
+    errEl.textContent="Choisis une formule.";
     return;
   }
   if(currentOffer.flavors&&currentOffer.flavors.length>0&&!selectedFlavor){
