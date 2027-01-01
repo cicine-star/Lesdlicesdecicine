@@ -95,12 +95,12 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
     <button type="button" class="star-btn" onclick="setRating(5)" aria-label="5 étoiles">&#9733;</button>
   </div>
   <div class="fg">
-    <label for="avisNom">Votre pr&eacute;nom *</label>
+    <label for="avisNom">Ton pr&eacute;nom *</label>
     <input type="text" id="avisNom" required placeholder="Marie" maxlength="80"/>
   </div>
   <div class="fg">
-    <label for="avisComment">Votre avis...</label>
-    <textarea id="avisComment" required placeholder="Votre avis..."></textarea>
+    <label for="avisComment">Ton avis...</label>
+    <textarea id="avisComment" required placeholder="Ton avis..."></textarea>
   </div>
   <div id="formError" style="display:none;font-size:.78rem;color:var(--caramel);margin-bottom:10px;padding:8px 12px;background:var(--carte);border-radius:8px;"></div>
   <button type="button" class="btn btn-wa" id="submitAvis" onclick="submitAvis()">&#x2709;&#xFE0F; Envoyer mon avis</button>
@@ -116,7 +116,7 @@ footer p{font-size:.77rem;color:#c4a898;margin-bottom:4px;}
 <!-- Success message -->
 <div class="success-avis" id="successAvis">
   <div style="font-size:2rem;margin-bottom:8px;">&#129392;</div>
-  <strong style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--brun);">Merci pour votre avis&nbsp;! &#129392;</strong>
+  <strong style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--brun);">Merci pour ton avis&nbsp;! &#129392;</strong>
   <p style="font-size:.83rem;color:var(--doux);margin-top:8px;">Je le publierai très vite 🩷</p>
 </div>
 
@@ -208,7 +208,7 @@ async function submitAvis() {
   errBox.style.display = 'none';
 
   if (!author || !comment) {
-    errBox.textContent = 'Merci de remplir votre prénom et votre avis.';
+    errBox.textContent = 'Remplis ton prénom et ton avis.';
     errBox.style.display = 'block';
     return;
   }
